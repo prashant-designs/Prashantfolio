@@ -340,3 +340,7 @@
 /* room for handwritten notes either side of a screen, inside the page edge */
 .dps-showcase { width: min(72%, 820px); }
 .dps-note { max-width: 150px; }
+/* customer portal: the three service tabs, one per row; the live design system */
+.dps-tabs > .dps-page + .dps-page { margin-top: 112px; }
+.dps-tabs .dps-page { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.dps-ds { margin-left: calc(clamp(24px, 5vw, 64px) * -1); margin-right: calc(clamp(24px, 5vw, 64px) * -1); }

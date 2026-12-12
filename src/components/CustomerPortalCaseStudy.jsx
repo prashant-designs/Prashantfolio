@@ -377,6 +377,12 @@ const SHOTS = [
   { src: 'https://framerusercontent.com/images/qOOUZKo67cDJ1Gv7BzoImGUWtkU.gif', t: 'All services', p: 'The full portfolio, with use cases, to choose the right service.' },
 ];
 
+const TABS = [
+  { src: '/services-performance.png', tag: 'Performance', t: 'Proof, not reassurance.', p: 'Traffic in and out over whatever window the question needs, as a chart or a table, and exportable. An IT manager asked about last Tuesday answers with a chart, not with what support said.', alt: 'The Performance tab, traffic in and out over a selectable range' },
+  { src: '/services-subscription.png', tag: 'Subscription', t: 'What was agreed, still visible.', p: 'Term, dates, billing profile and add-ons: the ordering decisions, now as live state. The billing profile chosen for GST at order time is the one shown here.', alt: 'The Subscription tab with term, dates, billing profile and add-ons' },
+  { src: '/services-invoices.png', tag: 'Invoices & payments', t: 'The bill, before the bill.', p: 'Total monthly charge up top, base and add-ons split, and the date the next invoice generates. Nothing arrives as a surprise.', alt: 'The Invoices tab with total monthly charge and the next invoice date' },
+];
+
 const IMPACT = [
   { b: '95%', k: 'Faster onboarding', s: '5–7 days to 15 minutes' },
   { b: '3×', k: 'Self-serve', s: 'Non-technical users order and manage on their own' },
@@ -402,6 +408,29 @@ const CHAPTERS = [
   { t: 'The system', l: 'Built in month one, reused for every product since.' },
   { t: 'Impact', l: 'What moved, and what I took from it.' },
 ];
+
+/* the live design-system showcase (public/design-system), animated as it
+   always was. It reports its height so the frame never scrolls inside. */
+function DesignSystemLive() {
+  const [h, setH] = useState(1800);
+  useEffect(() => {
+    const onMsg = (e) => {
+      if (e.data && e.data.type === 'ds-resize' && typeof e.data.height === 'number') setH(Math.max(1200, e.data.height));
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+  return (
+    <div className="dps-ds">
+      <iframe
+        title="Polarin design system"
+        src="/design-system/index.html"
+        style={{ width: '100%', height: `${h}px`, border: 'none', display: 'block', background: 'transparent' }}
+        sandbox="allow-scripts allow-same-origin allow-forms"
+      />
+    </div>
+  );
+}
 
 export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
@@ -448,9 +477,6 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             <div className="dps-tr" role="row" key={o.n}><span>{o.n}</span><span>{o.a}</span><span>{o.b}</span><span>{o.v}</span></div>
           ))}
           <div className="dps-tr on" role="row"><span>Polarin</span><span>Full</span><span>15 minutes</span><span>Native</span></div>
-        </div>
-        <div className="dps-showcase dps-wide-shot">
-          <Screen src="/Poalrin on Map.png" alt="A world map placing global NaaS players against Polarin in India" chrome={false} />
         </div>
         <Ledger label="Six gaps, six things built" rows={GAPS} />
       </Chapter>
@@ -505,7 +531,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         </Split>
         <div className="dps-showcase">
           <Screen src="/dci-form-simple.png" alt="Port selection showing a real vendor, location and live availability for both ends">
-            <Note x="101%" y="22%" point="left" w={160}>advanced options off by default</Note>
+            <Note x="101%" y="14%" point="left" w={160}>pick an existing port, or create a new one right here</Note>
             <Note x="-22%" y="50%" point="right" w={160}>one decision at a time</Note>
           </Screen>
         </div>
@@ -545,19 +571,17 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         </Split>
         <Anatomy src="/services-overview.png" alt="The Services page Overview tab with the connection list, status, rate limit and 24-hour performance" items={SERVICES_ANATOMY} />
 
-        <div className="dps-trio">
-          <figure>
-            <Screen src="/services-performance.png" alt="The Performance tab, traffic in and out over a selectable range" />
-            <figcaption><b>Proof, not reassurance.</b> Their time range, as a chart or table, exportable.</figcaption>
-          </figure>
-          <figure>
-            <Screen src="/services-subscription.png" alt="The Subscription tab with term, dates, billing profile and add-ons" />
-            <figcaption><b>What was agreed, still visible.</b> Term, dates, billing profile and add-ons.</figcaption>
-          </figure>
-          <figure>
-            <Screen src="/services-invoices.png" alt="The Invoices tab with total monthly charge and the next invoice date" />
-            <figcaption><b>The bill, before the bill.</b> Amount, split and the date it lands.</figcaption>
-          </figure>
+        <div className="dps-tabs">
+          {TABS.map((t) => (
+            <div className="dps-page" key={t.src}>
+              <div className="dps-page-text">
+                <span className="dps-page-tag">{t.tag}</span>
+                <h4>{t.t}</h4>
+                <p>{t.p}</p>
+              </div>
+              <Screen src={t.src} alt={t.alt} />
+            </div>
+          ))}
         </div>
       </Chapter>
 
@@ -566,9 +590,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="One system, every product">
           <p>A growing product line and one designer only works if a new product is an assembly job. A new product doesn’t get a new design; it gets one step’s worth of fields.</p>
         </Split>
-        <div className="dps-showcase">
-          <Screen src="/journey/jr-ds.jpg" alt="Polarin design system foundations and components: colour, type, inputs, network nodes and time range" chrome={false} />
-        </div>
+        <DesignSystemLive />
 
         <Split title="Scroll through the product">
           <p>The screens customers live in, moving.</p>
