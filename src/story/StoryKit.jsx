@@ -51,11 +51,16 @@ export function Film({ src, children }) {
   );
 }
 
-/* heading on the left, a short paragraph or two on the right */
-export function Split({ title, children }) {
+/* heading on the left, a short paragraph or two on the right. tag is a
+   small label above the heading; tone colours it: problem (muted red) or
+   win (muted green). Colour is kept to these labels only. */
+export function Split({ title, tag, tone, children }) {
   return (
     <div className="dps-split">
-      <h3>{title}</h3>
+      <div className="dps-split-head">
+        {tag ? <span className={`dps-tag${tone ? ` ${tone}` : ''}`}>{tag}</span> : null}
+        <h3>{title}</h3>
+      </div>
       <div className="dps-split-body">{children}</div>
     </div>
   );

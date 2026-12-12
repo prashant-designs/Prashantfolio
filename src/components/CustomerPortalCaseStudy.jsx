@@ -431,13 +431,13 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- research ---------- */}
       <section ref={at(1)} className="dps-sec">
-        <Split title="No template to copy">
+        <Split title="No template to copy" tag="The gap" tone="problem">
           <p>The brief: make ordering connectivity self-serve, where nobody had. None of the global platforms ran end to end in India, so the understanding had to come from somewhere else.</p>
         </Split>
         <Columns items={INPUTS} />
         <p className="dps-pull">The first thing I made wasn’t a screen. It was the document.</p>
 
-        <Split title="Four global platforms, feature by feature">
+        <Split title="Four global platforms, feature by feature" tag="Research">
           <p>Every gap became a requirement. The person approving ₹50L couldn’t order without help.</p>
         </Split>
         <div className="dps-table" role="table">
@@ -455,7 +455,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- structure ---------- */}
       <section ref={at(2)} className="dps-sec">
-        <Split title="Grouped by intent, not by transport">
+        <Split title="Grouped by intent, not by transport" tag="Structure">
           <p>Engineering sees transport. A buyer sees a rack here and a cloud there. So the catalogue is organised around what people want to connect.</p>
         </Split>
         <div className="dps-ia">
@@ -469,7 +469,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             ))}
           </div>
         </div>
-        <Split title="Seven modules, one designer">
+        <Split title="Seven modules, one designer" tag="Priorities">
           <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
         </Split>
         <Ledger rows={MODULES} />
@@ -477,7 +477,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- ordering ---------- */}
       <section ref={at(3)} className="dps-sec">
-        <Split title="Connectivity is complex. The experience shouldn’t be.">
+        <Split title="Connectivity is complex. The experience shouldn’t be." tag="The problem" tone="problem">
           <p>“I know what I need to connect. I shouldn’t need to understand the entire network behind it.” The goal: from intent to live network in minutes, in four guided steps.</p>
         </Split>
         <div className="dps-questions">
@@ -485,7 +485,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <ul>{ORDER_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
         </div>
 
-        <Split title="Three teams answered back">
+        <Split title="Three teams answered back" tag="Validation">
           <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job.</p>
         </Split>
         <div className="dps-teams">
@@ -498,7 +498,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           ))}
         </div>
 
-        <Split title="Argued out on paper first">
+        <Split title="Argued out on paper first" tag="Exploration">
           <p>Cheap to draw, cheap to throw away. The version that survived was the one where nothing important could be missed by not clicking on it.</p>
         </Split>
         <div className="dps-sketches">
@@ -525,7 +525,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           </Sketch>
         </div>
 
-        <Split title="Then said in the plainest words">
+        <Split title="Then said in the plainest words" tag="Simplify">
           <p>A real vendor, a real location and a live availability count, not a port ID. It still collects everything the API needs, without asking the buyer to speak network first.</p>
         </Split>
         <div className="dps-showcase">
@@ -535,7 +535,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           </Screen>
         </div>
 
-        <Split title="One shape, reused">
+        <Split title="One shape, reused" tag="The solution" tone="win">
           <p>The same four steps and the same live price panel, whichever product is being ordered. A new product needs one step’s fields, not a new form.</p>
         </Split>
         <Anatomy src="/dci-form-steps.png" alt="The Configure Connection step with the running price summary" items={ORDER_ANATOMY} />
@@ -557,7 +557,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- running it ---------- */}
       <section ref={at(4)} className="dps-sec">
-        <Split title="Ordering happens once. Running it never stops.">
+        <Split title="Ordering happens once. Running it never stops." tag="The problem" tone="problem">
           <p>“The order was the easy part. Now I have seventeen of these, and no idea which one is down.” Before this, the answer lived in an email thread or a call to the NOC.</p>
         </Split>
         <div className="dps-questions">
@@ -565,7 +565,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <ul>{RUN_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
         </div>
 
-        <Split title="One list, one service, four tabs">
+        <Split title="One list, one service, four tabs" tag="The solution" tone="win">
           <p>The list never goes away. Whichever tab is open, the next service is one click sideways, because troubleshooting is rarely about one circuit.</p>
         </Split>
         <Anatomy src="/services-overview.png" alt="The Services page Overview tab with the connection list, status, rate limit and 24-hour performance" items={SERVICES_ANATOMY} />
@@ -588,14 +588,14 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- the system ---------- */}
       <section ref={at(5)} className="dps-sec">
-        <Split title="One system, every product">
+        <Split title="One system, every product" tag="Design system">
           <p>A growing product line and one designer only works if a new product is an assembly job. A new product doesn’t get a new design; it gets one step’s worth of fields.</p>
         </Split>
         <div className="dps-showcase">
           <Screen src="/journey/jr-ds.jpg" alt="Polarin design system foundations and components: colour, type, inputs, network nodes and time range" chrome={false} />
         </div>
 
-        <Split title="Scroll through the product">
+        <Split title="Scroll through the product" tag="Screens">
           <p>The screens customers live in, moving.</p>
         </Split>
         <div className="dps-gifs">
@@ -610,7 +610,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- impact ---------- */}
       <section ref={at(6)} className="dps-sec">
-        <Split title="What moved">
+        <Split title="What moved" tag="Impact" tone="win">
           <p>India’s first self-serve NaaS platform. Ordering that took around 90 days now takes 10 minutes.</p>
         </Split>
         <div className="dps-stats">
@@ -618,7 +618,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             <div key={d.k}><b>{d.b}</b><span>{d.k}</span><small>{d.s}</small></div>
           ))}
         </div>
-        <Split title="Three things I know for sure">
+        <Split title="Three things I know for sure" tag="Learnings">
           <p>Four years in, these hold.</p>
         </Split>
         <Columns items={LEARNED} />
