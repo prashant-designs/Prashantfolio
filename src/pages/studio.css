@@ -111,14 +111,14 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-hov:hover .st-card { box-shadow: 0 30px 60px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
 
 /* project scenes: abstract shapes behind one real screen */
-.st-scene { --shape: #EBEBEF; --shape-dot: #D2D2D7; position: relative; overflow: hidden; height: 320px; margin-top: auto; }
-.st-t.f .st-scene { --shape: #E2E2E7; }
+.st-scene { --glow: #FFFFFF; --line: #BDBDC2; --disc: #EBEBEF; position: relative; overflow: hidden; height: 320px; margin-top: auto; }
+.st-t:not(.f) .st-scene { --glow: #F2F2F5; --disc: #F2F2F5; }
 .st-proj .copy { max-width: 460px; }
 .st-scene.wide { height: 400px; margin: 36px -48px -48px; }
 .st-shape { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
-.st-shape * { transition: stroke .45s, fill .45s; }
-.st-hov:hover .st-scene { --shape: rgba(255,255,255,.07); --shape-dot: rgba(255,255,255,.16); }
-.st-hov:hover .st-shape { transform: scale(1.06) rotate(-2deg); }
+.st-shape * { transition: stroke .45s, fill .45s, stop-color .45s; }
+.st-hov:hover .st-scene { --glow: rgba(255,255,255,.10); --line: rgba(255,255,255,.22); --disc: rgba(255,255,255,.06); }
+.st-hov:hover .st-shape { transform: scale(1.05); }
 .st-browser { position: absolute; left: 12%; top: 96px; width: 100%; background: #FFF; border-radius: 12px 0 0 0; overflow: hidden;
   box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 24px 48px -20px rgba(0,0,0,.25), 0 60px 100px -40px rgba(0,0,0,.25);
   transition: transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -175,3 +175,5 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
   .st .st-pok, .st .st-dep, .st .st-tap { opacity: 0; }
   .st .st-ty { max-width: none; }
 }
+
+html.st-on, html.st-on body { overflow-x: clip; }

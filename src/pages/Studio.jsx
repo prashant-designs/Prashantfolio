@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useId } from 'react';
 import './studio.css';
 import { caseHref } from '../cases';
 
@@ -41,15 +41,40 @@ function Jump({ to, className, children }) {
 
 /* ---------- project scenes: one real screen over an abstract backdrop ---------- */
 function Shape({ kind }) {
-  const common = { fill: 'none', stroke: 'var(--shape)', vectorEffect: 'non-scaling-stroke' };
+  const id = useId().replace(/:/g, '');
+  const ring = (cx, cy, from, to, step) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => (
+    <circle key={i} cx={cx} cy={cy} r={from + i * step} />
+  ));
   return (
     <svg className="st-shape" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      {kind === 'rings' && <g {...common} strokeWidth="64"><circle cx="460" cy="250" r="190" /><circle cx="90" cy="70" r="70" strokeWidth="30" /></g>}
-      {kind === 'sun' && <g><circle cx="300" cy="250" r="190" fill="var(--shape)" /><circle cx="300" cy="250" r="250" {...common} strokeWidth="2" /><circle cx="300" cy="250" r="300" {...common} strokeWidth="2" /></g>}
-      {kind === 'arcs' && <g {...common} strokeWidth="36"><path d="M-40 420 A 340 340 0 0 1 640 420" /><path d="M80 420 A 220 220 0 0 1 520 420" /></g>}
-      {kind === 'squares' && <g fill="var(--shape)"><rect x="330" y="20" width="300" height="300" rx="56" transform="rotate(14 480 170)" /><rect x="-60" y="200" width="200" height="200" rx="40" transform="rotate(-10 40 300)" /></g>}
-      {kind === 'dots' && <g fill="var(--shape-dot)">{Array.from({ length: 13 * 9 }, (_, i) => <circle key={i} cx={30 + (i % 13) * 46} cy={24 + Math.floor(i / 13) * 46} r="5" />)}</g>}
-      {kind === 'orbit' && <g {...common} strokeWidth="40"><ellipse cx="300" cy="260" rx="330" ry="150" transform="rotate(-12 300 260)" /><circle cx="520" cy="90" r="46" fill="var(--shape)" stroke="none" /></g>}
+      <defs>
+        <radialGradient id={`g${id}`} cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="var(--glow)" stopOpacity="1" />
+          <stop offset="1" stopColor="var(--glow)" stopOpacity="0" />
+        </radialGradient>
+        <radialGradient id={`f${id}`} cx="0.55" cy="0.55" r="0.62">
+          <stop offset="0.35" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+        <mask id={`m${id}`}><rect width="600" height="400" fill={`url(#f${id})`} /></mask>
+        <filter id={`n${id}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0" /></filter>
+      </defs>
+      <ellipse cx="380" cy="260" rx="300" ry="220" fill={`url(#g${id})`} />
+      <g mask={`url(#m${id})`} fill="none" stroke="var(--line)" strokeWidth="1">
+        {kind === 'rings' && <>{ring(420, 260, 40, 420, 22)}<circle cx="420" cy="260" r="10" fill="var(--line)" /></>}
+        {kind === 'sun' && <>{ring(300, 230, 150, 420, 16)}<circle cx="300" cy="230" r="150" fill="var(--disc)" stroke="none" /></>}
+        {kind === 'arcs' && Array.from({ length: 18 }, (_, i) => (
+          <path key={i} d={`M-20 ${120 + i * 18} C 140 ${60 + i * 18}, 300 ${200 + i * 16}, 620 ${90 + i * 20}`} />
+        ))}
+        {kind === 'squares' && <>{Array.from({ length: 16 }, (_, i) => <line key={`v${i}`} x1={i * 40} y1="0" x2={i * 40} y2="400" />)}{Array.from({ length: 11 }, (_, i) => <line key={`h${i}`} x1="0" y1={i * 40} x2="600" y2={i * 40} />)}<rect x="360" y="80" width="160" height="160" rx="4" fill="var(--disc)" stroke="none" /></>}
+        {kind === 'dots' && Array.from({ length: 21 * 14 }, (_, i) => {
+          const x = 15 + (i % 21) * 29; const y = 12 + Math.floor(i / 21) * 29;
+          const d = Math.hypot(x - 380, y - 230);
+          return <circle key={i} cx={x} cy={y} r={Math.max(1, 5 - d / 70)} fill="var(--line)" stroke="none" />;
+        })}
+        {kind === 'orbit' && <>{[0, 1, 2, 3, 4, 5].map((i) => <ellipse key={i} cx="320" cy="240" rx={120 + i * 46} ry={50 + i * 20} transform="rotate(-14 320 240)" />)}<circle cx="536" cy="168" r="12" fill="var(--line)" stroke="none" /><circle cx="150" cy="300" r="6" fill="var(--line)" stroke="none" /></>}
+      </g>
+      <rect width="600" height="400" filter={`url(#n${id})`} mask={`url(#m${id})`} />
     </svg>
   );
 }
