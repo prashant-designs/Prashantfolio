@@ -8,7 +8,7 @@ const STATS = [
   { to: 3, prefix: '', suffix: '×', label: 'self-serve adoption' },
   { to: 40, prefix: '−', suffix: '%', label: 'dev handoffs' },
   { to: 50, prefix: '~', suffix: '%', label: 'vendor dependency' },
-  { to: 5, prefix: '', suffix: '+', label: 'surfaces · one owner' },
+  { to: 5, prefix: '', suffix: '+', label: 'products, one owner' },
 ];
 
 // Admin Portal is temporarily hidden: its card, its index row and its
@@ -27,10 +27,10 @@ const SURFACES = ['Customer Portal', 'Invoice Design', 'Developer Portal', 'Know
    hue and the same number - see the note above the timeline's card grids. */
 const INDEX = [
   { cat: 1, name: 'Customer Portal', label: 'Customer Portal', note: 'the self-serve front door' },
-  { cat: 3, name: 'Invoice Design', label: 'Invoice Design', note: 'transparency for high-ticket billing' },
-  { cat: 4, name: 'Knowledge Base', label: 'Knowledge Base', note: 'documentation out of the engineering queue' },
+  { cat: 3, name: 'Invoice Design', label: 'Invoice Design', note: 'clear invoices for complex billing' },
+  { cat: 4, name: 'Knowledge Base', label: 'Knowledge Base', note: 'docs without the engineering queue' },
   { cat: 5, name: 'Developer Portal', label: 'Developer Portal', note: 'the API, turned into a product' },
-  { cat: 6, name: 'Polarin AI Assistance', label: 'Polarin AI Assistance', note: 'an assistant that answers with evidence' },
+  { cat: 6, name: 'Polarin AI Assistance', label: 'Polarin AI Assistance', note: 'answers backed by evidence' },
 ];
 
 // the exact vocabulary the immersion covered - nothing added
@@ -75,7 +75,7 @@ function Step({ n, when, kicker, title, id, stepRef, className = '', children })
       <span className="tlx-dot" aria-hidden="true"></span>
       <p className="tlx-kicker">
         <b>{n}</b>{kicker}
-        <span className="tlx-when-inline"> · {when}</span>
+        <span className="tlx-when-inline">, {when}</span>
       </p>
       {title ? <h3 className="tlx-h">{title}</h3> : null}
       {children}
@@ -394,7 +394,7 @@ export default function CurrentProject() {
             its own lean and the words have one now too. */}
         <div className="wrap hero-tilt-scene">
           <div className="hero-tilt">
-            <p className="hero-eyebrow rv">Current Project · <b>2022 - now</b></p>
+            <p className="hero-eyebrow rv">Work, <b>2022–now</b></p>
             {/* the recipe's headline: one hollow line, the rest solid, and the
                 accent on the terminal glyph. this page's sentence is the one that
                 is deliberately unfinished, so its terminal glyph is the animated
@@ -408,7 +408,7 @@ export default function CurrentProject() {
               Polarin
               <span className="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
             </h2>
-            <p className="hero-lede rv d2">Four years on one product, still going - from the first empty screen to the roadmap it runs on today.</p>
+            <p className="hero-lede rv d2">Four years on one product, from its first screen to its roadmap.</p>
 
             {/* the same in-page jump the hero has always offered - the GenAI
                 initiative is only ever featured once on this page (the spotlight
@@ -420,12 +420,12 @@ export default function CurrentProject() {
                 card's two lines did. */}
             <div className="soon-ctas rv d3">
               <button type="button" className="btn-ghost" onClick={() => scrollTo(spotRef)}>
-                Latest · Polarin AI Assistance <span aria-hidden="true">↓</span>
+                Latest: Polarin AI Assistance
               </button>
             </div>
           </div>
         </div>
-        <ScrollHint label="scroll the timeline" />
+        <ScrollHint label="Scroll" />
       </section>
 
       {/* 02 · the whole arc, as a sticky-stacked scroll timeline.
@@ -476,16 +476,16 @@ export default function CurrentProject() {
                 made was the doc rather than a screen. nothing was dropped from
                 that - the three inputs are the three clauses of the second
                 sentence. */}
-            <Step n="02" when="first months" kicker="Learning the domain" title="Joined as its first designer">
+            <Step n="02" when="2022" kicker="Learning the domain" title="Joined as its first designer">
               <p>Polarin was a name on a whiteboard and I was its first designer - no telecom background, no template to copy.</p>
 
               <div className="tl-fog">
-                <span className="tl-fog-l">day one, this was noise</span>
+                <span className="tl-fog-l">On day one, this was noise</span>
                 {FOG_WORDS.map((w, i) => (
                   <span className="tl-fog-w" key={w} style={{ animationDelay: `${260 + i * 120}ms` }}>{w}</span>
                 ))}
               </div>
-              <p className="tl-fog-cap">four months later it was the vocabulary I designed in <b>·</b> figma stayed shut until then</p>
+              <p className="tl-fog-cap">Four months later, it was the vocabulary I designed in. Figma stayed closed until then.</p>
 
               <p>Four months with the architects, structured interviews across sales, ops and engineering, every public telecom and NaaS doc I could find. No one had written the domain down yet, so the first thing I made wasn&apos;t a screen - it was that doc.</p>
             </Step>
@@ -497,8 +497,8 @@ export default function CurrentProject() {
                 GenAI card (6) now lives - they are one set of six parallel
                 categories that happens to be split over two steps, so the
                 numbering must not restart here. */}
-            <Step n="03" when="2022 - 2024" kicker="Building it, zero to one" title="Built from nothing">
-              <p>Five surfaces, one designer - a design system first, so screens could ship fast. Self-serve launched in 2023: 90 days of manual provisioning became 10 minutes.</p>
+            <Step n="03" when="2022–2024" kicker="Building it from zero" title="Built from nothing">
+              <p>Five products and one designer, so I built a design system first. Self-serve launched in 2023, and provisioning went from 90 days to 10 minutes.</p>
 
               <div className="tl-cs-grid">
                 <article className="tl-cs-card" role="button" tabIndex={0} onClick={() => openStudy('Customer Portal')} onKeyDown={cardKeys('Customer Portal')}>
@@ -512,9 +512,9 @@ export default function CurrentProject() {
                     </svg>
                   </span>
                   <h4>Customer Portal</h4>
-                  <div className="tl-cs-row"><span>about</span><p>the self-serve front door - order, manage, monitor connectivity</p></div>
-                  <div className="tl-cs-row"><span>role</span><p>designed it 0 → 1 · now own its roadmap & ship its frontend</p></div>
-                  <div className="tl-cs-foot"><span className="tl-cs-impact">3× <small>self-serve adoption</small></span><span className="tl-cs-link">Deep dive →</span></div>
+                  <div className="tl-cs-row"><span>What</span><p>Where customers order, manage and monitor their connections</p></div>
+                  <div className="tl-cs-row"><span>My role</span><p>Designed it from zero. Now I own its roadmap and ship its frontend</p></div>
+                  <div className="tl-cs-foot"><span className="tl-cs-impact">3× <small>self-serve adoption</small></span><span className="tl-cs-link">Read case study</span></div>
                 </article>
 
                 <article className="tl-cs-card" role="button" tabIndex={0} onClick={() => openStudy('Invoice Design')} onKeyDown={cardKeys('Invoice Design')}>
@@ -528,9 +528,9 @@ export default function CurrentProject() {
                     </svg>
                   </span>
                   <h4>Invoice Design</h4>
-                  <div className="tl-cs-row"><span>about</span><p>transparency for high-ticket billing - clarity for every second billed</p></div>
-                  <div className="tl-cs-row"><span>role</span><p>designed a template that adapts complicated billing to complicated products</p></div>
-                  <div className="tl-cs-foot"><span className="tl-cs-impact">trust <small>transparent · scalable</small></span><span className="tl-cs-link">Deep dive →</span></div>
+                  <div className="tl-cs-row"><span>What</span><p>Clear invoices for complex, high-value billing</p></div>
+                  <div className="tl-cs-row"><span>My role</span><p>Designed one invoice template that works for every product</p></div>
+                  <div className="tl-cs-foot"><span className="tl-cs-impact">Live <small>on every bill</small></span><span className="tl-cs-link">Read case study</span></div>
                 </article>
               </div>
 
@@ -544,8 +544,8 @@ export default function CurrentProject() {
                 started in, same as Knowledge Base and Developer Portal. the
                 hero's "latest" pointer now scrolls to this step rather than a
                 step of its own. */}
-            <Step n="04" when="2025 - now" kicker="Moving into product" title="Now: AI product manager" id="latest" stepRef={spotRef}>
-              <p>Same platform, different lens - PRDs, roadmaps, prioritisation, UAT, frontend deployment. AI runs the loop with me: real prototypes, not mockups.</p>
+            <Step n="04" when="2025–now" kicker="Moving into product" title="Now: AI product manager" id="latest" stepRef={spotRef}>
+              <p>The same platform, now as product manager: PRDs, roadmaps, prioritisation, UAT and frontend releases. I use AI to build working prototypes.</p>
 
               <div className="tl-cs-grid">
                 <article className="tl-cs-card" role="button" tabIndex={0} onClick={() => openStudy('Knowledge Base')} onKeyDown={cardKeys('Knowledge Base')}>
@@ -560,9 +560,9 @@ export default function CurrentProject() {
                     </svg>
                   </span>
                   <h4>Knowledge Base</h4>
-                  <div className="tl-cs-row"><span>about</span><p>an in-house docs portal on Strapi - content owners publish it, not engineers, and every page also exists as markdown any LLM can read</p></div>
-                  <div className="tl-cs-row"><span>role</span><p>designed it in Figma, built it with Claude Code · now designing the Jira → AI → approval pipeline</p></div>
-                  <div className="tl-cs-foot"><span className="tl-cs-impact">phase 1 <small>live · automation next</small></span><span className="tl-cs-link">Deep dive →</span></div>
+                  <div className="tl-cs-row"><span>What</span><p>An in-house docs portal on Strapi. Content owners publish without engineering, and every page is also available as markdown for AI tools</p></div>
+                  <div className="tl-cs-row"><span>My role</span><p>Designed it in Figma and built it with Claude Code. Now designing the Jira to AI to approval pipeline</p></div>
+                  <div className="tl-cs-foot"><span className="tl-cs-impact">Phase 1 <small>live, automation next</small></span><span className="tl-cs-link">Read case study</span></div>
                 </article>
 
                 <article className="tl-cs-card" role="button" tabIndex={0} onClick={() => openStudy('Developer Portal')} onKeyDown={cardKeys('Developer Portal')}>
@@ -576,9 +576,9 @@ export default function CurrentProject() {
                     </svg>
                   </span>
                   <h4>Developer Portal</h4>
-                  <div className="tl-cs-row"><span>about</span><p>customers with their own NMS asked to drive Polarin from inside it - so we productised the API we had already built for ourselves</p></div>
-                  <div className="tl-cs-row"><span>role</span><p>DX design, docs & frontend · PRD + pricing framework · volumetrics with engineering</p></div>
-                  <div className="tl-cs-foot"><span className="tl-cs-impact">upsell <small>live with customers</small></span><span className="tl-cs-link">Deep dive →</span></div>
+                  <div className="tl-cs-row"><span>What</span><p>Customers with their own network tools wanted to control Polarin from them, so we turned our internal API into a product</p></div>
+                  <div className="tl-cs-row"><span>My role</span><p>Developer experience, docs and frontend. PRD and pricing. Volumetrics with engineering</p></div>
+                  <div className="tl-cs-foot"><span className="tl-cs-impact">Live <small>with customers</small></span><span className="tl-cs-link">Read case study</span></div>
                 </article>
 
                 <article className="tl-cs-card" role="button" tabIndex={0} onClick={() => openStudy('Polarin AI Assistance')} onKeyDown={cardKeys('Polarin AI Assistance')}>
@@ -591,9 +591,9 @@ export default function CurrentProject() {
                     </svg>
                   </span>
                   <h4>Polarin AI Assistance</h4>
-                  <div className="tl-cs-row"><span>about</span><p>an assistant that turns &quot;how is my network doing?&quot; into a conclusion, the evidence behind it, and a next step the customer confirms</p></div>
-                  <div className="tl-cs-row"><span>role</span><p>product definition · AI behaviour &amp; guardrails · response design · frontend spec · built by a specialist AI delivery team</p></div>
-                  <div className="tl-cs-foot"><span className="tl-cs-impact">POC done <small>full build underway</small></span><span className="tl-cs-link">Deep dive →</span></div>
+                  <div className="tl-cs-row"><span>What</span><p>An assistant that answers &quot;how is my network doing?&quot; with a conclusion, the evidence and a next step</p></div>
+                  <div className="tl-cs-row"><span>My role</span><p>Product definition, AI behaviour and guardrails, response design and frontend spec. Built by a specialist AI team</p></div>
+                  <div className="tl-cs-foot"><span className="tl-cs-impact">Prototype done <small>full build underway</small></span><span className="tl-cs-link">Read case study</span></div>
                 </article>
               </div>
             </Step>
@@ -610,15 +610,15 @@ export default function CurrentProject() {
       <section className="zone zone-sink zone-cool-r" data-ch="Case Studies" ref={indexRef}>
         <div className="wrap tlx-index-sec">
           <p className="eyebrow rv">Every case study</p>
-          <h2 className="ch-title t-section rv d1">All six <span>case studies.</span></h2>
+          <h2 className="ch-title t-section rv d1">All five <span>case studies.</span></h2>
           <ul className="tlx-index rv d2">
-            {INDEX.map((c) => (
+            {INDEX.map((c, i) => (
               <li key={c.name}>
                 <button type="button" className="tlx-idx" onClick={() => openStudy(c.name)}>
-                  <span className="tlx-idx-n" data-cat={String(c.cat)}>{`0${c.cat}`}</span>
+                  <span className="tlx-idx-n" data-cat={String(c.cat)}>{`0${i + 1}`}</span>
                   <span className="tlx-idx-t">{c.label}</span>
                   <span className="tlx-idx-m">{c.note}</span>
-                  <span className="tlx-idx-go" aria-hidden="true">→</span>
+                  <span className="tlx-idx-go" aria-hidden="true">›</span>
                 </button>
               </li>
             ))}
@@ -630,7 +630,7 @@ export default function CurrentProject() {
       <section className="zone zone-lift" data-ch="Metrics">
         <div className="wrap metrics-sec">
           <p className="eyebrow rv" style={{ justifyContent: 'center' }}>Four years in</p>
-          <h2 className="ch-title t-section rv d1">What <span>moved.</span></h2>
+          <h2 className="ch-title t-section rv d1">Results.</h2>
           <div className="cs-stats rv d2" style={{ justifyContent: 'center' }}>
             {STATS.map((s) => (
               <CountStat key={s.label} {...s} />
@@ -645,7 +645,7 @@ export default function CurrentProject() {
           <h2 className="still-t rv">still building<i className="tcur"></i></h2>
           <div className="soon-bar rv d1" style={{ maxWidth: '280px', margin: '22px auto 0' }}><i></i></div>
           <div className="soon-ctas rv d2" style={{ justifyContent: 'center' }}>
-            <a className="btn-big" href="#/journey">The whole story - My Journey <span aria-hidden="true">→</span></a>
+            <a className="btn-big" href="#/journey">Read my journey</a>
             <a className="btn-ghost" href="#/">Home</a>
           </div>
         </div>

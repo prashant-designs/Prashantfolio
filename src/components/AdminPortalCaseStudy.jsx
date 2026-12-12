@@ -123,12 +123,12 @@ const CAPS = [
    the hero's .inv-meta, where it is one line instead of a section. */
 const TEAMS = [
   {
-    tag: 'CSD · customer service delivery',
+    tag: 'CSD, customer service delivery',
     q: 'Where is this order, and who has the next action?',
     chips: ['what is blocking activation', 'who owns the next step', 'when to escalate'],
   },
   {
-    tag: 'CX · customer experience',
+    tag: 'CX, customer experience',
     q: 'How is this customer’s service actually doing?',
     chips: ['visibility across their services', 'ready for the cadence call', 'reach out before they report it'],
   },
@@ -151,13 +151,13 @@ export default function AdminPortalCaseStudy({ onPrev, onNext, idx, total }) {
   return (
     <div className="inv-wrap">
       <div className="inv-hero">
-        <p className="eyebrow">Polarin · Admin Portal</p>
+        <p className="eyebrow">Polarin, Admin Portal</p>
         <h2>Order to activation, in one workspace.</h2>
         <p>The internal portal for the teams who deliver and support a service - not the customers who buy it.</p>
         <div className="inv-meta">
           <div><span>What it is</span><b>Internal customer ops portal</b></div>
           <div><span>Who logs in</span><b>CSD and CX teams</b></div>
-          <div><span>My role</span><b>Designer 2023-2024 · PM 2025-now</b></div>
+          <div><span>My role</span><b>Designer 2023-2024, PM 2025-now</b></div>
         </div>
       </div>
 
@@ -251,7 +251,7 @@ export default function AdminPortalCaseStudy({ onPrev, onNext, idx, total }) {
       <div className="ovl-nav">
         <button type="button" onClick={onPrev}>← Prev</button>
         <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next →</button>
+        <button type="button" onClick={onNext}>Next</button>
       </div>
     </div>
   );

@@ -71,7 +71,7 @@ const PAGES = [
     tags: ['Ops', 'Audit'],
   },
   {
-    tag: 'Page 3 · Annexure',
+    tag: 'Page 3: Annexure',
     title: 'Why did my charges change?',
     body: 'Per-service tables with active periods, rate tiers, upgrade callouts, add-on stacking. Fixed and PAYG sections use separate column schemas.',
     tags: ['Ops', 'Audit'],
@@ -79,9 +79,9 @@ const PAGES = [
 ];
 
 const SECTIONS = [
-  { id: 1, label: 'Page 1 · Snapshot' },
-  { id: 2, label: 'Page 2 · Breakdown' },
-  { id: 3, label: 'Page 3 · Annexure' },
+  { id: 1, label: 'Page 1: Snapshot' },
+  { id: 2, label: 'Page 2: Breakdown' },
+  { id: 3, label: 'Page 3: Annexure' },
 ];
 
 /* ---------------------------------------------------------------------------
@@ -426,7 +426,7 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
         <div className="inv-meta">
           <div><span>My role</span><b>Executive Experience Designer</b></div>
           <div><span>Output</span><b>PDF invoice + annexure</b></div>
-          <div><span>Status</span><b>Live · transparent, scalable</b></div>
+          <div><span>Status</span><b>Live, transparent, scalable</b></div>
         </div>
         <span className="cp-scroll" aria-hidden="true"><i></i>scroll</span>
       </div>
@@ -474,10 +474,10 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
             <div className="inv-mock">
               <div className="inv-mock-brand"><i></i>Polarin <span className="inv-mock-tag">Charge breakdown</span></div>
               <div className="inv-mock-table">
-                <div className="inv-mock-row head"><span>Sl. · product</span><span>Recurring</span><span>Total</span></div>
-                <div className="inv-mock-row"><span>01 · Port - <b>XXX</b></span><span>₹X,XX,XXX</span><b>₹X,XX,XXX</b></div>
-                <div className="inv-mock-row"><span>02 · Virtual Connection</span><span>₹X,XX,XXX</span><b>₹X,XX,XXX</b></div>
-                <div className="inv-mock-row"><span>03 · Port - <b>XXX</b></span><span>₹X,XX,XXX</span><b>₹X,XX,XXX</b></div>
+                <div className="inv-mock-row head"><span>Sl., product</span><span>Recurring</span><span>Total</span></div>
+                <div className="inv-mock-row"><span>01, Port - <b>XXX</b></span><span>₹X,XX,XXX</span><b>₹X,XX,XXX</b></div>
+                <div className="inv-mock-row"><span>02, Virtual Connection</span><span>₹X,XX,XXX</span><b>₹X,XX,XXX</b></div>
+                <div className="inv-mock-row"><span>03, Port - <b>XXX</b></span><span>₹X,XX,XXX</span><b>₹X,XX,XXX</b></div>
               </div>
               <div className="inv-mock-total"><span>Final payable amount</span><b>₹X,XX,XXX.XX</b></div>
             </div>
@@ -487,11 +487,11 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
         <div className="inv-page-shot ivs-rv" data-rv ref={(el) => { sectionRefs.current[3] = el; }} data-sec-id="3">
           <ZoomableShot src="/invoice/page3.png" alt="Page 3 - annexure">
             <div className="inv-mock">
-              <div className="inv-mock-brand"><i></i>Polarin <span className="inv-mock-tag">Annexure · per-service</span></div>
+              <div className="inv-mock-brand"><i></i>Polarin <span className="inv-mock-tag">Annexure, per-service</span></div>
               <div className="inv-mock-tiers">
-                <div className="inv-tier"><span>01a · Base rate</span><b>10 Gbps</b><span className="tag">15 days</span></div>
-                <div className="inv-tier"><span>02b · Permanent upgrade</span><b>120 Mbps</b><span className="tag">↑ upgrade</span></div>
-                <div className="inv-tier"><span>02c · Add-on active</span><b>+30 Mbps</b><span className="tag">add-on</span></div>
+                <div className="inv-tier"><span>01a, Base rate</span><b>10 Gbps</b><span className="tag">15 days</span></div>
+                <div className="inv-tier"><span>02b, Permanent upgrade</span><b>120 Mbps</b><span className="tag">↑ upgrade</span></div>
+                <div className="inv-tier"><span>02c, Add-on active</span><b>+30 Mbps</b><span className="tag">add-on</span></div>
               </div>
             </div>
           </ZoomableShot>
@@ -503,7 +503,7 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
       <div className="ovl-nav">
         <button type="button" onClick={onPrev}>← Prev</button>
         <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next →</button>
+        <button type="button" onClick={onNext}>Next</button>
       </div>
     </div>
   );

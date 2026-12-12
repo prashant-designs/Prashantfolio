@@ -29,7 +29,7 @@ const SHEET = {
   q: 'What is happening with my ticket?',
   rows: [
     { k: 'Underlying need', v: 'Clarity on progress.' },
-    { k: 'Useful answer', v: 'Status · last action · owner · expected resolution.' },
+    { k: 'Useful answer', v: 'Status, last action, owner, expected resolution.' },
     { k: 'Source owner', v: 'Network operations / support.' },
     { k: 'If ambiguous', v: 'Ask for the ticket or the affected service.' },
   ],
@@ -57,7 +57,7 @@ const SOURCES = [
 /* the answer, as four stacked blocks - the order is the product */
 const STACK = [
   { k: 'What should I know?', v: 'One port needs your attention.' },
-  { k: 'What is the evidence?', v: '99.21%', sub: 'availability · target 99.70%', metric: true },
+  { k: 'What is the evidence?', v: '99.21%', sub: 'availability, target 99.70%', metric: true },
   { k: 'What does that mean?', v: 'The connection fell below its target.' },
   { k: 'What do I do next?', v: 'Review a ticket with evidence attached →', act: true },
 ];
@@ -277,8 +277,8 @@ function useCosmos(canvasRef, wrapRef) {
 
       // a faint ground glow, so the field sits in the page rather than on it
       const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 1.7);
-      halo.addColorStop(0, 'rgba(92,200,222,0.07)');
-      halo.addColorStop(0.55, 'rgba(92,200,222,0.025)');
+      halo.addColorStop(0, 'rgba(0,0,0,0.04)');
+      halo.addColorStop(0.55, 'rgba(0,0,0,0.015)');
       halo.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = halo;
       ctx.fillRect(cx - radius * 2, cy - radius * 2, radius * 4, radius * 4);
@@ -288,7 +288,7 @@ function useCosmos(canvasRef, wrapRef) {
       ctx.lineWidth = 1;
       for (let k = 0; k < 3; k++) {
         ctx.globalAlpha = 0.05;
-        ctx.strokeStyle = '#6FD6EC';
+        ctx.strokeStyle = '#1D1D1F';
         ctx.beginPath();
         ctx.ellipse(cx, cy, radius * (0.62 + k * 0.12), radius * (0.26 + k * 0.08), t * 0.04 * (k % 2 ? -1 : 1) + k * 1.05 + ptr.lean, 0, Math.PI * 2);
         ctx.stroke();
@@ -298,9 +298,9 @@ function useCosmos(canvasRef, wrapRef) {
       // it sits under body copy
       const core = radius * 0.16;
       const orb = ctx.createRadialGradient(cx - core * 0.3, cy - core * 0.35, 0, cx, cy, core * 1.6);
-      orb.addColorStop(0, 'rgba(225,248,252,0.2)');
-      orb.addColorStop(0.45, 'rgba(120,205,225,0.1)');
-      orb.addColorStop(1, 'rgba(92,200,222,0)');
+      orb.addColorStop(0, 'rgba(0,0,0,0.12)');
+      orb.addColorStop(0.45, 'rgba(0,0,0,0.06)');
+      orb.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.globalAlpha = 1;
       ctx.fillStyle = orb;
       ctx.beginPath();
@@ -308,7 +308,7 @@ function useCosmos(canvasRef, wrapRef) {
       ctx.fill();
       const st4 = core * 0.34;
       ctx.globalAlpha = 0.14;
-      ctx.fillStyle = '#E6FAFE';
+      ctx.fillStyle = '#1D1D1F';
       ctx.beginPath();
       ctx.moveTo(cx, cy - st4);
       ctx.quadraticCurveTo(cx, cy, cx + st4, cy);
@@ -340,7 +340,7 @@ function useCosmos(canvasRef, wrapRef) {
           const len = Math.hypot(d.x - n.x, d.y - n.y);
           if (len < radius * 0.22) {
             ctx.globalAlpha = (0.04 + depth * 0.05) * (1 + near * 2);
-            ctx.strokeStyle = '#5FB8CC';
+            ctx.strokeStyle = '#48484A';
             ctx.beginPath();
             ctx.moveTo(d.x, d.y);
             ctx.lineTo(n.x, n.y);
@@ -443,7 +443,7 @@ function Workspace() {
             <b>In this conversation</b>
             <p><span>Services</span>6 live ports</p>
             <p><span>Period</span>Last 30 days</p>
-            <p><span>Sources</span>Metrics · Reports · Alerts</p>
+            <p><span>Sources</span>Metrics, Reports, Alerts</p>
           </div>
         </div>
       </div>
@@ -468,7 +468,7 @@ function LaunchFilm() {
   };
   return (
     <div className="gax-film">
-      <span className="gax-eyebrow">The launch film · 45 seconds</span>
+      <span className="gax-eyebrow">The launch film, 45 seconds</span>
       <figure className="kbm-frame gax-film-frame">
         <video ref={vid} src="/gax/gax-launch.mp4" autoPlay muted loop playsInline preload="metadata" />
         <button type="button" className="gax-film-snd" aria-pressed={sound} onClick={toggle}>
@@ -530,7 +530,7 @@ const PROBLEM = [
 
 const DISCOVERY = [
   <div className="gax-wide" key="sheet">
-    <span className="gax-eyebrow">Discovery artifact · one row per real question</span>
+    <span className="gax-eyebrow">Discovery artifact, one row per real question</span>
     <div className="gax-sheet gax-tilt">
       <div className="gax-sheet-h"><span>Questionnaire</span><i>example entry</i></div>
       <p className="gax-sheet-q">&quot;{SHEET.q}&quot;</p>
@@ -697,14 +697,14 @@ const PROOF = [
     key="s-diagnose"
     src="/gax/gax-diagnose.jpg"
     alt="A diagnosis of Bengaluru flapping: an availability trend, a likely physical-path cause marked confidence medium, not confirmed, and its sample sources"
-    eyebrow="02 · in the prototype"
+    eyebrow="02, in the prototype"
     note={{ title: 'A likely cause - marked “not confirmed”', body: 'Confidence and sources sit beside the claim.' }}
   />,
   <Shot
     key="s-handoff"
     src="/gax/gax-handoff.jpg"
     alt="Your handoff is prepared for the NOC, listing the full conversation, sample diagnostic results, checks already performed and attachments"
-    eyebrow="03 · in the prototype"
+    eyebrow="03, in the prototype"
     note={{ title: 'The NOC gets the whole story', body: 'Conversation, diagnostics and checks already run - nobody starts over.' }}
   />,
   <div className="gax-wide" key="crit">
@@ -755,7 +755,7 @@ export default function GenAICaseStudy({ onPrev, onNext, idx, total }) {
         <div className="inv-meta">
           <div><span>My role</span><b>Product definition → frontend spec</b></div>
           <div><span>Built with</span><b>A specialist AI delivery team</b></div>
-          <div><span>Status</span><b>POC done · full build underway</b></div>
+          <div><span>Status</span><b>POC done, full build underway</b></div>
         </div>
         <span className="cp-scroll" aria-hidden="true"><i></i>scroll</span>
       </div>
@@ -769,7 +769,7 @@ export default function GenAICaseStudy({ onPrev, onNext, idx, total }) {
       <div className="ovl-nav">
         <button type="button" onClick={onPrev}>← Prev</button>
         <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next →</button>
+        <button type="button" onClick={onNext}>Next</button>
       </div>
     </div>
   );

@@ -4,12 +4,12 @@ import useHeroPointer from '../useHeroPointer';
 
 const CROSSING = [
   {
-    yr: '2022 - 2025',
-    role: 'Executive → Senior Executive UI/UX Designer',
+    yr: '2022–2025',
+    role: 'Executive, then Senior Executive UI/UX designer',
     qPre: 'Does it ',
     qEm: 'hold up',
     qPost: '?',
-    body: 'First designer in the building. Every customer-portal module 0 → 1, then the design system every surface still runs on.',
+    body: 'First designer at the company. I designed every customer portal module from zero, then the design system all products still use.',
     word: 'SYSTEMS',
   },
   {
@@ -18,16 +18,16 @@ const CROSSING = [
     qPre: 'Is it the ',
     qEm: 'right thing',
     qPost: ' to build?',
-    body: 'Roadmap ownership across both portals. Priorities argued from support data, usage analytics and customer interviews.',
+    body: 'I own the roadmap for both portals. Priorities come from support data, usage analytics and customer interviews.',
     word: 'ROADMAPS',
   },
   {
     yr: 'Now',
-    role: 'Product · forward-deployed',
+    role: 'Product, working with customers',
     qPre: 'Can I take it ',
     qEm: 'all the way',
     qPost: '?',
-    body: 'Requirements with the customer, design, and the deployment itself - one person from the ask to the thing running.',
+    body: 'I gather requirements with the customer, design the solution and release it myself.',
     word: 'DEPLOYED',
   },
 ];
@@ -57,7 +57,7 @@ function PixelBlueprint() {
         <circle className="draw amber sd" cx="230" cy="266" r="16" />
         <circle className="draw amber sd" cx="366" cy="266" r="16" />
       </svg>
-      <p className="bp-cap">fig. 1 - three enterprise products, redrawn - <b>+28% task completion · −35% drop-off</b></p>
+      <p className="bp-cap">Three enterprise products, redesigned: <b>task completion up 28%, drop-off down 35%</b></p>
     </div>
   );
 }
@@ -90,7 +90,7 @@ function TheCrossing() {
             ref={(el) => { refs.current[i] = el; }}
             data-idx={i}
           >
-            <div className="yr"><b>{c.yr}</b> · {c.role}</div>
+            <div className="yr"><b>{c.yr}</b>, {c.role}</div>
             <h3>&quot;{c.qPre}<em>{c.qEm}</em>{c.qPost}&quot;</h3>
             <p>{c.body}</p>
           </div>
@@ -104,7 +104,7 @@ function TheCrossing() {
           instead. both stop moving under prefers-reduced-motion. */}
       <div className="cross-right" aria-hidden="true">
         <div className={`artifact ${active === 0 ? 'on' : ''}`}>
-          <div className="art-bar"><i style={{ background: '#3696B1' }}></i>customer portal · design system</div>
+          <div className="art-bar"><i style={{ background: '#1D1D1F' }}></i>customer portal, design system</div>
           <div className="art-swap">
             <img src="/journey/jr-portal.jpg" alt="" loading="lazy" />
             <img src="/journey/jr-ds.jpg" alt="" loading="lazy" />
@@ -112,7 +112,7 @@ function TheCrossing() {
         </div>
 
         <div className={`artifact ${active === 1 ? 'on' : ''}`}>
-          <div className="art-bar"><i style={{ background: 'var(--rose)' }}></i>roadmap · argued, not assumed</div>
+          <div className="art-bar"><i style={{ background: 'var(--rose)' }}></i>roadmap, based on evidence</div>
           <div className="art-fx">
             <div className="fx-signals">
               <span>support data</span><span>usage analytics</span><span>interviews</span>
@@ -138,7 +138,7 @@ function TheCrossing() {
               ))}
               <span className="fx-dot"></span>
             </div>
-            <p className="fx-cap">no handoff in the middle</p>
+            <p className="fx-cap">No handoff in between</p>
           </div>
         </div>
       </div>
@@ -325,10 +325,10 @@ export default function MyJourney() {
       outGs.forEach((g, i) => { g.style.opacity = clamp((p - 0.68) * 4 - i * 0.45, 0, 1); });
       if (multCap) {
         multCap.textContent = p < 0.45
-          ? 'Five skills, entering the same node…'
+          ? 'Five skills, one person.'
           : p < 0.72
-            ? 'No handoffs. No translation loss.'
-            : 'One PM. This is what Lightstorm got back.';
+            ? 'No handoffs between people.'
+            : 'The results at Lightstorm.';
       }
     };
 
@@ -375,9 +375,9 @@ export default function MyJourney() {
             site's drawn grid by the CSS before they are spent, so a chip's
             corner lands on an intersection instead of near one. see THE AMBIENT
             SNAP in index.css. */}
-        <span className="glyph" data-depth="18" style={{ '--hero-amb-top': '17%', '--hero-amb-right': '7%' }}>⚡ portal-prd-v3.md</span>
-        <span className="glyph" data-depth="30" style={{ '--hero-amb-top': '25%', '--hero-amb-right': '24%' }}>✦ ai --pair</span>
-        <span className="glyph" data-depth="24" style={{ '--hero-amb-top': '76%', '--hero-amb-right': '11%' }}>▷ vercel --prod</span>
+        <span className="glyph" data-depth="18" style={{ '--hero-amb-top': '17%', '--hero-amb-right': '7%' }}>portal-prd-v3.md</span>
+        <span className="glyph" data-depth="30" style={{ '--hero-amb-top': '25%', '--hero-amb-right': '24%' }}>ai --pair</span>
+        <span className="glyph" data-depth="24" style={{ '--hero-amb-top': '76%', '--hero-amb-right': '11%' }}>vercel --prod</span>
         <svg className="hero-map" viewBox="0 0 220 320" aria-hidden="true">
           <path className="hm-path" d="M40 280 C 20 200, 140 220, 120 140 C 100 60, 200 80, 180 30" />
           <circle className="hm-dot" cx="40" cy="280" r="6" />
@@ -394,45 +394,44 @@ export default function MyJourney() {
             compose translateY(var(--rv-y)) now, so the numbers are .rv's. */}
         <div className="wrap hero-inner hero-tilt-scene">
           <div id="heroCard" className="hero-tilt">
-            <p className="hero-eyebrow rv">My Journey · <b>three chapters</b></p>
+            <p className="hero-eyebrow rv">My journey, <b>in three chapters</b></p>
             {/* the recipe's headline: solid lines, ONE hollow line, and the
                 accent on the terminal full stop. the middle line used to be a
                 third treatment - mid-grey --mute - which made this the only
                 headline on the site arguing three levels of emphasis at once. */}
             <h1 className="hero-title rv d1">
-              Every product<br />
-              is a story.<br />
-              <span className="hero-hollow">I ship the plot</span><span className="hero-dot">.</span>
+              Designer first.<br />
+              <span className="hero-hollow">Product manager now</span><span className="hero-dot">.</span>
             </h1>
-            <p className="hero-lede rv d2">First designer at <b>Lightstorm</b>. Now I ship the whole loop myself.</p>
+            <p className="hero-lede rv d2">First designer at <b>Lightstorm</b>. Now I take features from the first request to release.</p>
             {/* plain scrollIntoView rather than an href anchor, for the reason
                 Current Project's hero jump gives: the site is on hash routing
                 (#/journey), so a `#ch1` href would be read as a route. */}
             <div className="soon-ctas rv d3">
               <button type="button" className="btn-ghost" onClick={() => scrollToChapterOne()}>
-                Start at Chapter 01 <span aria-hidden="true">↓</span>
+                Start reading
               </button>
             </div>
           </div>
         </div>
-        <ScrollHint label="Scroll to begin" />
+        <ScrollHint label="Scroll" />
       </section>
 
       {/* CH1 - THE PIXEL YEARS */}
       <section id="ch1" className="sec-cushion zone zone-lift" data-ch="Ch.1 - The Pixel Years">
         <div className="wrap ch-head">
-          <p className="ch-num rv"><b>Chapter 01</b> · 2017 - 2022 · Bangalore</p>
+          <p className="ch-num rv"><b>Chapter 01</b>, 2017–2022, Bangalore</p>
           <h2 className="ch-title rv d1">The Pixel <span>Years.</span></h2>
           <div className="ch1-creds rv d2">
-            <span className="chip">B.Des · FDDI Noida · 2017-2021</span>
-            <span className="chip">UI/UX Designer · Peepal Design · 2021-2022</span>
-            <span className="chip">UX-PM Certification · Level 1 & 2</span>
+            <span className="chip">B.Des, FDDI Noida, 2017–2021</span>
+            <span className="chip">UI/UX designer, Peepal Design, 2021–2022</span>
+            <span className="chip">UX-PM certification, levels 1 and 2</span>
           </div>
         </div>
         <div className="scene" id="scene-ch1" style={{ height: '220vh' }}>
           <div className="pin">
             <div className="wrap ch1-grid">
-              <p className="wr" id="wr1">A design degree, then the trenches at a Bangalore studio - redesigning three enterprise B2B products. Task completion rose 28%. Drop-off fell 35%. And one lesson stuck for good: <i className="hot">the interface is never the product.</i> <i className="lnk">The decision behind it is.</i></p>
+              <p className="wr" id="wr1">A design degree, then a Bangalore design studio, where I redesigned three enterprise B2B products. Task completion rose 28%. Drop-off fell 35%. And one lesson stuck for good: <i className="hot">the interface is never the product.</i> <i className="lnk">The decision behind it is.</i></p>
               <PixelBlueprint />
             </div>
           </div>
@@ -446,9 +445,9 @@ export default function MyJourney() {
           by scroll math, same reason About's .orbit loop was left alone. */}
       <section id="ch2" className="sec-cushion zone zone-sink zone-duo flip" data-ch="Ch.2 - The Crossing">
         <div className="wrap ch-head">
-          <p className="ch-num rv"><b>Chapter 02</b> · Nov 2022 - Now · Lightstorm · Promoted 2×</p>
+          <p className="ch-num rv"><b>Chapter 02</b>, 2022–now, Lightstorm, promoted twice</p>
           <h2 className="ch-title rv d1">The <span>Crossing.</span></h2>
-          <p className="ch-lede rv d2">I joined Lightstorm as its first designer. Three promotions later the title says product - but it was always the same question, asked three sizes bigger.</p>
+          <p className="ch-lede rv d2">I joined Lightstorm as its first designer. Two promotions later, my title is in product. The question stayed the same; the scope grew.</p>
         </div>
         <div className="wrap">
           <TheCrossing />
@@ -458,9 +457,9 @@ export default function MyJourney() {
       {/* CH3 - THE MULTIPLIER */}
       <section id="ch3" className="sec-cushion zone zone-lift-hi zone-cool" data-ch="Ch.3 - The Multiplier">
         <div className="wrap ch-head ch-center">
-          <p className="ch-num rv"><b>Chapter 03</b> · Why it matters to an org</p>
+          <p className="ch-num rv"><b>Chapter 03</b>, why it matters to a team</p>
           <h2 className="ch-title rv d1">The <span>Multiplier.</span></h2>
-          <p className="ch-lede rv d2">Five disciplines usually live in five people, five backlogs, five handoffs. Here&apos;s what happened at Lightstorm when they routed through one.</p>
+          <p className="ch-lede rv d2">These five skills usually sit with five people. At Lightstorm they sit with one. This is what changed.</p>
         </div>
         <div className="scene" id="scene-ch3" style={{ height: '300vh' }}>
           <div className="pin">
@@ -473,12 +472,12 @@ export default function MyJourney() {
           Ch.2, dark Ch.3, light close. */}
       <section className="epi zone zone-sink flip" id="epi" data-ch="Epilogue">
         <div className="wrap">
-          <p className="eyebrow rv">Epilogue · Your move</p>
-          <h2 className="rv d1">The next chapter is <span className="hot">unwritten.</span></h2>
-          <p className="rv d2">Enterprise B2B, 5+ years, and one conviction: product, design, and AI-speed delivery should be
-          one job, not three. If you&apos;re building something that agrees - let&apos;s talk.</p>
+          <p className="eyebrow rv">What&apos;s next</p>
+          <h2 className="rv d1">Let&apos;s <span className="hot">talk.</span></h2>
+          <p className="rv d2">Five years in enterprise B2B. I&apos;m looking for a team where design, product and delivery
+          work as one. If that&apos;s you, I&apos;d like to hear from you.</p>
           <div className="epi-row rv d3">
-            <a className="btn-big" href="mailto:prashant.kumar3058@gmail.com">prashant.kumar3058@gmail.com <span aria-hidden="true">→</span></a>
+            <a className="btn-big" href="mailto:prashant.kumar3058@gmail.com">Email me</a>
             <a className="btn-ghost" href="https://www.linkedin.com/in/prashant-kumar100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a className="btn-ghost" href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a className="btn-ghost" href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>

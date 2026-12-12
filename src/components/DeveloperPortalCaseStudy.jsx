@@ -290,7 +290,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <div className="inv-meta">
           <div><span>My role</span><b>Product definition → DX design → frontend</b></div>
           <div><span>Output</span><b>236 endpoints, live portal</b></div>
-          <div><span>Status</span><b>Live · already upselling</b></div>
+          <div><span>Status</span><b>Live, already upselling</b></div>
         </div>
         <span className="cp-scroll" aria-hidden="true"><i></i>scroll</span>
       </div>
@@ -302,7 +302,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
       <div className="ovl-nav">
         <button type="button" onClick={onPrev}>← Prev</button>
         <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next →</button>
+        <button type="button" onClick={onNext}>Next</button>
       </div>
     </div>
   );

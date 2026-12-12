@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import ScrollHint from '../components/ScrollHint';
 import useHeroPointer from '../useHeroPointer';
+import LineIcon from '../components/LineIcon';
 
 const MIX = {
   design: {
     name: 'design',
     pct: '40%',
     title: 'Part designer',
-    list: ['UI & UX craft', 'design systems', 'interaction & motion', '0 → 1 from a blank file'],
+    list: ['UI and UX design', 'Design systems', 'Interaction and motion', 'New products from a blank file'],
   },
   product: {
     name: 'product',
     pct: '35%',
     title: 'Part PM',
-    list: ['roadmaps & PRDs', 'pricing & volumetrics', 'discovery & interviews', 'ruthless prioritisation'],
+    list: ['Roadmaps and PRDs', 'Pricing and volumetrics', 'Discovery and interviews', 'Prioritisation'],
   },
   build: {
     name: 'builder',
     pct: '25%',
     title: 'Part builder',
-    list: ['AI-native builds - spec to shipped frontend', 'frontend that ships to prod', '3D, motion & prototypes', 'hands-on craft - leather & tools'],
+    list: ['Frontend I ship to production', 'Building with AI tools', '3D, motion and prototypes', 'Handmade leather goods'],
   },
 };
 
@@ -36,10 +37,10 @@ const MIX = {
 const SKILLS = [
   { label: 'Figma', v: 95, c: 'var(--bar-1)' },
   { label: 'AI-assisted building', v: 92, c: 'var(--bar-2)' },
-  { label: 'design systems', v: 90, c: 'var(--bar-3)' },
-  { label: 'product & PRDs', v: 86, c: 'var(--bar-4)' },
-  { label: 'crafting accessories', v: 80, c: 'var(--bar-5)' },
-  { label: '3D & animation', v: 74, c: 'var(--bar-6)' },
+  { label: 'Design systems', v: 90, c: 'var(--bar-3)' },
+  { label: 'Product and PRDs', v: 86, c: 'var(--bar-4)' },
+  { label: 'Leather craft', v: 80, c: 'var(--bar-5)' },
+  { label: '3D and animation', v: 74, c: 'var(--bar-6)' },
 ];
 
 /* the opening fold's three ambient chips - see THE AMBIENT CHIP in
@@ -57,12 +58,12 @@ const HERO_CHIPS = [
 ];
 
 const FACTS = [
-  { ic: '🎬', t: 'free time = films - the longer, the better' },
-  { ic: '🚗', t: 'love to drive · playlists are non-negotiable' },
-  { ic: '🤖', t: 'love to build - AI tools are my workshop' },
-  { ic: '🧠', t: '3D models & animation, purely for the joy of it' },
-  { ic: '🧵', t: 'I craft accessories by hand - wallets, bags, straps' },
-  { ic: '⚡', t: 'prototype → product - if I can spec it, I can ship it' },
+  { ic: 'film', t: 'Long films in my free time' },
+  { ic: 'car', t: 'Long drives with a good playlist' },
+  { ic: 'chip', t: 'Building small tools with AI' },
+  { ic: 'cube', t: '3D modelling and animation' },
+  { ic: 'needle', t: 'Handmade wallets, bags and straps' },
+  { ic: 'bolt', t: 'Turning prototypes into products' },
 ];
 
 const MIX_ORDER = ['design', 'product', 'build'];
@@ -210,7 +211,7 @@ export default function About() {
             data-depth={c.depth}
             style={{ '--hero-amb-top': c.top, '--hero-amb-right': c.right }}
           >
-            {MIX[c.key].name} · {MIX[c.key].pct}
+            {MIX[c.key].name}, {MIX[c.key].pct}
           </span>
         ))}
         {/* the tilt scene and the tilt card are the shared pair from
@@ -226,8 +227,8 @@ export default function About() {
             twice. */}
         <div className="wrap hero-tilt-scene">
           <div className="hero-tilt">
-            <p className="hero-eyebrow rv">About · <b>Prashant Kumar</b></p>
-            <h1 className="hero-title rv d1">about<span className="hero-dot">.</span></h1>
+            <p className="hero-eyebrow rv">Prashant Kumar, <b>product designer and product manager</b></p>
+            <h1 className="hero-title rv d1">About<span className="hero-dot">.</span></h1>
             <div className="ab-intro">
               {/* two things still want to transform the portrait - the shared
                   reveal and its own hover lift - and one element can only carry
@@ -248,23 +249,23 @@ export default function About() {
                 />
               </span>
               <div>
-                <p className="hero-lede rv d2">I&apos;m Prashant - product manager at Lightstorm, building <b>Polarin</b>, India&apos;s first self-serve NaaS platform. Designer by training, builder by habit: I ship the things I spec.</p>
-                <p className="hero-lede rv d3">Four years ago I was the first designer on a whiteboard idea. Now I run its roadmap - and still push its frontend to production myself.</p>
+                <p className="hero-lede rv d2">I&apos;m Prashant - product manager at Lightstorm, building <b>Polarin</b>, India&apos;s first self-serve NaaS platform. Designer by training. I also write the specs and ship the frontend.</p>
+                <p className="hero-lede rv d3">I joined in 2022 as Polarin&apos;s first designer. Today I manage its roadmap and still ship its frontend.</p>
                 <div className="soon-ctas rv d3">
-                  <a className="btn-ghost" href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé <span aria-hidden="true">↓</span></a>
-                  <a className="btn-ghost" href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                  <a className="btn-ghost" href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer">Download résumé</a>
+                  <a className="btn-ghost" href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <ScrollHint label="scroll to the mix" />
+        <ScrollHint label="Scroll" />
       </section>
 
       <section className="ab-split zone zone-lift flip" data-ch="The Mix">
         <div className="wrap">
-          <p className="eyebrow rv">- what I&apos;m made of</p>
-          <h2 className="ab-h rv d1">Part designer. Part PM.<br /><em>All builder.</em></h2>
+          <p className="eyebrow rv">What I do</p>
+          <h2 className="ab-h rv d1">Designer, product manager<br /><em>and builder.</em></h2>
         </div>
         {/* pinned, the same mechanism as the "My Process" orbit below: a .scene
             of explicit height holds .pin in place while its own scroll
@@ -317,7 +318,7 @@ export default function About() {
                 <ul>
                   {d.list.map((x) => <li key={x}>{x}</li>)}
                 </ul>
-                <p className="ab-mix-hint">scroll to see all three - or hover to jump →</p>
+                <p className="ab-mix-hint">Scroll or hover to see each part.</p>
               </div>
             </div>
           </div>
@@ -326,9 +327,9 @@ export default function About() {
 
       <section className="ab-split zone zone-sink zone-cool" data-ch="My Process">
         <div className="wrap">
-          <p className="eyebrow rv">- how I work</p>
-          <h2 className="ab-h rv d1">My process, <em>end to end.</em></h2>
-          <p className="ab-lede2 rv d2">One person, end to end - AI collapsing the distance between a question and a shipped answer. Scroll to run one full cycle; the orbit turns with you.</p>
+          <p className="eyebrow rv">How I work</p>
+          <h2 className="ab-h rv d1">My process.</h2>
+          <p className="ab-lede2 rv d2">How a feature goes from a question to production. Scroll to step through it.</p>
         </div>
         <div className="scene loop-scene" ref={loopSceneRef} style={{ height: '320vh' }}>
           <div className="pin">
@@ -346,21 +347,21 @@ export default function About() {
               </div>
               <div className="loop-steps">
                 <div className="lstep" data-ls="0"><div className="n">01</div><div>
-                  <h3>Discover <span>hours, not weeks</span></h3>
-                  <p>Support data, usage analytics, and customer interviews - synthesized by AI into friction themes and jobs-to-be-done I can interrogate, rank, and challenge.</p></div></div>
+                  <h3>Discover <span>research</span></h3>
+                  <p>I combine support tickets, usage data and customer interviews, use AI to group them into themes, and pick the problems that matter most.</p></div></div>
                 <div className="lstep" data-ls="1"><div className="n">02</div><div>
-                  <h3>Define <span>PRDs that argue back</span></h3>
-                  <p><b>PRDs, user stories, and OKRs</b> drafted with AI as a sparring partner - it red-teams assumptions and pressure-tests success metrics before engineering reads a word.</p></div></div>
+                  <h3>Define <span>requirements</span></h3>
+                  <p>I write the <b>PRD, user stories and success metrics</b>, and use AI to check them for gaps before engineering starts.</p></div></div>
                 <div className="lstep" data-ls="2"><div className="n">03</div><div>
-                  <h3>Prototype <span>high-fidelity, working</span></h3>
-                  <p>Not wireframes - <b>rapid POCs on the Polarin design system</b>, built in Figma and AI-paired. Design instincts from the pixel years, speed from the AI loop.</p></div></div>
+                  <h3>Prototype <span>working prototypes</span></h3>
+                  <p>I build <b>working prototypes on the Polarin design system</b>, in Figma and in code, instead of static wireframes.</p></div></div>
                 <div className="lstep" data-ls="3"><div className="n">04</div><div>
-                  <h3>Validate <span>test the real thing</span></h3>
-                  <p>Customers click actual software in week one. Signals sharpen, feedback gets honest, and <b>bad ideas die cheap</b> - before they cost a sprint.</p></div></div>
+                  <h3>Validate <span>user testing</span></h3>
+                  <p>Customers try the prototype in the first week, so <b>weak ideas are dropped early</b>, before they reach a sprint.</p></div></div>
                 <div className="lstep" data-ls="4"><div className="n">05</div><div>
-                  <h3>Deploy <span>evidence, not opinions</span></h3>
-                  <p>Frontend changes ship <b>directly from spec to production - AI-paired build, deployed on Vercel</b>. Handoffs become head starts.</p>
-                  <div className="loop-reset"><span className="loop-reset-ic" aria-hidden="true">↻</span> then the loop turns again - back to <b>01 Discover</b></div>
+                  <h3>Deploy <span>release</span></h3>
+                  <p>I ship <b>frontend changes myself, from spec to production on Vercel</b>, so there is no handoff to wait on.</p>
+                  <div className="loop-reset"><span className="loop-reset-ic" aria-hidden="true">↻</span> then back to <b>Discover</b></div>
                 </div></div>
               </div>
             </div>
@@ -370,10 +371,10 @@ export default function About() {
 
       <section className="ab-skills zone zone-lift flip" data-ch="Skills">
         <div className="wrap">
-          <p className="eyebrow rv">- my skills, honestly</p>
-          <h2 className="ab-h rv d1">The chart HR never asks for.</h2>
+          <p className="eyebrow rv">How I rate my skills</p>
+          <h2 className="ab-h rv d1">Skills.</h2>
           <div className={`ab-chart rv d2 ${chartIn ? 'in' : ''}`} ref={chartRef}>
-            <div className="ab-axis"><span>jedi</span><span>ninja</span><span>geek</span><span>newbie</span></div>
+            <div className="ab-axis"><span>expert</span><span>advanced</span><span>intermediate</span><span>beginner</span></div>
             <div className="ab-bars">
               {SKILLS.map((s, i) => (
                 <div className="ab-bar" key={s.label} style={{ '--h': `${s.v}%`, '--c': s.c }}>
@@ -388,12 +389,12 @@ export default function About() {
 
       <section className="ab-facts zone zone-sink" data-ch="Facts">
         <div className="wrap">
-          <p className="eyebrow rv">- off the clock</p>
-          <h2 className="ab-h rv d1">Random facts.</h2>
+          <p className="eyebrow rv">Off the clock</p>
+          <h2 className="ab-h rv d1">Outside work.</h2>
           <div className="ab-grid">
             {FACTS.map((f, i) => (
               <div className={`ab-fact rv d${(i % 3) + 1}`} key={f.t}>
-                <span>{f.ic}</span>
+                <span><LineIcon name={f.ic} /></span>
                 <p>{f.t}</p>
               </div>
             ))}
@@ -407,12 +408,12 @@ export default function About() {
           footer, so it stays on the page's own stock. */}
       <section className="ab-journey zone zone-lift-hi" data-ch="My Journey">
         <div className="wrap">
-          <p className="eyebrow rv">- the long version</p>
-          <h2 className="ab-big rv d1">the full story lives<br />in <span>three chapters.</span></h2>
-          <p className="ab-lede rv d2">Pixel years - the crossing - the multiplier. How a designer became the product manager of the thing he designed - told as a scroll.</p>
+          <p className="eyebrow rv">My journey</p>
+          <h2 className="ab-big rv d1">The full story,<br />in <span>three chapters.</span></h2>
+          <p className="ab-lede rv d2">How a designer became the product manager of the product he designed.</p>
           <div className="soon-ctas rv d3">
-            <a className="btn-big" href="#/journey">Open My Journey →</a>
-            <a className="btn-ghost" href="#/current">See what I&apos;m building →</a>
+            <a className="btn-big" href="#/journey">Read my journey</a>
+            <a className="btn-ghost" href="#/current">See my work</a>
           </div>
         </div>
       </section>

@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
+import LineIcon from './LineIcon';
 
 const prefersReducedMotion = typeof window !== 'undefined'
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const CJ_STEPS = [
-  { d: 0, i: '📢', t: 'the need', x: 'Ananya needs to connect her new Mumbai datacenter to AWS ap-south-1.', w: '' },
-  { d: 3, i: '🔍', t: 'research vendors', x: 'Googling begins. Every pricing page says "Contact Sales."', w: 'no way to compare options, pricing or availability in one place' },
-  { d: 10, i: '📞', t: 'call vendor #1', x: 'Transferred 3 times. Finally a rep - who asks for a Letter of Authorization and a site survey.', w: '47-minute average hold time · no self-serve · no portal' },
-  { d: 14, i: '📞', t: 'call vendor #2', x: 'A backup quote from another carrier. Different process, different forms, different timelines.', w: 'every vendor has its own workflow - nothing is standardised' },
-  { d: 16, i: '📝', t: 'fill out forms', x: 'PDF order forms over email. Circuit IDs, cross-connects, billing codes - typed by hand.', w: '~34% error rate in manual forms · one typo = weeks of delay' },
-  { d: 21, i: '💰', t: 'negotiate pricing', x: 'A quote arrives. Ananya asks for a discount - forwarded to "the commercial team." Email chains.', w: 'pricing is opaque · no benchmarks · no market visibility' },
-  { d: 66, i: '⏳', t: 'wait', x: 'Order placed. ETA? "4–6 weeks." Then… silence.', w: 'zero real-time visibility · status updates by email, if at all' },
-  { d: 80, i: '🔧', t: 'installation day', x: 'A technician arrives - but the form had a typo in the rack ID. The technician leaves.', w: 'a new ticket is raised · back in the queue' },
-  { d: 90, i: '🔁', t: 'start over', x: 'Three months in. The circuit still is not live. Ananya picks up the phone again.', w: 'the entire cycle repeats - for every single connection' },
+  { d: 0, i: 'megaphone', t: 'the need', x: 'Ananya needs to connect her new Mumbai datacenter to AWS ap-south-1.', w: '' },
+  { d: 3, i: 'search', t: 'research vendors', x: 'Googling begins. Every pricing page says "Contact Sales."', w: 'no way to compare options, pricing or availability in one place' },
+  { d: 10, i: 'phone', t: 'call vendor #1', x: 'Transferred 3 times. Finally a rep - who asks for a Letter of Authorization and a site survey.', w: '47-minute average hold time, no self-serve, no portal' },
+  { d: 14, i: 'phone', t: 'call vendor #2', x: 'A backup quote from another carrier. Different process, different forms, different timelines.', w: 'every vendor has its own workflow - nothing is standardised' },
+  { d: 16, i: 'form', t: 'fill out forms', x: 'PDF order forms over email. Circuit IDs, cross-connects, billing codes - typed by hand.', w: '~34% error rate in manual forms, one typo = weeks of delay' },
+  { d: 21, i: 'money', t: 'negotiate pricing', x: 'A quote arrives. Ananya asks for a discount - forwarded to "the commercial team." Email chains.', w: 'pricing is opaque, no benchmarks, no market visibility' },
+  { d: 66, i: 'wait', t: 'wait', x: 'Order placed. ETA? "4–6 weeks." Then… silence.', w: 'zero real-time visibility, status updates by email, if at all' },
+  { d: 80, i: 'wrench', t: 'installation day', x: 'A technician arrives - but the form had a typo in the rack ID. The technician leaves.', w: 'a new ticket is raised, back in the queue' },
+  { d: 90, i: 'repeat', t: 'start over', x: 'Three months in. The circuit still is not live. Ananya picks up the phone again.', w: 'the entire cycle repeats - for every single connection' },
 ];
 
 const AUDIT = [
@@ -373,11 +374,11 @@ function AlexJourney() {
           <div className="cj" key={s.t}>
             <div className="cj-top"><div className="cj-day">day <b>{s.d}</b></div></div>
             <div className="cj-body">
-              <span className="cj-ico">{s.i}</span>
+              <span className="cj-ico"><LineIcon name={s.i} /></span>
               <div>
                 <b className="cj-t">{s.t}</b>
                 <p className="cj-x">{s.x}</p>
-                {s.w ? <p className="cj-w">⚠ {s.w}</p> : null}
+                {s.w ? <p className="cj-w">{s.w}</p> : null}
               </div>
             </div>
           </div>
@@ -399,12 +400,12 @@ function AlexJourney() {
                 <svg className="cjx-hook-ico" viewBox="0 0 96 96" aria-hidden="true">
                   <defs>
                     <radialGradient id="cpLensGlow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#FF6B8A" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#FF6B8A" stopOpacity="0" />
+                      <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
+                      <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
                     </radialGradient>
                     <linearGradient id="cpLensStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FF6B8A" stopOpacity="0.95" />
-                      <stop offset="100%" stopColor="#FF6B8A" stopOpacity="0.4" />
+                      <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
+                      <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.4" />
                     </linearGradient>
                   </defs>
                   {/* red, not --mute like the rest of the hook's icons - this
@@ -414,7 +415,7 @@ function AlexJourney() {
                   <circle cx="40" cy="40" r="32" fill="url(#cpLensGlow)" />
                   <circle cx="40" cy="40" r="25" fill="none" stroke="url(#cpLensStroke)" strokeWidth="3" />
                   <circle cx="40" cy="40" r="17" fill="none" stroke="url(#cpLensStroke)" strokeWidth="1" opacity="0.45" />
-                  <circle cx="40" cy="40" r="7" fill="#FF6B8A" opacity="0.9" />
+                  <circle cx="40" cy="40" r="7" fill="#1D1D1F" opacity="0.9" />
                   <line x1="59" y1="59" x2="82" y2="82" stroke="url(#cpLensStroke)" strokeWidth="3.6" strokeLinecap="round" />
                 </svg>
                 <p className="cjx-q">A persona will walk us<br />through <em className="cp-problem">the problem</em>.</p>
@@ -443,11 +444,11 @@ function AlexJourney() {
               </div>
             </div>
             <div className="cj-body">
-              <span className="cj-ico">{current.i}</span>
+              <span className="cj-ico"><LineIcon name={current.i} /></span>
               <div>
                 <b className="cj-t">{current.t}</b>
                 <p className="cj-x">{current.x}</p>
-                {current.w ? <p className="cj-w">⚠ {current.w}</p> : null}
+                {current.w ? <p className="cj-w">{current.w}</p> : null}
               </div>
             </div>
           </div>
@@ -1062,11 +1063,11 @@ function ExplFlowViz() {
             <path
               d={`M274 ${top} h8 v${bottom - top} h-8`}
               fill="none"
-              stroke={gi === 1 ? '#E8A33D' : '#3696B1'}
+              stroke={gi === 1 ? '#6E6E73' : '#1D1D1F'}
               strokeWidth="1.5"
               strokeLinecap="round"
             />
-            <path d={`M282 ${mid} h7`} stroke={gi === 1 ? '#E8A33D' : '#3696B1'} strokeWidth="1.5" strokeLinecap="round" />
+            <path d={`M282 ${mid} h7`} stroke={gi === 1 ? '#6E6E73' : '#1D1D1F'} strokeWidth="1.5" strokeLinecap="round" />
             <text x="297" y={mid + 4} className="expl-wire-t">{g.label}</text>
           </g>
         );
@@ -1140,12 +1141,12 @@ function ExplIcon({ variant }) {
       <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
         <defs>
           <radialGradient id="explRoseGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FF6B8A" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#FF6B8A" stopOpacity="0" />
+            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="explRose" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#FF6B8A" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#FF6B8A" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.4" />
           </linearGradient>
         </defs>
         <circle cx="48" cy="48" r="44" fill="url(#explRoseGlow)" />
@@ -1154,7 +1155,7 @@ function ExplIcon({ variant }) {
         <path d="M14 32q10-14 20 0t20 0q10-14 20 0" fill="none" stroke="url(#explRose)" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
         <path d="M14 46q7-10 14 0t14 0 14 0 14 0" fill="none" stroke="url(#explRose)" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
         <path d="M14 66h60" fill="none" stroke="url(#explRose)" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="80" cy="66" r="4.5" fill="#FF6B8A" />
+        <circle cx="80" cy="66" r="4.5" fill="#1D1D1F" />
       </svg>
     );
   }
@@ -1163,18 +1164,18 @@ function ExplIcon({ variant }) {
       <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
         <defs>
           <radialGradient id="explTealGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#3696B1" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#3696B1" stopOpacity="0" />
+            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="explTeal" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#3696B1" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#3696B1" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.45" />
           </linearGradient>
         </defs>
         <circle cx="48" cy="48" r="44" fill="url(#explTealGlow)" />
         <circle cx="48" cy="48" r="30" fill="none" stroke="url(#explTeal)" strokeWidth="1.8" opacity="0.5" />
         <circle cx="48" cy="48" r="18" fill="none" stroke="url(#explTeal)" strokeWidth="2.4" opacity="0.85" />
-        <circle cx="48" cy="48" r="6" fill="#3696B1" />
+        <circle cx="48" cy="48" r="6" fill="#1D1D1F" />
         <line x1="48" y1="2" x2="48" y2="14" stroke="url(#explTeal)" strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     );
@@ -1184,17 +1185,17 @@ function ExplIcon({ variant }) {
       <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
         <defs>
           <radialGradient id="explAmberGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E8A33D" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#E8A33D" stopOpacity="0" />
+            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="explAmber" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#E8A33D" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#E8A33D" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0.45" />
           </linearGradient>
         </defs>
         <circle cx="48" cy="48" r="44" fill="url(#explAmberGlow)" />
         <path d="M20 28h56a6 6 0 016 6v20a6 6 0 01-6 6H46l-14 12V60H20a6 6 0 01-6-6V34a6 6 0 016-6z" fill="none" stroke="url(#explAmber)" strokeWidth="2.2" />
-        <text x="47" y="52" fontSize="22" fontWeight="700" fill="#E8A33D" textAnchor="middle" fontFamily="Arial, sans-serif">?</text>
+        <text x="47" y="52" fontSize="22" fontWeight="700" fill="#6E6E73" textAnchor="middle" fontFamily="Arial, sans-serif">?</text>
       </svg>
     );
   }
@@ -1203,12 +1204,12 @@ function ExplIcon({ variant }) {
       <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
         <defs>
           <radialGradient id="explAmberGlow2" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E8A33D" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#E8A33D" stopOpacity="0" />
+            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="explAmber2" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#E8A33D" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#E8A33D" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0.45" />
           </linearGradient>
         </defs>
         <circle cx="48" cy="48" r="44" fill="url(#explAmberGlow2)" />
@@ -1226,19 +1227,19 @@ function ExplIcon({ variant }) {
       <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
         <defs>
           <radialGradient id="explTealGlow3" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#3696B1" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#3696B1" stopOpacity="0" />
+            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="explTeal3" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#3696B1" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#3696B1" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.45" />
           </linearGradient>
         </defs>
         <circle cx="48" cy="48" r="44" fill="url(#explTealGlow3)" />
         <circle cx="18" cy="52" r="6.5" fill="none" stroke="url(#explTeal3)" strokeWidth="2" />
         <circle cx="46" cy="28" r="6.5" fill="none" stroke="url(#explTeal3)" strokeWidth="2" />
         <circle cx="74" cy="52" r="6.5" fill="none" stroke="url(#explTeal3)" strokeWidth="2" />
-        <circle cx="46" cy="72" r="7.5" fill="#3696B1" />
+        <circle cx="46" cy="72" r="7.5" fill="#1D1D1F" />
         <path d="M24 48l16-14M52 24l16 22M46 62V38" fill="none" stroke="url(#explTeal3)" strokeWidth="1.8" strokeDasharray="3 4" />
       </svg>
     );
@@ -1247,12 +1248,12 @@ function ExplIcon({ variant }) {
     <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
       <defs>
         <radialGradient id="explUpGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#7DF9A6" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#7DF9A6" stopOpacity="0" />
+          <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="explUp" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-          <stop offset="0%" stopColor="#7DF9A6" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#7DF9A6" stopOpacity="0.5" />
+          <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.5" />
         </linearGradient>
       </defs>
       <circle cx="48" cy="48" r="44" fill="url(#explUpGlow)" />
@@ -1564,11 +1565,11 @@ function ServicesShapeViz() {
       {/* the list column */}
       <line x1="140" y1="42" x2="140" y2="290" stroke="var(--line2)" />
       <rect x="62" y="56" width="68" height="14" rx="7" fill="none" stroke="var(--line2)" />
-      <rect x="62" y="78" width="20" height="10" rx="5" fill="#3696B1" opacity="0.5" />
+      <rect x="62" y="78" width="20" height="10" rx="5" fill="#1D1D1F" opacity="0.5" />
       <rect x="86" y="78" width="20" height="10" rx="5" fill="none" stroke="var(--line2)" />
       <rect x="110" y="78" width="20" height="10" rx="5" fill="none" stroke="var(--line2)" />
       {[100, 148, 196, 244].map((y, k) => (
-        <rect key={y} x="62" y={y} width="68" height="40" rx="5" fill={k === 0 ? 'rgba(54,150,177,0.14)' : 'var(--raise2)'} stroke={k === 0 ? '#3696B1' : 'var(--line2)'} />
+        <rect key={y} x="62" y={y} width="68" height="40" rx="5" fill={k === 0 ? 'rgba(29,29,31,0.14)' : 'var(--raise2)'} stroke={k === 0 ? '#1D1D1F' : 'var(--line2)'} />
       ))}
       {/* the detail pane */}
       <rect x="152" y="56" width="80" height="9" rx="4.5" fill="var(--line2)" />
@@ -1576,16 +1577,16 @@ function ServicesShapeViz() {
       <rect x="204" y="72" width="46" height="12" rx="6" fill="none" stroke="var(--line2)" />
       <line x1="140" y1="96" x2="300" y2="96" stroke="var(--line2)" />
       {[152, 188, 224, 260].map((x, k) => (
-        <rect key={x} x={x} y="102" width="32" height="12" rx="6" fill={k === 0 ? '#3696B1' : 'none'} opacity={k === 0 ? 0.55 : 1} stroke={k === 0 ? 'none' : 'var(--line2)'} />
+        <rect key={x} x={x} y="102" width="32" height="12" rx="6" fill={k === 0 ? '#1D1D1F' : 'none'} opacity={k === 0 ? 0.55 : 1} stroke={k === 0 ? 'none' : 'var(--line2)'} />
       ))}
-      <rect x="152" y="128" width="136" height="42" rx="5" fill="rgba(54,150,177,0.16)" stroke="#3696B1" />
+      <rect x="152" y="128" width="136" height="42" rx="5" fill="rgba(29,29,31,0.16)" stroke="#1D1D1F" />
       {[182, 226].map((y) => <rect key={y} x="152" y={y} width="136" height="34" rx="5" fill="var(--raise2)" stroke="var(--line2)" />)}
       {/* badges keyed to the legend rendered below - the labels live in HTML
           rather than as <text>, where they'd have to fit the viewBox and
           would be clipped by it the moment one of them got longer. */}
       {[{ n: 1, x: 96, y: 92 }, { n: 2, x: 244, y: 52 }, { n: 3, x: 296, y: 108 }].map((b) => (
         <g key={b.n}>
-          <circle cx={b.x} cy={b.y} r="9" fill="#E8A33D" />
+          <circle cx={b.x} cy={b.y} r="9" fill="#6E6E73" />
           <text x={b.x} y={b.y + 4} className="expl-wire-n">{b.n}</text>
         </g>
       ))}
@@ -1893,7 +1894,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <p>Polarin was a name on a whiteboard in 2022. I was Lightstorm&apos;s first designer, no telecom background, no template to copy. Four years later it&apos;s live, trusted, and I&apos;ve gone from designing it to running it.</p>
         <div className="inv-meta">
           <div><span>My role</span><b>First designer, 0 → 1 → now Product Manager</b></div>
-          <div><span>Team</span><b>1 designer · 3 PMs · 12 devs</b></div>
+          <div><span>Team</span><b>1 designer, 3 PMs, 12 devs</b></div>
           <div>
             <span>Devices</span>
             <b className="inv-meta-devices">
@@ -1999,14 +2000,14 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
       <div className="inv-section" ref={at(10)}>
         <div className="inv-step-tag cps-rv" data-rv><i></i>Still building</div>
         <h3 className="plain cps-rv" data-rv style={{ '--d': '90ms' }}>What changed, and what&apos;s next</h3>
-        <div className="inv-result cps-rv" data-rv style={{ '--d': '160ms' }}><span className="cp-signal">3× self-serve</span> adoption · 90 days → <span className="cp-up">10 minutes</span> · India&apos;s <span className="cp-rose">first</span> self-serve NaaS platform.</div>
+        <div className="inv-result cps-rv" data-rv style={{ '--d': '160ms' }}><span className="cp-signal">3× self-serve</span> adoption, 90 days → <span className="cp-up">10 minutes</span>, India&apos;s <span className="cp-rose">first</span> self-serve NaaS platform.</div>
         <p className="dv-p dim cps-rv" data-rv style={{ marginTop: '20px', '--d': '240ms' }}>still building - new modules ship every quarter, and the system built in month one is what lets one designer keep pace with them.</p>
       </div>
 
       <div className="ovl-nav">
         <button type="button" onClick={onPrev}>← Prev</button>
         <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next →</button>
+        <button type="button" onClick={onNext}>Next</button>
       </div>
     </div>
   );

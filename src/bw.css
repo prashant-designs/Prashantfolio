@@ -46,7 +46,7 @@ html.bw .cs-page {
   --grad: linear-gradient(90deg, #1D1D1F 0%, #48484A 52%, #6E6E73 100%);
   --signal: #1D1D1F;
   --grad-ink: #FFFFFF;
-  --link: #0066CC;
+  --link: #1D1D1F;
   --up: #1D1D1F;
   --rose: #6E6E73;
   --bar-1: #1D1D1F; --bar-2: #3A3A3C; --bar-3: #48484A; --bar-4: #636366; --bar-5: #8E8E93; --bar-6: #AEAEB2;
@@ -58,8 +58,14 @@ html.bw .cs-page {
   --nav-hover: #F5F5F7;
   --disp: "Inter Tight", -apple-system, "SF Pro Display", system-ui, sans-serif;
   --body: "Inter Tight", -apple-system, "SF Pro Text", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  /* small labels use the main face; real code keeps a monospace (below) */
+  --mono: "Inter Tight", -apple-system, system-ui, sans-serif;
 }
+
+/* code and terminal text keep a monospace */
+html.bw pre, html.bw code, html.bw kbd, html.bw .glyph, html.bw .soon-term, html.bw .shot-code, html.bw [class*="-code"], html.bw [class*="term-"] { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+html.bw .inline-link { color: #1D1D1F; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #AEAEB2; }
 
 /* zones: one flat floor, alternating white and Apple grey, no glows */
 html.bw .zone { --surface: var(--raise); --zone-dots: none; }
@@ -140,3 +146,17 @@ html.bw .bw-foot .copy { grid-column: 1 / -1; background: #F5F5F7; padding: 22px
 .cs-nav button { width: 38px; height: 38px; display: grid; place-items: center; background: #FFFFFF; border: 1px solid #D2D2D7; color: #1D1D1F; cursor: pointer; transition: background .2s; }
 .cs-nav button:hover { background: #F5F5F7; }
 @media (max-width: 640px) { .cs-title { display: none; } }
+
+/* quieter heroes: no floating annotation chips around the headline */
+html.bw .glyph { display: none; }
+
+/* the small line above each headline and chapter title: readable, sentence case */
+html.bw .hero-eyebrow, html.bw .ch-num { font-family: var(--body); font-size: 15px; letter-spacing: 0; text-transform: none; color: #6E6E73; }
+html.bw .hero-eyebrow b, html.bw .ch-num b { color: #1D1D1F; font-weight: 600; }
+html.bw .hero-eyebrow::before, html.bw .ch-num::before { display: none; }
+
+/* logos and brand marks in black and white */
+html.bw img[src*="logo"], html.bw img[src$="mark.svg"] { filter: grayscale(1) contrast(1.1); }
+
+/* oversized background words sit behind content: keep them faint */
+html.bw body .ab-mix-word span, html.bw body .cross-word span { -webkit-text-stroke: 0; color: #F2F2F4; -webkit-text-fill-color: #F2F2F4; }

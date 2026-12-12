@@ -22,9 +22,9 @@ const MARK = '/mwd/mwd-mark.svg';
 /* the fold's ambient chips, on the shared PAGE HERO RECIPE - each one says
    something the page says out loud further down */
 const HERO_CHIPS = [
-  { label: 'zero to live', depth: 14, top: '20%', right: '8%' },
-  { label: '3 surfaces · 1 builder', depth: 26, top: '58%', right: '18%' },
-  { label: 'agents run daily', depth: 20, top: '74%', right: '10%' },
+  { label: 'built solo', depth: 14, top: '20%', right: '8%' },
+  { label: '3 products, 1 builder', depth: 26, top: '58%', right: '18%' },
+  { label: 'daily AI jobs', depth: 20, top: '74%', right: '10%' },
 ];
 
 const BRAND = [
@@ -49,14 +49,14 @@ const PIPE = [
   { t: 'Rank', s: 'relevance' },
   { t: 'Draft', s: 'summary + takeaways' },
   { t: 'Approve', s: 'me, in the console', me: true },
-  { t: 'Live', s: 'news · jobs' },
+  { t: 'Live', s: 'news and jobs' },
 ];
 
 const STACK = [
   { k: 'Domain', v: 'movewithdesign.in' },
   { k: 'Hosting & cron', v: 'Next.js on Vercel' },
   { k: 'Database & auth', v: 'Supabase' },
-  { k: 'Email', v: 'Brevo · branded templates' },
+  { k: 'Email', v: 'Brevo, branded templates' },
   { k: 'Analytics', v: 'First-party, no third party' },
   { k: 'AI', v: 'Gemini SDK, wired in' },
 ];
@@ -104,7 +104,7 @@ function Chapter({ n, name, title, pills, children, tone = 'zone-lift', wide }) 
   return (
     <section className={`pp-ch zone ${tone}`} data-ch={name}>
       <div className="wrap">
-        <p className="eyebrow rv">{n} · {name}</p>
+        <p className="eyebrow rv">{n}. {name}</p>
         <h2 className="pp-h rv d1">{title}</h2>
         {pills ? <div className="rv d2"><Pills items={pills} /></div> : null}
         <div className={`pp-body rv d2${wide ? ' pp-wide' : ''}`}>{children}</div>
@@ -127,23 +127,23 @@ export default function PersonalProject() {
         ))}
         <div className="wrap hero-tilt-scene">
           <div className="soon-box hero-tilt">
-            <p className="hero-eyebrow rv">Personal Project · <b>zero to live, solo</b></p>
+            <p className="hero-eyebrow rv">Side project, <b>built solo</b></p>
             <h2 className="hero-title pp-title rv d1">
               <img className="pp-mark" src={MARK} alt="" />
               Move With Design
             </h2>
-            <p className="hero-lede rv d2">A brand I drew, turned into a learning platform I designed, built and run - now helping <b>100s of college students</b>.</p>
+            <p className="hero-lede rv d2">A brand I drew that became a learning platform I designed, built and run. It is used by <b>hundreds of college students</b>.</p>
             <div className="pp-meta rv d3">
               <div><span>Role</span><b>Everything</b></div>
-              <div><span>Built</span><b>Website · portal · console</b></div>
+              <div><span>Built</span><b>Website, portal, console</b></div>
               <div><span>Status</span><b>Live</b></div>
             </div>
             <div className="soon-ctas rv d3">
-              <a className="btn-ghost" href="https://www.movewithdesign.in" target="_blank" rel="noopener noreferrer">Visit movewithdesign.in <span aria-hidden="true">↗</span></a>
+              <a className="btn-ghost" href="https://www.movewithdesign.in" target="_blank" rel="noopener noreferrer">Visit movewithdesign.in</a>
             </div>
           </div>
         </div>
-        <ScrollHint label="scroll the build" />
+        <ScrollHint label="Scroll" />
       </section>
 
       <Chapter n="01" name="The brand" title={<>It started as <em>a logo</em>.</>} pills={['Mark & wordmark', 'Colour pairs', 'Pattern system']} tone="zone-lift">
@@ -156,7 +156,7 @@ export default function PersonalProject() {
         <Frame><Loop src="/mwd/mwd-landing.mp4" label="The landing page headline cycling through finance, history, your body, life and design" /></Frame>
       </Chapter>
 
-      <Chapter n="03" name="The content" title={<>Designed the curriculum, <em>not just the UI</em>.</>} tone="zone-lift">
+      <Chapter n="03" name="The content" title={<>I designed the <em>curriculum</em> too.</>} tone="zone-lift">
         <div className="pp-stats">
           {STATS.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
         </div>
@@ -164,7 +164,7 @@ export default function PersonalProject() {
         <Pills items={['Lessons, tests & unlocks', 'A certificate per skill', 'Written for students']} />
       </Chapter>
 
-      <Chapter n="04" name="Onboarding" title={<>A few answers → <em>your path</em>.</>} pills={['Pick your skills', 'Goal · level · hours', 'Path built for you']} tone="zone-sink">
+      <Chapter n="04" name="Onboarding" title={<>A few questions build <em>your path</em>.</>} pills={['Pick your skills', 'Goal, level, hours', 'Path built for you']} tone="zone-sink">
         <Frame><Loop src="/mwd/mwd-onboarding.mp4" label="Onboarding: picking Design and Finance, a goal, an experience level and weekly hours, then Build my path" /></Frame>
       </Chapter>
 
@@ -173,8 +173,8 @@ export default function PersonalProject() {
         <p className="pp-note">Sample progress, rendered from the app&apos;s own code.</p>
       </Chapter>
 
-      <Chapter n="06" name="Light & dark" title={<>Light or dark. <em>Your call.</em></>} pills={['Every surface', 'Remembers your choice', 'One set of tokens']} tone="zone-sink">
-        <CompareSlider beforeSrc="/mwd/mwd-theme-dark.jpg" afterSrc="/mwd/mwd-theme-light.jpg" beforeLabel="Dark" afterLabel="Light" hint="Drag to switch - the same page in both themes" />
+      <Chapter n="06" name="Light & dark" title={<>Light and <em>dark themes</em>.</>} pills={['Every surface', 'Remembers your choice', 'One set of tokens']} tone="zone-sink">
+        <CompareSlider beforeSrc="/mwd/mwd-theme-dark.jpg" afterSrc="/mwd/mwd-theme-light.jpg" beforeLabel="Dark" afterLabel="Light" hint="Drag to compare the same page in both themes" />
       </Chapter>
 
       <Chapter n="07" name="The plumbing" title={<>Set up <em>every layer</em> myself.</>} tone="zone-lift">
@@ -183,7 +183,7 @@ export default function PersonalProject() {
         </div>
       </Chapter>
 
-      <Chapter n="08" name="The blog" title={<>Writing that <em>students</em> actually read.</>} pills={['49 posts', '6-7 min reads', 'Careers · AI · craft']} tone="zone-sink">
+      <Chapter n="08" name="The blog" title={<>A blog for <em>students</em>.</>} pills={['49 posts', '6-7 min reads', 'Careers, AI, craft']} tone="zone-sink">
         <div className="pp-posts">
           {POSTS.map((p) => (
             <div key={p.slug} className="pp-post">
@@ -194,7 +194,7 @@ export default function PersonalProject() {
         </div>
       </Chapter>
 
-      <Chapter n="09" name="AI news" title={<>Fresh every morning. <em>Approved by me.</em></>} tone="zone-lift">
+      <Chapter n="09" name="AI news" title={<>Daily news, <em>approved by me</em>.</>} tone="zone-lift">
         <ol className="pp-pipe" aria-label="Daily curation pipeline, 8:00 AM">
           {PIPE.map((x) => (
             <li key={x.t} className={x.me ? 'me' : ''}><b>{x.t}</b><span>{x.s}</span></li>
@@ -207,17 +207,17 @@ export default function PersonalProject() {
         </div>
       </Chapter>
 
-      <Chapter n="10" name="Admin console" title={<>The whole business, <em>one console</em>.</>} pills={['Live analytics', 'News approval queue', 'Business dashboard']} tone="zone-sink">
+      <Chapter n="10" name="Admin console" title={<>One console for <em>the whole business</em>.</>} pills={['Live analytics', 'News approval queue', 'Business dashboard']} tone="zone-sink">
         <Frame><Loop className="pp-media-wide" src="/mwd/mwd-admin.mp4" label="The admin console: live telemetry with a 7-day activity chart, the AI and design news approval queue, and the business dashboard" /></Frame>
       </Chapter>
 
       <section className="pp-close zone zone-lift-hi zone-cool" data-ch="Live">
         <div className="wrap">
           <img className="pp-mark pp-mark-lg rv" src={MARK} alt="" />
-          <h2 className="pp-h rv d1">Zero to live.<br /><em>100s of students.</em></h2>
+          <h2 className="pp-h rv d1">Built solo.<br /><em>Used by hundreds of students.</em></h2>
           <div className="soon-ctas rv d2">
-            <a className="btn-ghost" href="https://www.movewithdesign.in" target="_blank" rel="noopener noreferrer">Visit movewithdesign.in <span aria-hidden="true">↗</span></a>
-            <a className="btn-ghost" href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            <a className="btn-ghost" href="https://www.movewithdesign.in" target="_blank" rel="noopener noreferrer">Visit movewithdesign.in</a>
+            <a className="btn-ghost" href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
       </section>

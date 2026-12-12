@@ -12,7 +12,7 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 }
 .st a { color: inherit; text-decoration: none; }
 .st h1, .st h2, .st h3, .st p { margin: 0; }
-.st :focus-visible { outline: 2px solid #0071E3; outline-offset: 3px; border-radius: 2px; }
+.st :focus-visible { outline: 2px solid #1D1D1F; outline-offset: 3px; border-radius: 2px; }
 
 .st-g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1px; background: var(--line); }
 .c2 { grid-column: span 2; } .c3 { grid-column: span 3; } .c4 { grid-column: span 4; } .c5 { grid-column: span 5; }
@@ -72,8 +72,8 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-t.k.st-skill .note { color: #A1A1A6; }
 .st-k10 { font-size: 10px; font-weight: 600; color: var(--grey); }
 
-.st-sel { position: absolute; left: -4px; right: -4px; top: -4px; height: 44px; border: 1.5px solid #0071E3; border-radius: 10px; animation: st-sel 6s cubic-bezier(.6,0,.2,1) infinite; }
-.st-sel i { position: absolute; width: 6px; height: 6px; background: #FFF; border: 1.5px solid #0071E3; }
+.st-sel { position: absolute; left: -4px; right: -4px; top: -4px; height: 44px; border: 1.5px solid #1D1D1F; border-radius: 10px; animation: st-sel 6s cubic-bezier(.6,0,.2,1) infinite; }
+.st-sel i { position: absolute; width: 6px; height: 6px; background: #FFF; border: 1.5px solid #1D1D1F; }
 .st-tog { width: 34px; height: 20px; border-radius: 10px; background: #D2D2D7; position: relative; animation: st-tg 4s ease infinite; }
 .st-tog b { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFF; animation: st-tk 4s ease infinite; }
 .st-fill b { display: block; height: 100%; background: var(--ink); animation: st-fb 4s ease infinite; }

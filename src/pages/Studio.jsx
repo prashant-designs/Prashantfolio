@@ -342,7 +342,7 @@ export default function Studio() {
               <span style={{ fontWeight: i === a.length - 1 ? 600 : 400 }}>{t}</span>
             </div>
           ))}
-          <a href="#/journey" style={{ marginTop: 20, fontSize: 15, fontWeight: 500, color: '#0066CC' }}>Read the full story ›</a>
+          <a href="#/journey" style={{ marginTop: 20, fontSize: 15, fontWeight: 500, color: '#1D1D1F', textDecoration: 'underline', textUnderlineOffset: 4, textDecorationColor: '#AEAEB2' }}>Read the full story ›</a>
         </div>
 
         {/* ---------- quote + contact ---------- */}

@@ -142,9 +142,9 @@ export default function OtherProject() {
             with the card now, because it sits in the reading column and is
             therefore inside it. */}
         <div className="soon-box hero-tilt">
-          <p className="hero-eyebrow rv">Other Projects · <b>before &amp; alongside Polarin</b></p>
+          <p className="hero-eyebrow rv">Other projects, <b>before and alongside Polarin</b></p>
           <h2 className="hero-title rv d1">More projects,<br /><ComingBuilder /></h2>
-          <p className="hero-lede rv d2">Design work from before and alongside Polarin - full case studies are being written up, one at a time.</p>
+          <p className="hero-lede rv d2">Design work from before and alongside Polarin. I&apos;m writing up the full case studies one at a time.</p>
           {/* the recipe's motif slot, inline: the fold's one decorative element,
               in the reading column, opened on --sp-fold, at card weight. the
               plain wrapper is here to carry the reveal, so the panel's own box
@@ -166,7 +166,7 @@ export default function OtherProject() {
               viewport is what THE ACCENT exists to prevent; first-in-row is what
               makes this the primary action. */}
           <div className="soon-ctas rv d3">
-            <a className="btn-ghost" href="https://www.behance.net/NAYA_DESIGN" target="_blank" rel="noopener noreferrer">Explore these case studies on Behance <span aria-hidden="true">→</span></a>
+            <a className="btn-ghost" href="https://www.behance.net/NAYA_DESIGN" target="_blank" rel="noopener noreferrer">See them on Behance</a>
             <a className="btn-ghost" href="#/">Back to home</a>
           </div>
         </div>

@@ -496,7 +496,7 @@ function KbStoryScene() {
         {KB_PHASES.map((ph) => (
           <div className={`kbs-tl-s${ph.soon ? ' soon' : ''}`} key={ph.p}>
             <span className="kbs-tl-dot" aria-hidden="true" />
-            <span className="kbs-tl-p">{ph.p} · {ph.w}</span>
+            <span className="kbs-tl-p">{ph.p}, {ph.w}</span>
             <b>{ph.t}</b>
             <p>{ph.n}</p>
           </div>
@@ -505,7 +505,7 @@ function KbStoryScene() {
       <p className="kbs-note">structure first, authors second. making the docs portable only mattered once there was content worth handing to anything.</p>
     </div>,
     <div className="kbs-notes" key="notes">
-      <span className="kbs-eyebrow">Designed next · release notes from Jira</span>
+      <span className="kbs-eyebrow">Designed next, release notes from Jira</span>
       <Pipe stops={NEXT} plain />
       <div className="kbx-ba">
         <p><span>an engineer types</span>Added centralized alert visibility across all customer services.</p>
@@ -610,8 +610,8 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
         <p>It lived in WikiJS, where every correction queued behind a developer, a review and a deploy. I rebuilt it on Strapi, wrote the portal in Claude Code, and made every page as readable to an assistant as it is to a person.</p>
         <div className="inv-meta">
           <div><span>My role</span><b>Structure, design, and the build</b></div>
-          <div><span>Built with</span><b>Claude Code · Strapi</b></div>
-          <div><span>Status</span><b>Phase 1 live · automation designed</b></div>
+          <div><span>Built with</span><b>Claude Code, Strapi</b></div>
+          <div><span>Status</span><b>Phase 1 live, automation designed</b></div>
         </div>
         <span className="cp-scroll" aria-hidden="true"><i></i>scroll</span>
       </div>
@@ -621,7 +621,7 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
       <div className="ovl-nav">
         <button type="button" onClick={onPrev}>← Prev</button>
         <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next →</button>
+        <button type="button" onClick={onNext}>Next</button>
       </div>
     </div>
   );
