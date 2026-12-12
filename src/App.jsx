@@ -12,6 +12,7 @@ import PageLoader from './components/PageLoader';
 const RAIL_GUARD = 22;
 
 const Home = lazy(() => import('./pages/Home'));
+const Studio = lazy(() => import('./pages/Studio'));
 const About = lazy(() => import('./pages/About'));
 const CurrentProject = lazy(() => import('./pages/CurrentProject'));
 const PersonalProject = lazy(() => import('./pages/PersonalProject'));
@@ -280,6 +281,19 @@ function AppContent() {
     };
   }, [location.pathname]);
 
+  // the black-and-white home page stands on its own: no header, route line
+  // or footer from the older pages. every hook above has already run, so this
+  // early return keeps hook order stable across routes.
+  if (location.pathname === '/') {
+    return (
+      <ErrorBoundary key="studio">
+        <Suspense fallback={<PageLoader />}>
+          <Studio />
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   return (
     <>
       <header className="top">
@@ -372,7 +386,7 @@ function AppContent() {
         <ErrorBoundary key={location.pathname}>
           <Suspense fallback={<PageLoader />}>
             <Routes>
-              <Route path="/" element={<Home />} />
+              <Route path="/classic" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/current" element={<CurrentProject />} />
               <Route path="/personal" element={<PersonalProject />} />

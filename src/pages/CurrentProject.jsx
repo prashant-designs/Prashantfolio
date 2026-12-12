@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
@@ -295,6 +296,15 @@ export default function CurrentProject() {
     setStudyOpen(true);
   };
   const closeStudy = () => setStudyOpen(false);
+
+  // the new home page links straight to a case study with
+  // #/current?study=<name>; open that overlay on arrival.
+  const [searchParams] = useSearchParams();
+  useEffect(() => {
+    const name = searchParams.get('study');
+    if (name && SURFACES.includes(name)) openStudy(name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
   // prev/next stay within their own group - the 3 "zero to one" case studies
   // (Customer/Admin/Invoice) cycle among themselves, not into the 3 later ones
   // (Developer Portal/Knowledge Base/GenAI), and vice versa.
