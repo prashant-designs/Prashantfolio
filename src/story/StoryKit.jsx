@@ -195,3 +195,20 @@ export function Anatomy({ src, alt, items }) {
     </div>
   );
 }
+
+/* one chapter of the story: number, title and a one-line summary, then its
+   beats. Spacing inside is set once in story.css (.dps-body), so every
+   chapter keeps the same rhythm: a heading sits close to what it introduces,
+   beats are evenly apart, chapters furthest apart with a hairline. */
+export function Chapter({ innerRef, n, title, lede, className = '', children }) {
+  return (
+    <section ref={innerRef} className={`dps-sec dps-chapter ${className}`.trim()}>
+      <header className="dps-ch">
+        <span className="dps-ch-n">{n}</span>
+        <h2>{title}</h2>
+        {lede ? <p>{lede}</p> : null}
+      </header>
+      <div className="dps-body">{children}</div>
+    </section>
+  );
+}

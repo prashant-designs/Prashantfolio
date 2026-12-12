@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import LineIcon from './LineIcon';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy } from '../story/StoryKit';
+import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy , Chapter } from '../story/StoryKit';
 
 /* ---- Polarin Customer Portal ---------------------------------------------
    Told as one continuous story, like the Developer Portal. The one part
@@ -392,14 +392,16 @@ const LEARNED = [
 
 const ROUTE = ['The problem', 'Research', 'Structure', 'Ordering', 'Running it', 'The system', 'Impact'];
 
-function Sketch({ v, children, win }) {
-  return (
-    <figure className={`dps-sketch${win ? ' win' : ''}`}>
-      <svg viewBox="0 0 150 170" aria-hidden="true">{children}</svg>
-      <figcaption>{v}</figcaption>
-    </figure>
-  );
-}
+
+const CHAPTERS = [
+  { t: 'The problem', l: 'Ordering one connection used to take about 90 days.' },
+  { t: 'Research', l: 'No template to copy, so the understanding had to be built first.' },
+  { t: 'Structure', l: 'Organised around what buyers want to connect, and shipped in order of need.' },
+  { t: 'Ordering', l: 'Six questions in, one guided path out.' },
+  { t: 'Running it', l: 'Once a connection is live, the questions change.' },
+  { t: 'The system', l: 'Built in month one, reused for every product since.' },
+  { t: 'Impact', l: 'What moved, and what I took from it.' },
+];
 
 export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
@@ -422,22 +424,22 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
       </div>
 
       {/* ---------- the problem: the one scroll scene ---------- */}
-      <section ref={at(0)} className="dps-sec dps-scenes">
+      <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l} className="dps-scenes">
         <div className="cp-legacy">
           <AlexJourney />
           <TheBetScene />
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- research ---------- */}
-      <section ref={at(1)} className="dps-sec">
+      <Chapter innerRef={at(1)} n="02" title={CHAPTERS[1].t} lede={CHAPTERS[1].l}>
         <Split title="No template to copy" tag="The gap" tone="problem">
           <p>The brief: make ordering connectivity self-serve, where nobody had. None of the global platforms ran end to end in India, so the understanding had to come from somewhere else.</p>
         </Split>
         <Columns items={INPUTS} />
         <p className="dps-pull">The first thing I made wasn’t a screen. It was the document.</p>
 
-        <Split title="Four global platforms, feature by feature" tag="Research">
+        <Split title="Four global platforms, feature by feature">
           <p>Every gap became a requirement. The person approving ₹50L couldn’t order without help.</p>
         </Split>
         <div className="dps-table" role="table">
@@ -451,11 +453,11 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <Screen src="/Poalrin on Map.png" alt="A world map placing global NaaS players against Polarin in India" chrome={false} />
         </div>
         <Ledger label="Six gaps, six things built" rows={GAPS} />
-      </section>
+      </Chapter>
 
       {/* ---------- structure ---------- */}
-      <section ref={at(2)} className="dps-sec">
-        <Split title="Grouped by intent, not by transport" tag="Structure">
+      <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
+        <Split title="Grouped by intent, not by transport">
           <p>Engineering sees transport. A buyer sees a rack here and a cloud there. So the catalogue is organised around what people want to connect.</p>
         </Split>
         <div className="dps-ia">
@@ -469,14 +471,14 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             ))}
           </div>
         </div>
-        <Split title="Seven modules, one designer" tag="Priorities">
+        <Split title="Seven modules, one designer">
           <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
         </Split>
         <Ledger rows={MODULES} />
-      </section>
+      </Chapter>
 
       {/* ---------- ordering ---------- */}
-      <section ref={at(3)} className="dps-sec">
+      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
         <Split title="Connectivity is complex. The experience shouldn’t be." tag="The problem" tone="problem">
           <p>“I know what I need to connect. I shouldn’t need to understand the entire network behind it.” The goal: from intent to live network in minutes, in four guided steps.</p>
         </Split>
@@ -485,7 +487,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <ul>{ORDER_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
         </div>
 
-        <Split title="Three teams answered back" tag="Validation">
+        <Split title="Three teams answered back">
           <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job.</p>
         </Split>
         <div className="dps-teams">
@@ -498,34 +500,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           ))}
         </div>
 
-        <Split title="Argued out on paper first" tag="Exploration">
-          <p>Cheap to draw, cheap to throw away. The version that survived was the one where nothing important could be missed by not clicking on it.</p>
-        </Split>
-        <div className="dps-sketches">
-          <Sketch v="v1: one long form. Too much at once.">
-            <path d="M9 8 L141 10 L140 161 L10 159 Z" />
-            <path d="M20 26 L96 27M20 40 L128 41M20 54 L128 55M20 68 L128 69M20 82 L128 83M20 96 L128 97M20 110 L128 111M20 124 L128 125M20 138 L104 139" />
-            <path className="x" d="M26 22 L126 146M126 22 L26 146" />
-          </Sketch>
-          <Sketch v="v2: tabs. People missed the ones they hadn’t opened.">
-            <path d="M9 9 L141 8 L141 160 L9 161 Z" />
-            <path d="M10 34 L140 33" />
-            <path d="M22 20 L48 21M62 20 L88 21M102 20 L128 21" />
-            <path d="M22 50 L128 51M22 66 L128 67M22 82 L96 83" />
-            <path d="M22 104 L128 105M22 120 L128 121M22 136 L96 137" />
-          </Sketch>
-          <Sketch v="v3: four steps, price always on screen. This one held up." win>
-            <path d="M9 8 L141 9 L140 160 L10 161 Z" />
-            <circle cx="28" cy="26" r="6" /><circle cx="58" cy="27" r="6" /><circle cx="88" cy="26" r="6" /><circle cx="118" cy="27" r="6" />
-            <path d="M34 26 L52 27M64 27 L82 26M94 26 L112 27" />
-            <path d="M22 48 L92 49M22 64 L92 65M22 80 L92 81M22 96 L74 97" />
-            <path d="M102 44 L132 45 L131 122 L101 121 Z" />
-            <path d="M108 58 L126 59M108 70 L124 71M108 84 L126 85" />
-            <path d="M22 130 L58 131M96 130 L132 131" />
-          </Sketch>
-        </div>
-
-        <Split title="Then said in the plainest words" tag="Simplify">
+        <Split title="Then said in the plainest words">
           <p>A real vendor, a real location and a live availability count, not a port ID. It still collects everything the API needs, without asking the buyer to speak network first.</p>
         </Split>
         <div className="dps-showcase">
@@ -553,10 +528,10 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             <video src="/dci-l2-order-flow.mp4" poster="/dci-l2-order-flow-poster.png" width="1600" height="881" autoPlay muted loop playsInline preload="metadata" />
           </figure>
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- running it ---------- */}
-      <section ref={at(4)} className="dps-sec">
+      <Chapter innerRef={at(4)} n="05" title={CHAPTERS[4].t} lede={CHAPTERS[4].l}>
         <Split title="Ordering happens once. Running it never stops." tag="The problem" tone="problem">
           <p>“The order was the easy part. Now I have seventeen of these, and no idea which one is down.” Before this, the answer lived in an email thread or a call to the NOC.</p>
         </Split>
@@ -584,18 +559,18 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             <figcaption><b>The bill, before the bill.</b> Amount, split and the date it lands.</figcaption>
           </figure>
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- the system ---------- */}
-      <section ref={at(5)} className="dps-sec">
-        <Split title="One system, every product" tag="Design system">
+      <Chapter innerRef={at(5)} n="06" title={CHAPTERS[5].t} lede={CHAPTERS[5].l}>
+        <Split title="One system, every product">
           <p>A growing product line and one designer only works if a new product is an assembly job. A new product doesn’t get a new design; it gets one step’s worth of fields.</p>
         </Split>
         <div className="dps-showcase">
           <Screen src="/journey/jr-ds.jpg" alt="Polarin design system foundations and components: colour, type, inputs, network nodes and time range" chrome={false} />
         </div>
 
-        <Split title="Scroll through the product" tag="Screens">
+        <Split title="Scroll through the product">
           <p>The screens customers live in, moving.</p>
         </Split>
         <div className="dps-gifs">
@@ -606,10 +581,10 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             </figure>
           ))}
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- impact ---------- */}
-      <section ref={at(6)} className="dps-sec">
+      <Chapter innerRef={at(6)} n="07" title={CHAPTERS[6].t} lede={CHAPTERS[6].l}>
         <Split title="What moved" tag="Impact" tone="win">
           <p>India’s first self-serve NaaS platform. Ordering that took around 90 days now takes 10 minutes.</p>
         </Split>
@@ -618,11 +593,11 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             <div key={d.k}><b>{d.b}</b><span>{d.k}</span><small>{d.s}</small></div>
           ))}
         </div>
-        <Split title="Three things I know for sure" tag="Learnings">
+        <Split title="Three things I know for sure">
           <p>Four years in, these hold.</p>
         </Split>
         <Columns items={LEARNED} />
-      </section>
+      </Chapter>
 
       <section className="dps-sec dps-end">
         <Ending

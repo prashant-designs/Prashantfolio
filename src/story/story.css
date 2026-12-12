@@ -43,8 +43,6 @@
 
 /* ---------- shared pieces ---------- */
 .dps-sec { padding-top: var(--gap-sec); }
-/* chapters after the first are separated by a hairline as well as space */
-.dps-sec + .dps-sec:not(.dps-end) { margin-top: 64px; border-top: 1px solid var(--line); padding-top: calc(var(--gap-sec) - 64px); }
 .dps-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; margin: 0 0 80px; }
 .dps-sec > .dps-split:not(:first-child) { margin-top: var(--gap-block); }
 .dps-split h3 { margin: 0; font-size: clamp(30px, 3.1vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
@@ -284,3 +282,61 @@
   .dps-mosaic { height: 380px; }
   .dps-hero-shot { padding: 32px 20px; }
 }
+
+/* ======================================================================
+   Story rhythm (overrides the older per-block margins above).
+   Three distances only:
+     --tight   a heading and the thing it introduces       56px
+     --beat    one beat to the next inside a chapter        144px
+     --chapter one chapter to the next, plus a hairline     200px
+   Text keeps one left edge: headings stack above their text.
+   ====================================================================== */
+.dps { --tight: 56px; --beat: 144px; --chapter: 200px; }
+
+/* chapters */
+.dps-sec.dps-chapter { margin-top: 0; padding-top: var(--chapter); border-top: 0; }
+.dps-sec.dps-chapter + .dps-sec.dps-chapter,
+.dps-sec.dps-chapter + .dps-sec.dps-end { margin-top: var(--chapter); padding-top: var(--chapter); border-top: 1px solid var(--line); }
+.dps-sec.dps-chapter.dps-scenes { padding-top: var(--chapter); }
+.dps-ch { margin-bottom: var(--beat); }
+.dps-ch-n { display: block; font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--faint); }
+.dps-ch h2 { margin: 20px 0 0; font-size: clamp(44px, 5.4vw, 76px); font-weight: 700; line-height: .98; letter-spacing: -0.045em; }
+.dps-ch p { margin-top: 24px !important; max-width: 40ch; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; color: var(--mute); }
+
+/* the beats inside a chapter */
+.dps-body > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+.dps-body > * + * { margin-top: var(--beat) !important; }
+.dps-body > .dps-split + * { margin-top: var(--tight) !important; }
+.dps-body > .dps-page + .dps-page { margin-top: 96px !important; }
+
+/* headings stack above their text, on the same left edge */
+.dps-split { display: block; max-width: 820px; margin: 0; }
+.dps-split-head { max-width: none; }
+.dps-split h3 { max-width: 22ch; }
+.dps-split h3 { font-size: clamp(30px, 2.9vw, 42px); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; }
+.dps-split-body,
+.dps-split-head:has(.dps-tag) + .dps-split-body { padding-top: 0; margin-top: 20px; }
+.dps-split-body p { max-width: 62ch; }
+
+/* blocks that used to centre themselves now share the left edge */
+.dps-pull { margin-left: 0 !important; margin-right: 0 !important; max-width: 24ch; text-align: left; font-size: clamp(36px, 3.8vw, 56px); }
+.dps-centered { text-align: left; }
+.dps-centered > p { margin-left: 0 !important; max-width: 62ch; }
+.dps-h-center { font-size: clamp(30px, 2.9vw, 42px); letter-spacing: -0.035em; }
+.dps-questions, .dps-ia, .dps-rewrite { margin-left: 0; margin-right: 0; max-width: none; }
+.dps-blocks { text-align: left; }
+.dps-blocks ul { justify-content: flex-start; margin: 0; max-width: none; }
+.dps-steps { justify-content: flex-start; margin: 0; }
+.dps-quote-card { margin-left: 0; }
+.dps-caption { margin-left: 0 !important; text-align: left; }
+.dps-label { margin-bottom: 24px !important; }
+.dps-flow { margin-left: 0; }
+.dps-showcase .dps-caption { max-width: 62ch; }
+
+@media (max-width: 760px) {
+  .dps { --tight: 32px; --beat: 88px; --chapter: 112px; }
+  .dps-ch-n { font-size: 26px; }
+}
+/* room for handwritten notes either side of a screen, inside the page edge */
+.dps-showcase { width: min(72%, 820px); }
+.dps-note { max-width: 150px; }

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Film } from '../story/StoryKit';
+import { Note, Screen, Split, Film , Chapter } from '../story/StoryKit';
 
 /* ---- Polarin Developer Portal ------------------------------------------
    Written as one continuous story you read top to bottom - no pinned
@@ -42,6 +42,13 @@ const TOOLS = [
 
 const ROUTE = ['How it began', 'The product', 'The portal', 'How it shipped', 'Where it stands'];
 
+const CHAPTERS = [
+  { t: 'The pull', l: 'Customers asked to use an API we had built for ourselves.' },
+  { t: 'The product', l: 'Four calls set its shape before any screen existed.' },
+  { t: 'The portal', l: 'One front door, 236 endpoints behind it.' },
+  { t: 'How it shipped', l: 'The frontend never waited for an engineering slot.' },
+];
+
 export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
   const at = (i) => (el) => { secs.current[i] = el; };
@@ -81,7 +88,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
       </div>
 
       {/* ---------- how it began ---------- */}
-      <section ref={at(0)} className="dps-sec">
+      <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l}>
         <Split title="How it all began">
           <p>
             We built an API to run our own platform. Nobody planned to sell it. Then customers who already ran their own
@@ -106,10 +113,10 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         </div>
 
         <p className="dps-pull">So we stopped treating it as plumbing, and made it a new way to sell what we already had.</p>
-      </section>
+      </Chapter>
 
       {/* ---------- the product ---------- */}
-      <section ref={at(1)} className="dps-sec">
+      <Chapter innerRef={at(1)} n="02" title={CHAPTERS[1].t} lede={CHAPTERS[1].l}>
         <Split title="Deciding what the product was">
           <p>
             Before any screen, the product needed a shape. Four calls set it, and every page of the portal follows from them.
@@ -156,10 +163,10 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
             </div>
           ))}
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- the portal ---------- */}
-      <section ref={at(2)} className="dps-sec">
+      <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
         <Split title="Designing the front door">
           <p>
             Then I designed the experience and built the frontend myself. One front door, 236 endpoints behind it, and a
@@ -221,10 +228,10 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
           </Screen>
           <p className="dps-caption">Once a customer automates against you, a silent change is an outage in their tooling. Breaking changes get their own page.</p>
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- how it shipped ---------- */}
-      <section ref={at(3)} className="dps-sec">
+      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
         <Split title="Four tools, one pair of hands">
           <p>
             The frontend never waited for an engineering slot. Their time went to integration, which is where it was needed.
@@ -235,7 +242,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
             <div key={t.t}><b>{t.t}</b><p>{t.p}</p></div>
           ))}
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- where it stands ---------- */}
       <section ref={at(4)} className="dps-sec dps-end">

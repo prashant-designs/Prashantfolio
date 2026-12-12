@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import CaseRoute from '../CaseRoute';
 import CompareSlider from './CompareSlider';
 import '../story/story.css';
-import { Split, Opening, Numbered, Columns, Ending, CaseNav } from '../story/StoryKit';
+import { Split, Opening, Numbered, Columns, Ending, CaseNav , Chapter } from '../story/StoryKit';
 
 /* ---- Polarin Invoice Design ----------------------------------------------
    Told as one continuous story, like the Developer Portal. Keeps the two
@@ -88,6 +88,13 @@ const LESSONS = [
 
 const ROUTE = ['Before / after', 'The problem', 'The three pages', 'Getting it live'];
 
+const CHAPTERS = [
+  { t: 'Before / after', l: 'Drag across the invoice to compare the old bill with the new one.' },
+  { t: 'The problem', l: 'One bill, two readers, opposite complaints.' },
+  { t: 'The three pages', l: 'Each page answers one question, for the person who asks it. Hover a page to read it up close.' },
+  { t: 'Getting it live', l: 'A design doesn’t ship itself. The BRM team put it on every bill.' },
+];
+
 export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
   const at = (i) => (el) => { secs.current[i] = el; };
@@ -105,17 +112,14 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
       />
 
       {/* ---------- before / after ---------- */}
-      <section ref={at(0)} className="dps-sec dps-first">
-        <Split title="Before and after">
-          <p>Drag across the invoice to compare the bill customers used to get with the one they get now.</p>
-        </Split>
+      <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l} className="dps-first">
         <div className="dps-compare">
           <CompareSlider beforeSrc="/invoice/existing.png" afterSrc="/invoice/new.png" beforeLabel="Existing" afterLabel="New" />
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- the problem ---------- */}
-      <section ref={at(1)} className="dps-sec">
+      <Chapter innerRef={at(1)} n="02" title={CHAPTERS[1].t} lede={CHAPTERS[1].l}>
         <Split title="Two teams kept flagging the same bill">
           <p>For opposite reasons. One couldn’t approve it without cross-checking; the other couldn’t understand it at all.</p>
         </Split>
@@ -134,13 +138,10 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
         <p className="dps-pull">The problem was never the numbers. One page was answering two questions at once.</p>
 
         <Numbered label="Every scenario the bill had to survive" items={REQUIREMENTS} />
-      </section>
+      </Chapter>
 
       {/* ---------- the three pages ---------- */}
-      <section ref={at(2)} className="dps-sec">
-        <Split title="Three pages, one job each">
-          <p>Each page answers one question, for the person who asks it. Hover a page to read it up close.</p>
-        </Split>
+      <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
 
         {PAGES.map((pg) => (
           <div className="dps-page" key={pg.tag}>
@@ -153,20 +154,17 @@ export default function InvoiceCaseStudy({ onPrev, onNext, idx, total }) {
             <ZoomableShot src={pg.src} alt={`${pg.tag}: ${pg.title}`} />
           </div>
         ))}
-      </section>
+      </Chapter>
 
       {/* ---------- getting it live ---------- */}
-      <section ref={at(3)} className="dps-sec">
-        <Split title="A design doesn’t ship itself">
-          <p>The BRM team put it on every bill.</p>
-        </Split>
+      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
         <p className="dps-pull">One format that finance trusts and customers understand.</p>
 
         <Split title="What it taught">
           <p>Three things I now check on anything that carries a number.</p>
         </Split>
         <Columns items={LESSONS} />
-      </section>
+      </Chapter>
 
       <section className="dps-sec dps-end">
         <Ending

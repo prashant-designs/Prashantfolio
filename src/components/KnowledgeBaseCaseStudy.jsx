@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Film, Opening, Numbered, Columns, Ending, CaseNav, Steps } from '../story/StoryKit';
+import { Note, Screen, Split, Film, Opening, Numbered, Columns, Ending, CaseNav, Steps , Chapter } from '../story/StoryKit';
 
 /* ---- Polarin Knowledge Base ----------------------------------------------
    Told as one continuous story, like the Developer Portal. Same facts and
@@ -80,6 +80,15 @@ const JIRA_RULES = [
 
 const ROUTE = ['The problem', 'Discovery', 'The decision', 'The build', 'Portable', 'What’s next'];
 
+const CHAPTERS = [
+  { t: 'The problem', l: 'A one-word fix took nine days.' },
+  { t: 'Discovery', l: 'Finding the question behind the ticket.' },
+  { t: 'The decision', l: 'Self-hosting came before cost or features.' },
+  { t: 'The build', l: 'Pages got types, and types got parts.' },
+  { t: 'Portable', l: 'Every page, readable by any assistant.' },
+  { t: 'What’s next', l: 'Structure first, authors second, automation last.' },
+];
+
 export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
   const at = (i) => (el) => { secs.current[i] = el; };
@@ -101,7 +110,7 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
       </div>
 
       {/* ---------- the problem ---------- */}
-      <section ref={at(0)} className="dps-sec">
+      <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l}>
         <Split title="Not because it was hard">
           <p>
             Support spotted a wrong port speed in a guide. Fixing one word took nine days, and not one step of it was
@@ -122,10 +131,10 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
         <Numbered label="Six structural limits, not six bugs" items={LIMITS} />
 
         <p className="dps-pull">The wiki wasn’t slow. The dependency was.</p>
-      </section>
+      </Chapter>
 
       {/* ---------- discovery ---------- */}
-      <section ref={at(1)} className="dps-sec">
+      <Chapter innerRef={at(1)} n="02" title={CHAPTERS[1].t} lede={CHAPTERS[1].l}>
         <Split title="Looking for the question behind the ticket">
           <p>
             Before choosing anything, I went to the people who live with the docs, and to the evidence of what they
@@ -146,10 +155,10 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
           <p>These came first, and every later decision was checked against them.</p>
         </Split>
         <Columns items={PRINCIPLES} />
-      </section>
+      </Chapter>
 
       {/* ---------- the decision ---------- */}
-      <section ref={at(2)} className="dps-sec">
+      <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
         <Split title="Residency ruled out most of the field">
           <p>
             Telecom customers ask where their data sits, so self-hosting came before cost or features were even
@@ -163,10 +172,10 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
           ))}
           <div className="dps-tr on" role="row"><span>Strapi</span><span>Our AWS, our VPC</span><span>Fully custom</span><span>Chosen</span></div>
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- the build ---------- */}
-      <section ref={at(3)} className="dps-sec">
+      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
         <Split title="The content model was the real design work">
           <p>
             Discovery said people arrive with a job to do, not a product tree to browse. So pages got types, and types got
@@ -217,10 +226,10 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
           <ul>{BLOCKS.map((b) => <li key={b}>{b}</li>)}</ul>
           <p className="dps-caption">Each block is a Strapi component with its own fields and rules, so a page written by someone who has never opened Figma still looks like the rest of the docs.</p>
         </div>
-      </section>
+      </Chapter>
 
       {/* ---------- portable ---------- */}
-      <section ref={at(4)} className="dps-sec">
+      <Chapter innerRef={at(4)} n="05" title={CHAPTERS[4].t} lede={CHAPTERS[4].l}>
         <Split title="Everyone said: add a chatbot. We didn’t build one.">
           <p>
             Instead, every page is also a plain markdown file, and one control hands it to whichever assistant the reader
@@ -257,10 +266,10 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
           <p>Three consequences, not three features.</p>
         </Split>
         <Columns items={WHY} />
-      </section>
+      </Chapter>
 
       {/* ---------- what's next ---------- */}
-      <section ref={at(5)} className="dps-sec">
+      <Chapter innerRef={at(5)} n="06" title={CHAPTERS[5].t} lede={CHAPTERS[5].l}>
         <Split title="Sequencing was the decision">
           <p>Structure first, authors second. Making the docs portable only mattered once there was content worth handing to anything.</p>
         </Split>
@@ -283,7 +292,7 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
           <p className="to"><span>A customer reads</span>Alerts for every service now sit on one screen, and here is where to find it.</p>
         </div>
         <Numbered label="Four rules that keep a generated note honest" items={JIRA_RULES} />
-      </section>
+      </Chapter>
 
       <section className="dps-sec dps-end">
         <Ending
