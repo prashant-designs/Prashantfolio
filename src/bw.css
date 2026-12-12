@@ -219,3 +219,9 @@ html.bw body .cp-logo, html.bw body .land-polarin img { filter: brightness(0); b
 .cs-page .shots-stage .cs-shot img { width: 100%; height: auto; max-height: calc(100vh - 280px); object-fit: contain; }
 .cs-page .shots-stage .cs-shot figcaption { font-family: var(--body); font-size: 16px; letter-spacing: 0; color: #6E6E73; text-align: center; }
 .cs-page .shots-stage .cs-tabs { justify-content: center; align-self: center; }
+
+/* locked case study */
+.cs-locked { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 48px 24px; text-align: center; color: #1D1D1F; font-family: var(--body); }
+.cs-locked h1 { margin: 8px 0 0; font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: -0.04em; }
+.cs-locked p { margin: 0; max-width: 30em; font-size: 19px; line-height: 1.5; color: #6E6E73; }
+.cs-locked .cs-back { margin-top: 12px; padding: 14px 26px; font-size: 15px; }

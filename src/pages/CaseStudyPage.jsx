@@ -2,10 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
-import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
 import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
 import GenAICaseStudy from '../components/GenAICaseStudy';
-import { CASES } from '../cases';
+import { CASES, REQUEST_ACCESS } from '../cases';
 
 /* A case study as a full page, with a back button.
 
@@ -21,7 +20,6 @@ import { CASES } from '../cases';
 const COMPONENTS = {
   'customer-portal': CustomerPortalCaseStudy,
   invoice: InvoiceCaseStudy,
-  'developer-portal': DeveloperPortalCaseStudy,
   'knowledge-base': KnowledgeBaseCaseStudy,
   'ai-assistance': GenAICaseStudy,
 };
@@ -78,7 +76,16 @@ export default function CaseStudyPage() {
         <a href="#/" className="bw-name" style={{ fontSize: 15 }}>Prashant Kumar</a>
       </div>
       <div className="ovl-panel" ref={panelRef}>
-        <C key={slug} onPrev={prev} onNext={next} idx={idx - groupStart(idx)} total={groupLen(idx)} />
+        {CASES[idx].locked ? (
+          <section className="cs-locked">
+            <svg width="40" height="44" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>
+            <h1>{name}</h1>
+            <p>This case study is shared on request. Send me a note and I&apos;ll share it with you.</p>
+            <a className="cs-back" href={REQUEST_ACCESS} style={{ background: '#1D1D1F', color: '#FFFFFF', borderColor: '#1D1D1F', boxShadow: '3px 3px 0 #AEAEB2' }}>Request access</a>
+          </section>
+        ) : (
+          <C key={slug} onPrev={prev} onNext={next} idx={idx - groupStart(idx)} total={groupLen(idx)} />
+        )}
       </div>
     </div>
   );
