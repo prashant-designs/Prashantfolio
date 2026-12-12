@@ -105,6 +105,16 @@ const go = (href) => (e) => {
   else window.location.hash = href.slice(1);
 };
 
+/* career, from the résumé (public/Prashant_Resume.pdf). Each step sits
+   higher than the last, so the climb reads before any of the words do. */
+const PATH = [
+  { when: '2017 – 2021', role: 'Bachelor of Design', org: 'FDDI Noida', note: 'Four years of design school.' },
+  { when: '2021 – 2022', role: 'UI/UX Designer', org: 'Peepal Design, Bangalore', note: 'Redesigned three enterprise B2B products for Portico, G+D and PT Vision.', stat: '+28%', statLabel: 'task completion' },
+  { when: '2022 – 2024', role: 'Executive UI/UX Designer', org: 'Lightstorm', note: 'First and only designer. Took every Polarin module from 0 to 1 and built its design system.', stat: '40%', statLabel: 'less handoff effort' },
+  { when: '2025', role: 'Senior Executive UI/UX Designer', org: 'Lightstorm', note: 'Turned support and customer feedback into requirements; designed the self-serve journeys.', stat: '3×', statLabel: 'self-serve adoption' },
+  { when: '2026 – now', role: 'Associate Product Manager', org: 'Lightstorm', note: 'Own the customer and developer portal roadmap, and ship frontend changes myself.', stat: '~50%', statLabel: 'less vendor dependency' },
+];
+
 export default function Studio() {
   useEffect(() => {
     const root = document.documentElement;
@@ -326,7 +336,7 @@ export default function Studio() {
         </div>
 
         {/* ---------- Move With Design + Path ---------- */}
-        <a href="https://movewithdesign.in" target="_blank" rel="noopener noreferrer" className="st-t f c6 st-proj st-hov">
+        <a href="https://movewithdesign.in" target="_blank" rel="noopener noreferrer" className="st-t f c12 st-proj st-hov st-mwd">
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>On the side, built solo</div>
             <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Move With Design</h3>
@@ -336,15 +346,28 @@ export default function Studio() {
           </div>
           <Scene wide shape="orbit" src="/thumbs/mwd.webp" alt="Move With Design home page" />
         </a>
-        <div id="path" className="st-t c6" style={{ padding: '48px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-          <h2 className="st-h2" style={{ marginBottom: 24 }}>Path</h2>
-          {[['2017', 'B.Des, FDDI Noida'], ['2021', 'UI/UX designer, Peepal Design'], ['2022', 'First designer, Lightstorm'], ['2026', 'Associate product manager'], ['Now', 'Design to deployment, end to end']].map(([y, t], i, a) => (
-            <div key={y} className="st-path-row">
-              <span style={{ fontWeight: 600, color: i === a.length - 1 ? '#1D1D1F' : '#6E6E73' }}>{y}</span>
-              <span style={{ fontWeight: i === a.length - 1 ? 600 : 400 }}>{t}</span>
-            </div>
-          ))}
-        </div>
+        <section id="path" className="st-t c12 st-path">
+          <div className="st-path-head">
+            <h2 className="st-h2">Path</h2>
+            <p>Designer to product owner. Promoted twice at Lightstorm in three years.</p>
+            <a href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer" className="st-btn">Download résumé</a>
+          </div>
+          <ol className="st-stairs">
+            {PATH.map((s, i) => (
+              <li key={s.role} className={i === PATH.length - 1 ? 'now' : undefined} style={{ '--step': i }}>
+                <div className="st-step-text">
+                  <span className="st-step-when">{s.when}</span>
+                  <b>{s.role}</b>
+                  <span className="st-step-org">{s.org}</span>
+                  <p>{s.note}</p>
+                </div>
+                <div className="st-step-bar">
+                  {s.stat ? <span className="st-step-stat"><b>{s.stat}</b>{s.statLabel}</span> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         {/* ---------- contact ---------- */}
         <section id="contact" className="st-t c12" style={{ padding: '64px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>

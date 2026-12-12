@@ -152,6 +152,28 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-quote-text { margin: 0 auto; max-width: 11em; font-family: 'Bodoni Moda', 'Didot', Georgia, serif; font-weight: 400; font-size: clamp(28px, 2.2vw, 36px); line-height: 1.12; letter-spacing: -0.01em; color: #1D1D1F; text-wrap: balance; }
 
 .st-path-row { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--bar); align-items: baseline; font-size: 17px; }
+
+/* Path: a staircase. Each step's bar is taller than the one before, so the
+   climb from design school to product manager reads at a glance; the
+   current step is the black one. */
+.st-path { padding: 64px; }
+.st-path-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 32px; }
+.st-path-head .st-h2 { margin: 0; }
+.st-path-head p { flex: 1 1 320px; margin: 0 0 6px; font-size: 18px; line-height: 1.5; color: var(--grey); }
+.st-stairs { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
+.st-stairs li { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.st-step-text { padding: 0 8px 18px 0; }
+.st-step-when { display: block; font-size: 13px; font-weight: 600; color: var(--grey); }
+.st-step-text b { display: block; margin-top: 6px; font-size: 18px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.st-step-org { display: block; margin-top: 4px; font-size: 14px; color: var(--grey); }
+.st-step-text p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--grey); }
+.st-step-bar { position: relative; height: calc(72px + var(--step) * 44px); border-radius: 14px 14px 0 0; background: var(--fill); display: flex; align-items: flex-start; padding: 18px 18px 0; transition: background .3s; }
+.st-stairs li:hover .st-step-bar { background: #ECECF0; }
+.st-stairs li.now .st-step-bar { background: var(--ink); color: #fff; }
+.st-step-stat { font-size: 13px; line-height: 1.3; color: var(--grey); }
+.st-step-stat b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--ink); margin-bottom: 4px; }
+.st-stairs li.now .st-step-stat, .st-stairs li.now .st-step-stat b { color: #fff; }
+.st-stairs li.now .st-step-text b { font-size: 20px; }
 .st-social { padding: 30px; text-align: center; font-size: 17px; font-weight: 600; }
 .st-social:hover { background: var(--fill); }
 
@@ -176,6 +198,11 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 @media (max-width: 900px) {
   .st-g { grid-template-columns: minmax(0, 1fr); }
   .c2, .c3, .c4, .c5, .c6, .c7, .c8, .c9, .c12 { grid-column: auto; }
+  .st-path { padding: 40px 24px; }
+  .st-stairs { grid-template-columns: 1fr; gap: 28px; }
+  .st-stairs li { flex-direction: row; align-items: stretch; gap: 16px; }
+  .st-step-bar { order: -1; flex: 0 0 96px; height: auto; border-radius: 12px; padding: 14px; }
+  .st-step-stat b { font-size: 24px; }
   .st-hide-m { display: none !important; }
   .st-hero-photo { overflow: hidden; min-height: 520px; }
   .st-hero-photo img { bottom: 0; }
@@ -194,3 +221,10 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 }
 
 html.st-on, html.st-on body { overflow-x: clip; }
+
+/* Move With Design across the full row: words left, its screen right */
+@media (min-width: 901px) {
+  .st-proj.st-mwd { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; min-height: 520px; }
+  .st-mwd .st-scene.wide { align-self: stretch; height: auto; min-height: 456px; margin: -64px -64px -64px 0; }
+  .st-mwd .st-scene.wide .st-browser { left: 8%; top: 72px; }
+}
