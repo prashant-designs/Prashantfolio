@@ -803,6 +803,7 @@ function ScreensScene() {
   const ref = useRef(null);
   const [beat, jump] = useScrollBeat(ref, 4);
   const [imgOk, setImgOk] = useState(true);
+  const [loaded, setLoaded] = useState({});
   const key = SHOT_ORDER[beat];
   const sh = SHOTS[key];
 
@@ -815,9 +816,9 @@ function ScreensScene() {
           ))}
         </div>
         <figure className="cs-shot">
-          <div className="cs-shot-frame">
+          <div className={`cs-shot-frame media-ld${imgOk && !loaded[key] ? ' is-loading' : ''}`}>
             {imgOk ? (
-              <img key={key} src={sh.src} alt="Polarin customer portal screen" loading="lazy" onError={() => setImgOk(false)} />
+              <img key={key} src={sh.src} alt="Polarin customer portal screen" loading="lazy" onLoad={() => setLoaded((l) => ({ ...l, [key]: true }))} onError={() => setImgOk(false)} />
             ) : (
               <div className="dv-shot" aria-hidden="true" style={{ marginTop: 0 }}>
                 <div className="shot-bar"><i></i><i></i><i></i><em></em></div>

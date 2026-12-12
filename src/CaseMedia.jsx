@@ -21,11 +21,13 @@
    `icon` is a node rather than a name so this file does not have to own
    an icon set - each case study passes its own glyph. */
 
-function Frame({ variant, eyebrow, note, icon, children }) {
+import { useState } from 'react';
+
+function Frame({ variant, eyebrow, note, icon, loading, children }) {
   return (
     <div className={`kbm kbm-${variant}`}>
       {eyebrow ? <span className="kbs-eyebrow">{eyebrow}</span> : null}
-      <figure className="kbm-frame">
+      <figure className={`kbm-frame media-ld${loading ? ' is-loading' : ''}`}>
         {children}
         {note ? (
           <figcaption className={`kbm-note${icon ? '' : ' kbm-note-plain'}`}>
@@ -41,11 +43,14 @@ function Frame({ variant, eyebrow, note, icon, children }) {
   );
 }
 
+/* While a screen loads, its frame shows a light shimmer and a small spinner
+   (media-ld in bw.css) instead of an empty dark box. */
 export function Shot({ src, alt, eyebrow, note, icon, variant = 'beat', className = '' }) {
+  const [done, setDone] = useState(false);
   return (
     <div className={`${variant === 'beat' ? 'kbs-wide ' : ''}${className}`.trim() || undefined}>
-      <Frame variant={variant} eyebrow={eyebrow} note={note} icon={icon}>
-        <img src={src} alt={alt} loading="lazy" />
+      <Frame variant={variant} eyebrow={eyebrow} note={note} icon={icon} loading={!done}>
+        <img src={src} alt={alt} loading="lazy" onLoad={() => setDone(true)} onError={() => setDone(true)} />
       </Frame>
     </div>
   );
@@ -55,11 +60,15 @@ export function Shot({ src, alt, eyebrow, note, icon, variant = 'beat', classNam
    on iOS. preload is metadata only: in a pinned scene the clip mounts when
    its beat is reached, and in a flowing section it sits below the fold, so
    neither should pull the whole file before anyone can see it. */
+/* Each clip has a first-frame poster (<name>-poster.webp, made with ffmpeg),
+   so the real screen shows straight away instead of a black box; the width
+   and height reserve the frame at the recording's shape before anything loads. */
 export function Clip({ src, eyebrow, note, icon, variant = 'beat', className = '' }) {
+  const [done, setDone] = useState(false);
   return (
     <div className={`${variant === 'beat' ? 'kbs-wide ' : ''}${className}`.trim() || undefined}>
-      <Frame variant={variant} eyebrow={eyebrow} note={note} icon={icon}>
-        <video src={src} autoPlay muted loop playsInline preload="metadata" />
+      <Frame variant={variant} eyebrow={eyebrow} note={note} icon={icon} loading={!done}>
+        <video src={src} poster={src.replace(/\.mp4$/, '-poster.webp')} width="1920" height="1060" autoPlay muted loop playsInline preload="metadata" onLoadedData={() => setDone(true)} onError={() => setDone(true)} />
       </Frame>
     </div>
   );
