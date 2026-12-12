@@ -38,6 +38,38 @@ function Jump({ to, className, children }) {
   return <button type="button" className={className} onClick={() => scrollToId(to)}>{children}</button>;
 }
 
+
+/* ---------- project scenes: one real screen over an abstract backdrop ---------- */
+function Shape({ kind }) {
+  const common = { fill: 'none', stroke: 'var(--shape)', vectorEffect: 'non-scaling-stroke' };
+  return (
+    <svg className="st-shape" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {kind === 'rings' && <g {...common} strokeWidth="64"><circle cx="460" cy="250" r="190" /><circle cx="90" cy="70" r="70" strokeWidth="30" /></g>}
+      {kind === 'sun' && <g><circle cx="300" cy="250" r="190" fill="var(--shape)" /><circle cx="300" cy="250" r="250" {...common} strokeWidth="2" /><circle cx="300" cy="250" r="300" {...common} strokeWidth="2" /></g>}
+      {kind === 'arcs' && <g {...common} strokeWidth="36"><path d="M-40 420 A 340 340 0 0 1 640 420" /><path d="M80 420 A 220 220 0 0 1 520 420" /></g>}
+      {kind === 'squares' && <g fill="var(--shape)"><rect x="330" y="20" width="300" height="300" rx="56" transform="rotate(14 480 170)" /><rect x="-60" y="200" width="200" height="200" rx="40" transform="rotate(-10 40 300)" /></g>}
+      {kind === 'dots' && <g fill="var(--shape-dot)">{Array.from({ length: 13 * 9 }, (_, i) => <circle key={i} cx={30 + (i % 13) * 46} cy={24 + Math.floor(i / 13) * 46} r="5" />)}</g>}
+      {kind === 'orbit' && <g {...common} strokeWidth="40"><ellipse cx="300" cy="260" rx="330" ry="150" transform="rotate(-12 300 260)" /><circle cx="520" cy="90" r="46" fill="var(--shape)" stroke="none" /></g>}
+    </svg>
+  );
+}
+
+function Scene({ src, alt, shape, wide, paper }) {
+  return (
+    <div className={`st-scene ${wide ? 'wide' : ''} ${paper ? 'paper' : ''}`}>
+      <Shape kind={shape} />
+      {paper ? (
+        <img className="st-paper" src={src} alt={alt} loading="lazy" />
+      ) : (
+        <div className="st-browser">
+          <div className="st-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img src={src} alt={alt} loading="lazy" />
+        </div>
+      )}
+    </div>
+  );
+}
+
 // a project tile is clickable as a whole; its button stays the keyboard path
 const go = (href) => (e) => {
   if (e.target.closest('a')) return;
@@ -208,7 +240,7 @@ export default function Studio() {
             <Pills used={['Design', 'Define', 'Build']} />
             <a href={study('Customer Portal')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
           </div>
-          <img className="st-thumb" src="/thumbs/portal.webp" alt="" aria-hidden="true" loading="lazy" />
+          <Scene wide shape="rings" src="/thumbs/portal.webp" alt="Polarin customer portal, connection details" />
         </div>
 
         {/* Invoice */}
@@ -220,7 +252,7 @@ export default function Studio() {
             <Pills used={['Design']} />
             <a href={study('Invoice Design')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
           </div>
-          <img className="st-thumb" src="/thumbs/invoice.webp" alt="" aria-hidden="true" loading="lazy" />
+          <Scene wide shape="sun" paper src="/thumbs/invoice.webp" alt="Polarin tax invoice" />
         </div>
 
         {/* Developer Portal */}
@@ -232,7 +264,7 @@ export default function Studio() {
             <Pills used={['Design', 'Define', 'Build']} />
             <div className="cta"><a href={study('Developer Portal')} className="st-btn">View case study</a></div>
           </div>
-          <img className="st-thumb-sm" src="/thumbs/devportal.webp" alt="" aria-hidden="true" loading="lazy" />
+          <Scene shape="arcs" src="/thumbs/devportal.webp" alt="Polarin API developer portal" />
         </div>
 
         {/* Knowledge Base */}
@@ -244,7 +276,7 @@ export default function Studio() {
             <Pills used={['Design', 'Build']} />
             <div className="cta"><a href={study('Knowledge Base')} className="st-btn">View case study</a></div>
           </div>
-          <img className="st-thumb-sm" src="/thumbs/kb.webp" alt="" aria-hidden="true" loading="lazy" />
+          <Scene shape="squares" src="/thumbs/kb.webp" alt="Polarin knowledge base" />
         </div>
 
         {/* AI Assistance */}
@@ -256,7 +288,7 @@ export default function Studio() {
             <Pills used={['Design', 'Define', 'Prototype']} />
             <div className="cta"><a href={study('Polarin AI Assistance')} className="st-btn">View case study</a></div>
           </div>
-          <img className="st-thumb-sm" src="/thumbs/ai.webp" alt="" aria-hidden="true" loading="lazy" />
+          <Scene shape="dots" src="/thumbs/ai.webp" alt="Polarin AI assistant answering an SLA question" />
         </div>
 
         {/* ---------- Move With Design + Path ---------- */}
@@ -268,7 +300,7 @@ export default function Studio() {
             <Pills used={['Design', 'Define', 'Prototype', 'Build']} />
             <span className="st-btn" style={{ marginTop: 28 }}>Visit movewithdesign.in</span>
           </div>
-          <img className="st-thumb" src="/thumbs/mwd.webp" alt="" aria-hidden="true" loading="lazy" />
+          <Scene wide shape="orbit" src="/thumbs/mwd.webp" alt="Move With Design home page" />
         </a>
         <div id="path" className="st-t c6" style={{ padding: '48px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <h2 className="st-h2" style={{ marginBottom: 24 }}>Path</h2>
@@ -281,10 +313,12 @@ export default function Studio() {
         </div>
 
         {/* ---------- quote + contact ---------- */}
-        <div className="st-t f c4" style={{ padding: 48, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: 460, gap: 32 }}>
-          <svg aria-hidden="true" width="44" height="34" viewBox="0 0 36 28" fill="#C7C7CC"><path d="M0 28V16Q0 4 13 0l2 4Q7 7 7 14h7v14zm20 0V16q0-12 13-16l2 4q-8 3-8 10h7v14z" /></svg>
-          <p style={{ fontSize: 28, lineHeight: 1.2, fontWeight: 600, letterSpacing: '-0.03em' }}>The interface is never the product. The decision behind it is.</p>
-        </div>
+        <figure className="st-t f c4 st-quote">
+          <svg className="qm" aria-hidden="true" width="64" height="48" viewBox="0 0 36 28" fill="currentColor"><path d="M0 28V16Q0 4 13 0l2 4Q7 7 7 14h7v14zm20 0V16q0-12 13-16l2 4q-8 3-8 10h7v14z" /></svg>
+          <figcaption className="st-quote-label">Something I hold on to</figcaption>
+          <blockquote className="st-quote-text">The interface is never the product. The decision behind it is.</blockquote>
+          <svg className="qm qm-end" aria-hidden="true" width="64" height="48" viewBox="0 0 36 28" fill="currentColor"><path d="M0 28V16Q0 4 13 0l2 4Q7 7 7 14h7v14zm20 0V16q0-12 13-16l2 4q-8 3-8 10h7v14z" /></svg>
+        </figure>
         <section id="contact" className="st-t c8" style={{ padding: '64px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
           <svg aria-hidden="true" width="56" height="50" viewBox="0 0 56 50" fill="none" stroke="#1D1D1F" strokeWidth="2.5" strokeLinejoin="round"><path d="M4 4h48v32H24l-10 10v-10H4z" /><path d="M14 16h28M14 24h18" /></svg>
           <h2 style={{ marginTop: 20, fontSize: 'clamp(44px, 5vw, 72px)', fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 1 }}>Let's talk.</h2>
