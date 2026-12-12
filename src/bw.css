@@ -203,3 +203,19 @@ html.bw body .cp-logo, html.bw body .land-polarin img { filter: brightness(0); b
   }
 }
 .cs-page .aud-act { width: 100%; max-width: 900px; }
+
+/* ---------- loader (not theme-scoped: it can show before any theme) ---------- */
+.pk-loader { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #FFFFFF; font-family: "Inter Tight", -apple-system, system-ui, sans-serif; }
+.pk-loader-name { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: #1D1D1F; }
+.pk-loader-bar { position: relative; width: 120px; height: 2px; background: #E5E5EA; overflow: hidden; }
+.pk-loader-bar i { position: absolute; top: 0; left: 0; height: 100%; width: 40%; background: #1D1D1F; animation: pk-load 1.1s cubic-bezier(.6,0,.4,1) infinite; }
+@keyframes pk-load { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .pk-loader-bar i { animation: none; width: 100%; } }
+
+/* ---------- case-study screens: use the full page ---------- */
+.cs-page .shots-stage { top: 8px; height: calc(100vh - 64px - 16px); }
+.cs-page .shots-stage .cs-shot { width: min(94vw, calc((100vh - 280px) * 1.65)); max-width: none; margin-left: 50%; transform: translateX(-50%); }
+.cs-page .shots-stage .cs-shot-frame { padding: 8px; }
+.cs-page .shots-stage .cs-shot img { width: 100%; height: auto; max-height: calc(100vh - 280px); object-fit: contain; }
+.cs-page .shots-stage .cs-shot figcaption { font-family: var(--body); font-size: 16px; letter-spacing: 0; color: #6E6E73; text-align: center; }
+.cs-page .shots-stage .cs-tabs { justify-content: center; align-self: center; }
