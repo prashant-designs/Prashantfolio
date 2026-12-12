@@ -3,7 +3,7 @@
 export const CASES = [
   { slug: 'customer-portal', name: 'Customer Portal' },
   { slug: 'invoice', name: 'Invoice Design' },
-  { slug: 'developer-portal', name: 'Developer Portal', locked: true },
+  { slug: 'developer-portal', name: 'Developer Portal' },
   { slug: 'knowledge-base', name: 'Knowledge Base' },
   { slug: 'ai-assistance', name: 'Polarin AI Assistance', locked: true },
 ];

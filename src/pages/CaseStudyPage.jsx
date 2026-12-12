@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
+import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
 import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
 import { CASES, requestAccess } from '../cases';
 
@@ -19,6 +20,7 @@ import { CASES, requestAccess } from '../cases';
 const COMPONENTS = {
   'customer-portal': CustomerPortalCaseStudy,
   invoice: InvoiceCaseStudy,
+  'developer-portal': DeveloperPortalCaseStudy,
   'knowledge-base': KnowledgeBaseCaseStudy,
 };
 
