@@ -226,10 +226,7 @@ function KbRoute({ total }) {
 
     const place = () => {
       const r = panel.getBoundingClientRect();
-      const closeBtn = document.querySelector('.ovl-close');
-      const closeLeft = closeBtn ? closeBtn.getBoundingClientRect().left : r.right - 28;
-      const rightLimit = Math.min(closeLeft - 14, r.right - 28);
-      setPos({ top: r.top, left: r.left + 28, width: Math.max(120, rightLimit - (r.left + 28)) });
+      setPos({ top: r.top, left: r.left, width: r.width }); // edge to edge
     };
     const update = () => {
       const el = document.querySelector('.kbs-oscn');
@@ -279,7 +276,7 @@ function KbRoute({ total }) {
       <div className="route-line" aria-label="Jump to section">
         <div className="route-fill" style={{ width: `${progress}%` }}></div>
         <div className="route-packet" style={{ left: `${progress}%` }}>
-          <span className="route-now" style={{ transform: `translateX(-${progress}%)` }}>
+          <span className="route-now" style={{ transform: `translateX(calc(${16 - progress * 0.32}px - ${progress}%))` }}>
             <i>{String(active + 1).padStart(2, '0')}</i>{KB_CHAPTERS[active].label}
           </span>
         </div>

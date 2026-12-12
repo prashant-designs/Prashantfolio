@@ -40,10 +40,7 @@ export default function CaseRoute({ refs, labels }) {
          the button alone lets the bar - and the label riding its right end -
          run past the panel and get clipped by its rounded corner. Whichever
          limit comes first wins. */
-      const closeBtn = document.querySelector('.ovl-close');
-      const closeLeft = closeBtn ? closeBtn.getBoundingClientRect().left : r.right - 28;
-      const rightLimit = Math.min(closeLeft - 14, r.right - 28);
-      setPos({ top: r.top, left: r.left + 28, width: Math.max(120, rightLimit - (r.left + 28)) });
+      setPos({ top: r.top, left: r.left, width: r.width }); // edge to edge
 
       const scrollable = panel.scrollHeight - panel.clientHeight;
       setTickLeft(refs.current.map((el) => {
@@ -115,7 +112,7 @@ export default function CaseRoute({ refs, labels }) {
       <div className="route-line" aria-label="Jump to section">
         <div className="route-fill" style={{ width: `${progress}%` }}></div>
         <div className="route-packet" style={{ left: `${progress}%` }}>
-          <span className="route-now" style={{ transform: `translateX(-${progress}%)` }}>
+          <span className="route-now" style={{ transform: `translateX(calc(${16 - progress * 0.32}px - ${progress}%))` }}>
             <i>{String(active + 1).padStart(2, '0')}</i>{labels[active]}
           </span>
         </div>

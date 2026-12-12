@@ -193,19 +193,8 @@ function useSectionIndex(count) {
       const r = panel.getBoundingClientRect();
       setPanelRect({ top: r.top, left: r.left, width: r.width, height: r.height });
       // sits at the panel's own top edge, not dropped below .ovl-close - the
-      // close button's left edge (read live, since its own right-inset is a
-      // clamp() that moves with viewport width) is what the bar's width
-      // stops short of instead, so the two share the same row rather than
-      // the bar giving up the whole top strip to dodge the button vertically.
-      const closeBtn = document.querySelector('.ovl-close');
-      const closeLeft = closeBtn ? closeBtn.getBoundingClientRect().left : r.right - 28;
-      // the close button sits OUTSIDE the panel's right edge, so stopping
-      // short of it alone let the bar - and the section label riding its
-      // right end - run past the panel and get clipped by its rounded
-      // corner. whichever limit comes first wins: the button, or the panel's
-      // own edge at the same 28px inset the bar already uses on the left.
-      const rightLimit = Math.min(closeLeft - 14, r.right - 28);
-      setPos({ top: r.top, left: r.left + 28, width: Math.max(120, rightLimit - (r.left + 28)) });
+      // the bar runs the full width of the page, edge to edge
+      setPos({ top: r.top, left: r.left, width: r.width }); // edge to edge
       const scrollable = panel.scrollHeight - panel.clientHeight;
       setTickLeft(refs.current.map((el) => {
         if (!el || scrollable <= 0) return 0;
@@ -1869,7 +1858,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <div className="route-line" aria-label="Jump to section">
             <div className="route-fill" style={{ width: `${routeProgress}%` }}></div>
             <div className="route-packet" style={{ left: `${routeProgress}%` }}>
-              <span className="route-now" style={{ transform: `translateX(-${routeProgress}%)` }}>
+              <span className="route-now" style={{ transform: `translateX(calc(${16 - routeProgress * 0.32}px - ${routeProgress}%))` }}>
                 <i>{String(activeSection + 1).padStart(2, '0')}</i>{CP_SECTIONS[activeSection]}
               </span>
             </div>
