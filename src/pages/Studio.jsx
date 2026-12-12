@@ -127,6 +127,9 @@ export default function Studio() {
 
         {/* ---------- hero ---------- */}
         <div className="st-t f c4 st-hero-photo">
+          <figure className="st-quote">
+            <blockquote className="st-quote-text">The interface is never the product. The decision behind it is.</blockquote>
+          </figure>
           <div className="halo" aria-hidden="true"></div>
           <img src="/portrait-bw.png" alt="Prashant Kumar" />
         </div>
@@ -266,7 +269,7 @@ export default function Studio() {
             <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Customer Portal</h3>
             <p className="st-sub" style={{ marginTop: 12 }}>The self-serve front door.</p>
             <Pills used={['Design', 'Define', 'Build']} />
-            <a href={study('Customer Portal')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
+            <a href={study('Customer Portal')} className="st-btn" style={{ marginTop: 32 }}>View case study</a>
           </div>
           <Scene wide shape="rings" src="/thumbs/portal.webp" alt="Polarin customer portal, connection details" />
         </div>
@@ -278,7 +281,7 @@ export default function Studio() {
             <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Invoice Design</h3>
             <p className="st-sub" style={{ marginTop: 12 }}>Complex billing, made readable.</p>
             <Pills used={['Design']} />
-            <a href={study('Invoice Design')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
+            <a href={study('Invoice Design')} className="st-btn" style={{ marginTop: 32 }}>View case study</a>
           </div>
           <Scene wide shape="sun" paper src="/thumbs/invoice.webp" alt="Polarin tax invoice" />
         </div>
@@ -287,8 +290,8 @@ export default function Studio() {
         <div className="st-t c4 st-trio st-hov" onClick={go(study('Developer Portal'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Live with customers</div>
-            <h3 className="st-h3" style={{ marginTop: 6 }}>Developer Portal</h3>
-            <p className="st-sub" style={{ marginTop: 10 }}>Our API, turned into a product.</p>
+            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Developer Portal</h3>
+            <p className="st-sub" style={{ marginTop: 12 }}>Our API, turned into a product.</p>
             <Pills used={['Design', 'Define', 'Build']} />
             <div className="cta"><a href={study('Developer Portal')} className="st-btn">View case study</a></div>
           </div>
@@ -299,8 +302,8 @@ export default function Studio() {
         <div className="st-t f c4 st-trio st-hov" onClick={go(study('Knowledge Base'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Phase 1 live</div>
-            <h3 className="st-h3" style={{ marginTop: 6 }}>Knowledge Base</h3>
-            <p className="st-sub" style={{ marginTop: 10 }}>Docs without the engineering queue.</p>
+            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Knowledge Base</h3>
+            <p className="st-sub" style={{ marginTop: 12 }}>Docs without the engineering queue.</p>
             <Pills used={['Design', 'Build']} />
             <div className="cta"><a href={study('Knowledge Base')} className="st-btn">View case study</a></div>
           </div>
@@ -311,8 +314,8 @@ export default function Studio() {
         <div className="st-t c4 st-trio st-hov" onClick={go(requestAccess('Polarin AI Assistance'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>In build</div>
-            <h3 className="st-h3" style={{ marginTop: 6 }}>Polarin AI Assistance</h3>
-            <p className="st-sub" style={{ marginTop: 10 }}>Answers with evidence, not guesses.</p>
+            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Polarin AI Assistance</h3>
+            <p className="st-sub" style={{ marginTop: 12 }}>Answers with evidence, not guesses.</p>
             <Pills used={['Design', 'Define', 'Prototype']} />
             <div className="cta"><a href={requestAccess('Polarin AI Assistance')} className="st-btn"><svg width="12" height="13" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ marginRight: 8, verticalAlign: -1 }}><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>Request access</a></div>
           </div>
@@ -340,14 +343,8 @@ export default function Studio() {
           ))}
         </div>
 
-        {/* ---------- quote + contact ---------- */}
-        <figure className="st-t f c4 st-quote">
-          <svg className="qm" aria-hidden="true" width="64" height="48" viewBox="0 0 36 28" fill="currentColor"><path d="M0 28V16Q0 4 13 0l2 4Q7 7 7 14h7v14zm20 0V16q0-12 13-16l2 4q-8 3-8 10h7v14z" /></svg>
-          <figcaption className="st-quote-label">Something I hold on to</figcaption>
-          <blockquote className="st-quote-text">The interface is never the product. The decision behind it is.</blockquote>
-          <svg className="qm qm-end" aria-hidden="true" width="64" height="48" viewBox="0 0 36 28" fill="currentColor"><path d="M0 28V16Q0 4 13 0l2 4Q7 7 7 14h7v14zm20 0V16q0-12 13-16l2 4q-8 3-8 10h7v14z" /></svg>
-        </figure>
-        <section id="contact" className="st-t c8" style={{ padding: '64px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
+        {/* ---------- contact ---------- */}
+        <section id="contact" className="st-t c12" style={{ padding: '64px 48px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
           <svg aria-hidden="true" width="56" height="50" viewBox="0 0 56 50" fill="none" stroke="#1D1D1F" strokeWidth="2.5" strokeLinejoin="round"><path d="M4 4h48v32H24l-10 10v-10H4z" /><path d="M14 16h28M14 24h18" /></svg>
           <h2 style={{ marginTop: 20, fontSize: 'clamp(44px, 5vw, 72px)', fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 1 }}>Let's talk.</h2>
           <p style={{ marginTop: 18, fontSize: 18, lineHeight: 1.55, color: '#6E6E73', maxWidth: '26em' }}>Building something where design, product and shipping should be one job? I'd like to hear about it.</p>

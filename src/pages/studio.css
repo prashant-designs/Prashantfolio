@@ -87,12 +87,14 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-float { animation: st-fl 5s ease-in-out infinite; }
 
 /* work */
-.st-proj { padding: 48px; min-height: 640px; display: flex; flex-direction: column; }
+.st-proj { padding: 64px; min-height: 640px; display: flex; flex-direction: column; }
 .st-proj .copy { position: relative; z-index: 2; max-width: 320px; }
-.st-trio { display: flex; flex-direction: column; min-height: 620px; }
+.st-trio { display: flex; flex-direction: column; min-height: 640px; }
 .st-trio .art { position: relative; height: 320px; overflow: hidden; }
-.st-trio .copy { padding: 8px 40px 44px; display: flex; flex-direction: column; flex: 1; }
-.st-trio .cta { margin-top: auto; padding-top: 28px; }
+/* trio cards use the same inset and rhythm as the big project cards */
+.st-trio .copy { padding: 64px 64px 40px; display: flex; flex-direction: column; }
+.st-trio .cta { margin-top: 32px; }
+
 .st-stat { font-size: 48px; font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
 
 /* project tiles: the whole tile blacks out on hover, text flips to white,
@@ -115,7 +117,7 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-scene { position: relative; overflow: hidden; height: 320px; margin-top: auto; }
 .st-hov:not(.f) { --glow: #F2F2F5; --disc: #F2F2F5; }
 .st-proj .copy { max-width: 460px; }
-.st-scene.wide { height: 400px; margin: 36px -48px -48px; }
+.st-scene.wide { height: 400px; margin: 40px -64px -64px; }
 .st-shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transform-origin: 75% 80%; transition: transform 1s cubic-bezier(.2,.7,.2,1);
   /* fade out on every edge, and stay faint under the text at the top */
   -webkit-mask-image: radial-gradient(ellipse 85% 80% at 72% 78%, #000 35%, transparent 100%), linear-gradient(to bottom, rgba(0,0,0,.18) 0%, rgba(0,0,0,.3) 30%, #000 62%);
@@ -139,11 +141,9 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 @media (max-width: 900px) { .st-scene.wide { height: 280px; margin: 24px -24px -32px; } .st-scene { height: 260px; } }
 
 /* quote: the one serif moment on the page */
-.st-quote { margin: 0; padding: 56px 44px; min-height: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 28px; }
-.st-quote .qm { color: #C7C7CC; }
-.st-quote .qm-end { transform: rotate(180deg); }
-.st-quote-label { font-size: 15px; font-weight: 500; color: var(--grey); }
-.st-quote-text { margin: 0; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(38px, 3.6vw, 56px); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+/* quote sits in the empty top of the portrait tile, above the halo */
+.st-quote { position: absolute; top: 56px; left: 0; right: 0; margin: 0; padding: 0 40px; text-align: center; z-index: 2; animation: st-rise 1.2s .3s cubic-bezier(.2,.7,.2,1) both; }
+.st-quote-text { margin: 0 auto; max-width: 15em; font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(24px, 1.9vw, 30px); line-height: 1.2; letter-spacing: -0.005em; color: #6E6E73; text-wrap: balance; }
 
 .st-path-row { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--bar); align-items: baseline; font-size: 17px; }
 .st-social { padding: 30px; text-align: center; font-size: 17px; font-weight: 600; }
@@ -175,7 +175,11 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
   .st-hero-photo img { bottom: 0; }
   .st-design .shadow { display: none; }
   .st-proj { padding: 32px 24px; min-height: 560px; }
-  .st-trio .copy { padding: 8px 24px 36px; }
+  .st-trio .copy { padding: 32px 24px 24px; }
+  .st-hero-photo { display: flex; flex-direction: column; align-items: center; min-height: 0; padding-top: 48px; }
+  .st-quote { position: static; padding: 0 24px; }
+  .st-hero-photo img { position: relative; left: auto; transform: none; margin-top: 32px; width: min(94%, 470px); }
+  .st-hero-photo .halo { top: auto; bottom: 18%; width: min(80vw, 380px); height: min(80vw, 380px); margin-left: calc(min(80vw, 380px) / -2); }
 }
 @media (prefers-reduced-motion: reduce) {
   .st *, .st *::before { animation: none !important; transition: none !important; }
