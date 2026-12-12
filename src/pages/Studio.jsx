@@ -38,6 +38,134 @@ function Jump({ to, className, children }) {
   return <button type="button" className={className} onClick={() => scrollToId(to)}>{children}</button>;
 }
 
+
+/* ---------- project cards ---------- */
+function ProjectCard({ className, status, title, line, used, href, cta = 'View case study', external, children }) {
+  return (
+    <a href={href} className={`st-t ${className} st-pc`} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <div className="st-pc-art" aria-hidden="true">{children}</div>
+      <div className="st-pc-copy">
+        <div className="st-eyebrow" style={{ fontSize: 14 }}>{status}</div>
+        <h3 className="st-pc-title">{title}</h3>
+        <p className="st-sub" style={{ marginTop: 8 }}>{line}</p>
+        <Pills used={used} />
+        <span className="st-btn st-pc-btn">{cta}</span>
+      </div>
+    </a>
+  );
+}
+
+const Bar = ({ w = '100%', dark, mt = 0 }) => <span className="st-bar" style={{ width: w, marginTop: mt, background: dark ? '#1D1D1F' : undefined }}></span>;
+
+function ArtPortal() {
+  return (
+    <div className="st-art" style={{ width: '86%', maxWidth: 460 }}>
+      <div className="st-win" style={{ display: 'flex' }}>
+        <div style={{ width: '24%', background: '#FAFAFA', borderRight: '1px solid #EEE', padding: '22px 12px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <Bar w="70%" dark /><Bar /><Bar w="80%" /><Bar w="60%" />
+        </div>
+        <div style={{ flex: 1, padding: '20px 20px 22px' }}>
+          <div style={{ fontSize: 15, fontWeight: 600 }}>Ports</div>
+          <div className="st-row-card" style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div><div style={{ fontSize: 12, fontWeight: 600 }}>DEL-01 to MUM-02</div><div style={{ fontSize: 11, color: '#6E6E73', marginTop: 2 }}>10 Gbps</div></div>
+            <span style={{ fontSize: 10, fontWeight: 600, padding: '3px 8px', borderRadius: 999, background: '#1D1D1F', color: '#FFF' }}>Live</span>
+          </div>
+          <div className="st-row-card" style={{ marginTop: 8 }}>
+            <div style={{ fontSize: 12, fontWeight: 600 }}>BLR-03 to AWS Mumbai</div>
+            <div style={{ display: 'flex', alignItems: 'center', marginTop: 12 }}>
+              <span className="st-dot" /><span style={{ flex: 1, height: 2, background: '#1D1D1F' }} /><span className="st-dot" /><span style={{ flex: 1, height: 2, background: '#D2D2D7' }} /><span className="st-dot hollow" />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6, fontSize: 10, color: '#6E6E73' }}><span>Ordered</span><span>Provisioning</span><span>Live</span></div>
+          </div>
+        </div>
+      </div>
+      <div className="st-chip-card st-float" style={{ left: -18, bottom: -16 }}>
+        <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#1D1D1F', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><Check size={12} /></span>
+        <span><span style={{ display: 'block', fontSize: 12, fontWeight: 600 }}>Port is live</span><span style={{ display: 'block', fontSize: 10, color: '#6E6E73' }}>in 10 minutes</span></span>
+      </div>
+    </div>
+  );
+}
+
+function ArtInvoice() {
+  return (
+    <div className="st-art" style={{ width: 230, height: 270 }}>
+      <div className="st-win" style={{ position: 'absolute', inset: 0, transform: 'rotate(5deg) translate(14px, 6px)', background: '#EDEDF0' }} />
+      <div className="st-win" style={{ position: 'absolute', inset: 0, transform: 'rotate(-3deg)', padding: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><Bar w="40%" dark /><span style={{ fontSize: 11, fontWeight: 700 }}>Tax Invoice</span></div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 12px', marginTop: 16 }}><Bar /><Bar /><Bar w="70%" /><Bar w="80%" /></div>
+        <div style={{ margin: '16px -18px 0', padding: '12px 18px', background: '#1D1D1F', color: '#FFF', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span><span style={{ display: 'block', fontSize: 9, color: '#A1A1A6' }}>Total payable</span><span style={{ display: 'block', fontSize: 19, fontWeight: 600, letterSpacing: '-0.02em' }}>₹2,30,887</span></span>
+          <span style={{ width: 34, height: 34, borderRadius: 3, background: 'repeating-conic-gradient(#FFF 0 25%, #1D1D1F 0 50%) 0 0 / 7px 7px', outline: '2px solid #FFF' }} />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 14 }}><Bar w="90%" /><Bar w="65%" /><Bar w="75%" /></div>
+      </div>
+    </div>
+  );
+}
+
+function ArtApi() {
+  return (
+    <div className="st-art st-mono" style={{ width: '84%', maxWidth: 340, background: '#1D1D1F', color: '#F5F5F7', borderRadius: 12, padding: '18px 20px', fontSize: 12, lineHeight: 1.75, boxShadow: '0 24px 48px -24px rgba(0,0,0,.45)' }}>
+      <span style={{ color: '#86868B' }}>$</span> GET /v1/ports<br />
+      <span style={{ display: 'inline-block', margin: '4px 0', padding: '1px 7px', borderRadius: 4, background: '#F5F5F7', color: '#1D1D1F', fontSize: 10, fontWeight: 600 }}>200 OK</span><br />
+      {'{'}<br />{'\u00a0\u00a0"id": "port_del_01",'}<br />{'\u00a0\u00a0"speed": "10G",'}<br />{'\u00a0\u00a0"status": "live"'}<br />{'}'}
+    </div>
+  );
+}
+
+function ArtDocs() {
+  return (
+    <div className="st-art" style={{ width: '84%', maxWidth: 300 }}>
+      <div className="st-win" style={{ borderRadius: 999, padding: '9px 14px', display: 'flex', gap: 8, alignItems: 'center', fontSize: 12, color: '#6E6E73' }}>
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#6E6E73" strokeWidth="1.6"><circle cx="6" cy="6" r="4.5" /><path d="M9.5 9.5L13 13" /></svg>Search docs
+      </div>
+      <div className="st-win" style={{ marginTop: 10, padding: 16 }}>
+        <div style={{ fontSize: 13, fontWeight: 600 }}>Create a port</div>
+        <Bar mt={10} /><Bar w="85%" mt={6} /><Bar w="70%" mt={6} />
+        <div style={{ marginTop: 12, height: 40, borderRadius: 8, background: '#F5F5F7' }} />
+        <Bar w="90%" mt={12} /><Bar w="60%" mt={6} />
+      </div>
+    </div>
+  );
+}
+
+function ArtAi() {
+  return (
+    <div className="st-art" style={{ width: '86%', maxWidth: 320 }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <span style={{ padding: '8px 13px', borderRadius: '14px 14px 4px 14px', background: '#1D1D1F', color: '#FFF', fontSize: 12 }}>How is my network doing?</span>
+      </div>
+      <div className="st-win" style={{ marginTop: 10, padding: 16 }}>
+        <div style={{ fontSize: 13, fontWeight: 600 }}>5 of 6 ports met their SLA.</div>
+        <div style={{ fontSize: 11, color: '#6E6E73', marginTop: 3 }}>Bengaluru needs attention.</div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 54, marginTop: 14 }}>
+          {[92, 86, 95, 38, 90, 84].map((h, i) => (
+            <span key={i} style={{ flex: 1, height: `${h}%`, borderRadius: 3, ...(h < 50 ? { background: 'repeating-linear-gradient(45deg, #1D1D1F 0 2px, #FFF 2px 5px)', outline: '1.5px solid #1D1D1F', outlineOffset: -1.5 } : { background: '#1D1D1F' }) }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ArtMwd() {
+  return (
+    <div className="st-art" style={{ width: '86%', maxWidth: 440, display: 'flex', gap: 16, alignItems: 'center' }}>
+      <div style={{ flex: 1, fontSize: 'clamp(28px, 3vw, 42px)', fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 0.95 }}>Move<br />with design.</div>
+      <div className="st-win" style={{ width: 190, padding: 16, flex: 'none' }}>
+        <div style={{ fontSize: 12, fontWeight: 600 }}>Your progress</div>
+        {[['Typography', 80], ['UI design', 55], ['AI and design', 30]].map(([t, w]) => (
+          <div key={t}>
+            <div style={{ marginTop: 10, fontSize: 10, color: '#6E6E73' }}>{t}</div>
+            <div style={{ marginTop: 4, height: 5, borderRadius: 3, background: '#E5E5EA' }}><div style={{ width: `${w}%`, height: '100%', borderRadius: 3, background: '#1D1D1F' }} /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Studio() {
   useEffect(() => {
     const root = document.documentElement;
@@ -142,7 +270,7 @@ export default function Studio() {
           <div className="note">Specs engineers build from.</div>
         </div>
 
-        <div className="st-t f c2 st-skill">
+        <div className="st-t c2 st-skill">
           <div className="name">Prototype</div>
           <div aria-hidden="true" style={{ alignSelf: 'center', position: 'relative', width: 132, height: 236, borderRadius: 26, background: '#1D1D1F', padding: 6, boxSizing: 'border-box', boxShadow: '0 24px 40px -22px rgba(0,0,0,.5)' }}>
             <div style={{ position: 'relative', height: '100%', borderRadius: 20, background: '#FFF', overflow: 'hidden', padding: '22px 10px 10px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 7 }}>
@@ -162,9 +290,9 @@ export default function Studio() {
           <div className="note">Working software, week one.</div>
         </div>
 
-        <div className="st-t k c2 st-skill">
+        <div className="st-t c2 st-skill">
           <div className="name">Build</div>
-          <div aria-hidden="true" style={{ background: '#1D1D1F', boxShadow: '0 0 0 1px #333', borderRadius: 12, overflow: 'hidden' }}>
+          <div aria-hidden="true" style={{ background: '#1D1D1F', color: '#F5F5F7', boxShadow: '0 20px 40px -24px rgba(0,0,0,.45)', borderRadius: 12, overflow: 'hidden' }}>
             <div style={{ display: 'flex', gap: 5, padding: '10px 12px', borderBottom: '1px solid #333' }}>
               {[0, 1, 2].map((i) => <span key={i} style={{ width: 7, height: 7, borderRadius: '50%', background: '#424245' }}></span>)}
             </div>
@@ -192,148 +320,15 @@ export default function Studio() {
           </div>
         </div>
 
-        {/* Customer Portal */}
-        <div className="st-t f c7 st-proj">
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>Live since 2023</div>
-            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Customer Portal</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>The self-serve front door.</p>
-            <Pills used={['Design', 'Define', 'Build']} />
-            <a href={study('Customer Portal')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
-          </div>
-          <div aria-hidden="true" className="st-card lift" style={{ right: -40, bottom: -30, width: 470, height: 380, overflow: 'hidden', display: 'flex' }}>
-            <div style={{ width: 104, background: '#FAFAFA', borderRight: '1px solid #EEE', padding: '40px 14px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <span className="st-bar" style={{ background: '#1D1D1F', width: '70%' }}></span><span className="st-bar"></span><span className="st-bar" style={{ width: '80%' }}></span><span className="st-bar" style={{ width: '60%' }}></span><span className="st-bar" style={{ width: '75%' }}></span>
-            </div>
-            <div style={{ flex: 1, padding: '28px 26px' }}>
-              <div style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.02em' }}>Ports</div>
-              <div style={{ marginTop: 16, border: '1px solid #EEE', borderRadius: 10, padding: '14px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div><div style={{ fontSize: 13, fontWeight: 600 }}>DEL-01 to MUM-02</div><div style={{ fontSize: 12, color: '#6E6E73', marginTop: 3 }}>10 Gbps</div></div>
-                <span style={{ fontSize: 11, fontWeight: 600, padding: '4px 9px', borderRadius: 999, background: '#1D1D1F', color: '#FFF' }}>Live</span>
-              </div>
-              <div style={{ marginTop: 10, border: '1px solid #EEE', borderRadius: 10, padding: '14px 16px' }}>
-                <div style={{ fontSize: 13, fontWeight: 600 }}>BLR-03 to AWS Mumbai</div>
-                <div style={{ display: 'flex', alignItems: 'center', marginTop: 14 }}>
-                  <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#1D1D1F' }}></span><span style={{ flex: 1, height: 2, background: '#1D1D1F' }}></span>
-                  <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#1D1D1F' }}></span><span style={{ flex: 1, height: 2, background: '#D2D2D7' }}></span>
-                  <span style={{ width: 10, height: 10, borderRadius: '50%', border: '2px solid #D2D2D7', boxSizing: 'border-box' }}></span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 11, color: '#6E6E73' }}><span>Ordered</span><span>Provisioning</span><span>Live</span></div>
-              </div>
-            </div>
-          </div>
-          <div aria-hidden="true" className="st-card st-float st-hide-m" style={{ right: 360, bottom: 60, width: 200, padding: 16, display: 'flex', gap: 12, alignItems: 'center', zIndex: 3 }}>
-            <span style={{ width: 32, height: 32, borderRadius: '50%', background: '#1D1D1F', display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}><Check /></span>
-            <span><span style={{ display: 'block', fontSize: 13, fontWeight: 600 }}>Port is live</span><span style={{ display: 'block', fontSize: 11, color: '#6E6E73' }}>in 10 minutes</span></span>
-          </div>
-        </div>
+        {/* ---------- projects: one card anatomy for all ---------- */}
+        <ProjectCard className="c6" status="Live since 2023" title="Customer Portal" line="The self-serve front door." used={['Design', 'Define', 'Build']} href={study('Customer Portal')}><ArtPortal /></ProjectCard>
+        <ProjectCard className="c6" status="Live" title="Invoice Design" line="Complex billing, made readable." used={['Design']} href={study('Invoice Design')}><ArtInvoice /></ProjectCard>
+        <ProjectCard className="c4" status="Live with customers" title="Developer Portal" line="Our API, turned into a product." used={['Design', 'Define', 'Build']} href={study('Developer Portal')}><ArtApi /></ProjectCard>
+        <ProjectCard className="c4" status="Phase 1 live" title="Knowledge Base" line="Docs without the engineering queue." used={['Design', 'Build']} href={study('Knowledge Base')}><ArtDocs /></ProjectCard>
+        <ProjectCard className="c4" status="In build" title="Polarin AI Assistance" line="Answers with evidence, not guesses." used={['Design', 'Define', 'Prototype']} href={study('Polarin AI Assistance')}><ArtAi /></ProjectCard>
 
-        {/* Invoice */}
-        <div className="st-t c5 st-proj">
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>Live</div>
-            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Invoice Design</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>Complex billing, made readable.</p>
-            <Pills used={['Design']} />
-            <a href={study('Invoice Design')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
-          </div>
-          <div aria-hidden="true" className="st-card" style={{ left: '50%', bottom: -60, marginLeft: -110, width: 250, height: 330, transform: 'rotate(7deg)', background: '#F5F5F7' }}></div>
-          <div aria-hidden="true" className="st-card lift" style={{ '--r': '-4deg', left: '50%', bottom: -40, marginLeft: -150, width: 280, height: 340, transform: 'rotate(-4deg)', padding: 22, boxSizing: 'border-box' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}><span className="st-bar" style={{ width: 60, background: '#1D1D1F' }}></span><span style={{ fontSize: 13, fontWeight: 700 }}>Tax Invoice</span></div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 16px', marginTop: 18 }}>
-              {['100%', '100%', '70%', '80%', '85%', '60%'].map((w, i) => <span key={i} className="st-bar" style={{ width: w }}></span>)}
-            </div>
-            <div style={{ margin: '18px -22px 0', padding: '16px 22px', background: '#1D1D1F', color: '#FFF', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span><span style={{ display: 'block', fontSize: 10, color: '#A1A1A6' }}>Total payable</span><span style={{ display: 'block', fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>₹2,30,887</span></span>
-              <span style={{ width: 46, height: 46, borderRadius: 4, background: 'repeating-conic-gradient(#FFF 0 25%, #1D1D1F 0 50%) 0 0 / 9px 9px', outline: '3px solid #FFF' }}></span>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 16 }}><span className="st-bar" style={{ width: '90%' }}></span><span className="st-bar" style={{ width: '65%' }}></span></div>
-          </div>
-        </div>
-
-        {/* Developer Portal */}
-        <div className="st-t k c4 st-trio">
-          <div className="art" aria-hidden="true">
-            <div className="st-card lift st-mono" style={{ left: 40, right: 40, top: 56, background: '#1D1D1F', boxShadow: '0 0 0 1px #333', padding: 22, fontSize: 13, lineHeight: 1.75, color: '#F5F5F7' }}>
-              <span style={{ color: '#86868B' }}>$</span> GET /v1/ports<br />
-              <span style={{ display: 'inline-block', margin: '4px 0', padding: '2px 8px', borderRadius: 4, background: '#F5F5F7', color: '#1D1D1F', fontSize: 11, fontWeight: 500 }}>200 OK</span><br />
-              {'{'}<br />{'  "id": "port_del_01",'}<br />{'  "speed": "10G",'}<br />{'  "status": "live"'}<br />{'}'}
-            </div>
-          </div>
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>Live with customers</div>
-            <h3 className="st-h3" style={{ marginTop: 6 }}>Developer Portal</h3>
-            <p className="st-sub" style={{ marginTop: 10 }}>Our API, turned into a product.</p>
-            <Pills used={['Design', 'Define', 'Build']} />
-            <div className="cta"><a href={study('Developer Portal')} className="st-btn on-k">View case study</a></div>
-          </div>
-        </div>
-
-        {/* Knowledge Base */}
-        <div className="st-t f c4 st-trio">
-          <div className="art" aria-hidden="true">
-            <div className="st-card" style={{ left: '50%', top: 96, marginLeft: -120, width: 170, height: 230, transform: 'rotate(-9deg)', background: '#E8E8ED' }}></div>
-            <div className="st-card" style={{ left: '50%', top: 88, marginLeft: -40, width: 170, height: 230, transform: 'rotate(8deg)', background: '#F0F0F3' }}></div>
-            <div className="st-card lift" style={{ left: '50%', top: 72, marginLeft: -95, width: 190, height: 250, padding: 18, boxSizing: 'border-box' }}>
-              <div style={{ fontSize: 14, fontWeight: 600 }}>Create a port</div>
-              <span className="st-bar" style={{ marginTop: 14 }}></span><span className="st-bar" style={{ marginTop: 6, width: '85%' }}></span><span className="st-bar" style={{ marginTop: 6, width: '70%' }}></span>
-              <div style={{ marginTop: 14, height: 54, borderRadius: 8, background: '#F5F5F7' }}></div>
-              <span className="st-bar" style={{ marginTop: 14, width: '90%' }}></span><span className="st-bar" style={{ marginTop: 6, width: '60%' }}></span>
-            </div>
-            <div className="st-card" style={{ left: '50%', top: 32, marginLeft: -130, width: 260, padding: '10px 16px', borderRadius: 999, display: 'flex', gap: 10, alignItems: 'center', fontSize: 13, color: '#6E6E73', boxSizing: 'border-box' }}>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#6E6E73" strokeWidth="1.6"><circle cx="6" cy="6" r="4.5" /><path d="M9.5 9.5L13 13" /></svg>Search docs
-            </div>
-          </div>
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>Phase 1 live</div>
-            <h3 className="st-h3" style={{ marginTop: 6 }}>Knowledge Base</h3>
-            <p className="st-sub" style={{ marginTop: 10 }}>Docs without the engineering queue.</p>
-            <Pills used={['Design', 'Build']} />
-            <div className="cta"><a href={study('Knowledge Base')} className="st-btn">View case study</a></div>
-          </div>
-        </div>
-
-        {/* AI Assistance */}
-        <div className="st-t c4 st-trio">
-          <div className="art" aria-hidden="true">
-            <div className="st-card" style={{ right: 40, top: 44, padding: '10px 16px', borderRadius: '16px 16px 4px 16px', background: '#1D1D1F', color: '#FFF', fontSize: 13 }}>How is my network doing?</div>
-            <div className="st-card lift" style={{ left: 40, right: 40, top: 104, padding: 20 }}>
-              <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }}>5 of 6 ports met their SLA.</div>
-              <div style={{ fontSize: 13, color: '#6E6E73', marginTop: 4 }}>Bengaluru needs attention.</div>
-              <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, height: 70, marginTop: 18 }}>
-                {[92, 88, 95, 40, 90, 86].map((h, i) => (
-                  <span key={i} style={{ flex: 1, height: `${h}%`, borderRadius: 4, ...(h < 50 ? { background: 'repeating-linear-gradient(45deg, #1D1D1F 0 2px, #FFF 2px 6px)', outline: '1.5px solid #1D1D1F' } : { background: '#1D1D1F' }) }}></span>
-                ))}
-              </div>
-              <div style={{ marginTop: 14, display: 'inline-block', padding: '6px 12px', borderRadius: 6, border: '1px solid #1D1D1F', fontSize: 12, fontWeight: 600 }}>Raise a ticket</div>
-            </div>
-          </div>
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>In build</div>
-            <h3 className="st-h3" style={{ marginTop: 6 }}>Polarin AI Assistance</h3>
-            <p className="st-sub" style={{ marginTop: 10 }}>Answers with evidence, not guesses.</p>
-            <Pills used={['Design', 'Define', 'Prototype']} />
-            <div className="cta"><a href={study('Polarin AI Assistance')} className="st-btn">View case study</a></div>
-          </div>
-        </div>
-
-        {/* ---------- Move With Design + Path ---------- */}
-        <a href="https://movewithdesign.in" target="_blank" rel="noopener noreferrer" className="st-t k c6" style={{ padding: 48, minHeight: 560, display: 'flex', flexDirection: 'column' }}>
-          <div className="st-eyebrow" style={{ fontSize: 14 }}>On the side, solo</div>
-          <div style={{ marginTop: 28, fontSize: 'clamp(48px, 5vw, 76px)', fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 0.95 }}>Move<br />with design.</div>
-          <p style={{ marginTop: 18, fontSize: 17, color: '#A1A1A6', maxWidth: '20em' }}>Brand, curriculum, platform. Built alone. Hundreds of students.</p>
-          <div aria-hidden="true" className="st-card lift st-hide-m" style={{ right: 44, bottom: -24, width: 230, padding: 20, background: '#1D1D1F', boxShadow: '0 0 0 1px #333', color: '#F5F5F7' }}>
-            <div style={{ fontSize: 13, fontWeight: 600 }}>Your progress</div>
-            {[['Typography', 80], ['UI design', 55], ['AI and design', 30]].map(([t, w]) => (
-              <div key={t}>
-                <div style={{ marginTop: 12, fontSize: 11, color: '#A1A1A6' }}>{t}</div>
-                <div style={{ marginTop: 5, height: 6, borderRadius: 3, background: '#424245' }}><div style={{ width: `${w}%`, height: '100%', borderRadius: 3, background: '#F5F5F7' }}></div></div>
-              </div>
-            ))}
-            <div style={{ height: 52 }}></div>
-          </div>
-          <span className="st-btn on-k ghost" style={{ marginTop: 'auto', alignSelf: 'flex-start' }}>Visit movewithdesign.in</span>
-        </a>
+        {/* ---------- side project + path ---------- */}
+        <ProjectCard className="c6" status="On the side, built solo" title="Move With Design" line="Brand, curriculum and platform. Used by hundreds of students." used={['Design', 'Define', 'Prototype', 'Build']} href="https://movewithdesign.in" cta="Visit movewithdesign.in" external><ArtMwd /></ProjectCard>
         <div id="path" className="st-t c6" style={{ padding: '48px 56px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <h2 className="st-h2" style={{ marginBottom: 24 }}>Path</h2>
           {[['2017', 'B.Des, FDDI Noida'], ['2021', 'UI/UX designer, Peepal Design'], ['2022', 'First designer, Lightstorm'], ['2026', 'Associate product manager'], ['Now', 'Design to deployment, end to end']].map(([y, t], i, a) => (
