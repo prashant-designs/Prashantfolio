@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
-import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
-import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
-import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
-import GenAICaseStudy from '../components/GenAICaseStudy';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { caseSlug } from '../cases';
 import ScrollHint from '../components/ScrollHint';
 import useHeroPointer from '../useHeroPointer';
 
@@ -290,10 +286,12 @@ export default function CurrentProject() {
     });
   };
 
+  // case studies are full pages now (src/pages/CaseStudyPage.jsx); every
+  // card, list row and deep link on this page goes there.
+  const navigate = useNavigate();
   const openStudy = (name) => {
-    const idx = SURFACES.indexOf(name);
-    setStudyIdx(idx < 0 ? 0 : idx);
-    setStudyOpen(true);
+    const slug = caseSlug(name);
+    if (slug) navigate(`/case/${slug}`);
   };
   const closeStudy = () => setStudyOpen(false);
 
@@ -302,7 +300,7 @@ export default function CurrentProject() {
   const [searchParams] = useSearchParams();
   useEffect(() => {
     const name = searchParams.get('study');
-    if (name && SURFACES.includes(name)) openStudy(name);
+    if (name && SURFACES.includes(name)) navigate(`/case/${caseSlug(name)}`, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
   // prev/next stay within their own group - the 3 "zero to one" case studies
@@ -653,24 +651,6 @@ export default function CurrentProject() {
         </div>
       </section>
 
-      {/* case study overlay */}
-      <div className={`ovl ${studyOpen ? 'open' : ''}`} role="dialog" aria-modal="true" aria-labelledby="ovlTitle">
-        <div className="ovl-scrim" onClick={closeStudy}></div>
-        <button className="ovl-close" onClick={closeStudy} aria-label="Close">×</button>
-        <div className="ovl-panel" ref={ovlPanelRef}>
-          {SURFACES[studyIdx] === 'Customer Portal' ? (
-            <CustomerPortalCaseStudy onPrev={prevStudy} onNext={nextStudy} idx={studyIdx - groupStart(studyIdx)} total={groupLen(studyIdx)} />
-          ) : SURFACES[studyIdx] === 'Invoice Design' ? (
-            <InvoiceCaseStudy onPrev={prevStudy} onNext={nextStudy} idx={studyIdx - groupStart(studyIdx)} total={groupLen(studyIdx)} />
-          ) : SURFACES[studyIdx] === 'Developer Portal' ? (
-            <DeveloperPortalCaseStudy onPrev={prevStudy} onNext={nextStudy} idx={studyIdx - groupStart(studyIdx)} total={groupLen(studyIdx)} />
-          ) : SURFACES[studyIdx] === 'Knowledge Base' ? (
-            <KnowledgeBaseCaseStudy onPrev={prevStudy} onNext={nextStudy} idx={studyIdx - groupStart(studyIdx)} total={groupLen(studyIdx)} />
-          ) : (
-            <GenAICaseStudy onPrev={prevStudy} onNext={nextStudy} idx={studyIdx - groupStart(studyIdx)} total={groupLen(studyIdx)} />
-          )}
-        </div>
-      </div>
     </div>
   );
 }

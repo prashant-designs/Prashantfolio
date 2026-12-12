@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import PageLoader from './components/PageLoader';
+import './bw.css';
+import './bw-colors.css';
 
 /* The progress rail is full-bleed, so a mark at 100% sits exactly on the
    viewport's right edge - the running head riding it ("05 EPILOGUE") hung 2px
@@ -13,6 +15,7 @@ const RAIL_GUARD = 22;
 
 const Home = lazy(() => import('./pages/Home'));
 const Studio = lazy(() => import('./pages/Studio'));
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
 const About = lazy(() => import('./pages/About'));
 const CurrentProject = lazy(() => import('./pages/CurrentProject'));
 const PersonalProject = lazy(() => import('./pages/PersonalProject'));
@@ -284,6 +287,30 @@ function AppContent() {
   // the black-and-white home page stands on its own: no header, route line
   // or footer from the older pages. every hook above has already run, so this
   // early return keeps hook order stable across routes.
+  // every page except the home page wears the black-and-white theme (bw.css)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (location.pathname === '/') root.classList.remove('bw');
+    else root.classList.add('bw');
+    // remembered so a case study's Back button returns to the page it was
+    // opened from (links arrive as plain hash changes, with no history state)
+    if (!location.pathname.startsWith('/case/')) {
+      try { sessionStorage.setItem('pk-last-page', location.pathname); } catch { /* storage off */ }
+    }
+  }, [location.pathname]);
+
+  if (location.pathname.startsWith('/case/')) {
+    return (
+      <ErrorBoundary key={location.pathname}>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/case/:slug" element={<CaseStudyPage />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+    );
+  }
+
   if (location.pathname === '/') {
     return (
       <ErrorBoundary key="studio">
@@ -298,49 +325,13 @@ function AppContent() {
     <>
       <header className="top">
         <div className="top-row">
-          <a
-            href="#/"
-            className={`tab-ic ${currentPage === 'home' ? 'active' : ''}`}
-            aria-label="Home"
-            title="Home"
-          >
-            <img
-              alt=""
-              src="/image.png"
-              onError={(e) => { e.target.onerror = null; e.target.src = 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 fill=%27%23202020%27/%3E%3Ctext x=%2732%27 y=%2739%27 font-family=%27monospace%27 font-size=%2717%27 fill=%27%23F5F4F2%27 text-anchor=%27middle%27%3EPK%3C/text%3E%3C/svg%3E'; }}
-            />
-          </a>
+          <a href="#/" className="bw-name">Prashant Kumar</a>
           <nav className="tabs" aria-label="Main navigation">
-            <a
-              href="#/about"
-              className={`tab ${currentPage === 'about' ? 'active' : ''}`}
-            >
-              About
-            </a>
-            <a
-              href="#/current"
-              className={`tab ${currentPage === 'current' ? 'active' : ''}`}
-            >
-              Current Project
-            </a>
-            <a
-              href="#/personal"
-              className={`tab ${currentPage === 'personal' ? 'active' : ''}`}
-            >
-              Personal Project
-            </a>
-            <a
-              href="#/other"
-              className={`tab ${currentPage === 'other' ? 'active' : ''}`}
-            >
-              Other Projects<span className="soon">soon</span>
-            </a>
-            <a
-              href="#/journey"
-              className={`tab ${currentPage === 'journey' ? 'active' : ''}`}
-            >
-              My Journey
-            </a>
+            <a href="#/current" className={`tab ${currentPage === 'current' ? 'active' : ''}`}>Work</a>
+            <a href="#/about" className={`tab ${currentPage === 'about' ? 'active' : ''}`}>About</a>
+            <a href="#/personal" className={`tab ${currentPage === 'personal' ? 'active' : ''}`}>Side project</a>
+            <a href="#/journey" className={`tab ${currentPage === 'journey' ? 'active' : ''}`}>Journey</a>
+            <a href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer" className="bw-resume">Résumé</a>
           </nav>
           <button
             type="button"
@@ -374,11 +365,12 @@ function AppContent() {
 
       <div className={`mnav ${menuOpen ? 'open' : ''}`}>
         <nav className="mnav-list" aria-label="Mobile navigation">
+          <a href="#/">Home</a>
+          <a href="#/current" className={currentPage === 'current' ? 'active' : ''}>Work</a>
           <a href="#/about" className={currentPage === 'about' ? 'active' : ''}>About</a>
-          <a href="#/current" className={currentPage === 'current' ? 'active' : ''}>Current Project</a>
-          <a href="#/personal" className={currentPage === 'personal' ? 'active' : ''}>Personal Project</a>
-          <a href="#/other" className={currentPage === 'other' ? 'active' : ''}>Other Projects <span className="soon">soon</span></a>
-          <a href="#/journey" className={currentPage === 'journey' ? 'active' : ''}>My Journey</a>
+          <a href="#/personal" className={currentPage === 'personal' ? 'active' : ''}>Side project</a>
+          <a href="#/journey" className={currentPage === 'journey' ? 'active' : ''}>Journey</a>
+          <a href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
         </nav>
       </div>
 
@@ -398,13 +390,11 @@ function AppContent() {
         </ErrorBoundary>
       </div>
 
-      <footer>
-        <span>© 2026 Prashant Kumar · Gurugram / New Delhi, IN</span>
-        <span className="footer-links">
-          <a className="footer-link" href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé ↓</a>
-          <a className="footer-link" href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        </span>
-        <span><span className="g">●</span> made with love, fun & a dash of curiosity</span>
+      <footer className="bw-foot">
+        <a href="https://www.linkedin.com/in/prashant-kumar100/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/prashant-designs" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.behance.net/NAYA_DESIGN" target="_blank" rel="noopener noreferrer">Behance</a>
+        <span className="copy">© 2026 Prashant Kumar</span>
       </footer>
     </>
   );

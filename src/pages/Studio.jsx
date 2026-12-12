@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import './studio.css';
+import { caseHref } from '../cases';
 
 /* The black-and-white home page (redesign, Dec 2026).
    One page, built as a mosaic of tiles. It renders on its own, without the
@@ -8,7 +9,7 @@ import './studio.css';
    #/current?study=<name>. */
 
 const SKILLS = ['Design', 'Define', 'Prototype', 'Build'];
-const study = (name) => `#/current?study=${encodeURIComponent(name)}`;
+const study = caseHref;
 
 function Pills({ used }) {
   return (
