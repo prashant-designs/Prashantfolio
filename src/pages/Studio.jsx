@@ -6,7 +6,7 @@ import { caseHref } from '../cases';
    One page, built as a mosaic of tiles. It renders on its own, without the
    older pages' header, route line and footer (see App.jsx). Case-study buttons
    open the existing case-study overlays on the Current Project page through
-   #/current?study=<name>. */
+   #/case/<slug>. */
 
 const SKILLS = ['Design', 'Define', 'Prototype', 'Build'];
 const study = caseHref;
@@ -342,7 +342,6 @@ export default function Studio() {
               <span style={{ fontWeight: i === a.length - 1 ? 600 : 400 }}>{t}</span>
             </div>
           ))}
-          <a href="#/journey" style={{ marginTop: 20, fontSize: 15, fontWeight: 500, color: '#1D1D1F', textDecoration: 'underline', textUnderlineOffset: 4, textDecorationColor: '#AEAEB2' }}>Read the full story ›</a>
         </div>
 
         {/* ---------- quote + contact ---------- */}

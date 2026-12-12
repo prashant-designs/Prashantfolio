@@ -10,5 +10,5 @@ export const CASES = [
 export const caseSlug = (name) => CASES.find((c) => c.name === name)?.slug;
 export const caseHref = (name) => {
   const slug = caseSlug(name);
-  return slug ? `#/case/${slug}` : '#/current';
+  return slug ? `#/case/${slug}` : '#/';
 };

@@ -50,12 +50,8 @@ export default function CaseStudyPage() {
     return () => { document.title = 'Prashant Kumar'; };
   }, [idx]);
 
-  // back: return to the page the case study was opened from, or to Work
-  const goBack = () => {
-    let last = null;
-    try { last = sessionStorage.getItem('pk-last-page'); } catch { /* storage off */ }
-    navigate(last || '/current');
-  };
+  // back: to the home page, where every case study is linked
+  const goBack = () => navigate('/');
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') goBack(); };
@@ -63,7 +59,7 @@ export default function CaseStudyPage() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  if (idx < 0) return <Navigate to="/current" replace />;
+  if (idx < 0) return <Navigate to="/" replace />;
 
   const go = (i) => navigate(`/case/${CASES[i].slug}`, { replace: true });
   const prev = () => go(groupStart(idx) + ((idx - groupStart(idx) + groupLen(idx) - 1) % groupLen(idx)));
