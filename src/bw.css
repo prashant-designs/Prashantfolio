@@ -248,3 +248,8 @@ html.bw .expl-video { background: #F5F5F7; }
 /* images still on their way (see CaseStudyPage): real shape, soft shimmer */
 img.img-wait { background: linear-gradient(100deg, #F5F5F7 30%, #ECECEF 50%, #F5F5F7 70%) 0 0 / 220% 100%; animation: media-shimmer 1.4s linear infinite; border-radius: 12px; min-height: 48px; min-width: 48px; }
 @media (prefers-reduced-motion: reduce) { img.img-wait { animation: none; } }
+/* an image given its real width/height while it loads keeps its proportions:
+   without this the height attribute pins it to the file's pixel height
+   wherever CSS only sets the width. zero specificity, so any rule that
+   sets a height on purpose still wins. */
+:where(.ovl-panel img[data-ld]) { height: auto; }

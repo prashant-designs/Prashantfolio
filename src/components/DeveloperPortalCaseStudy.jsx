@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import CaseRoute from '../CaseRoute';
-import './dp-story.css';
+import '../story/story.css';
+import { Note, Screen, Split, Film } from '../story/StoryKit';
 
 /* ---- Polarin Developer Portal ------------------------------------------
    Written as one continuous story you read top to bottom - no pinned
@@ -40,50 +41,6 @@ const TOOLS = [
 ];
 
 const ROUTE = ['How it began', 'The product', 'The portal', 'How it shipped', 'Where it stands'];
-
-/* a handwritten note with a small drawn arrow, placed around a screen.
-   x / y are positions relative to the screen; point is the way the arrow
-   faces - left for notes sitting right of what they describe, right for
-   notes sitting left of it. */
-function Note({ x, y, point = 'left', w = 190, children }) {
-  return (
-    <span className="dps-note" style={{ left: x, top: y, width: w }}>
-      {point === 'left' && <Arrow />}
-      <span>{children}</span>
-      {point === 'right' && <Arrow flip />}
-    </span>
-  );
-}
-
-function Arrow({ flip }) {
-  return (
-    <svg className={`dps-arrow${flip ? ' flip' : ''}`} viewBox="0 0 60 30" aria-hidden="true">
-      <path d="M58 22C40 26 20 22 6 8" />
-      <path d="M4 18L5 7l11 1" />
-    </svg>
-  );
-}
-
-function Screen({ src, alt, children, tilt }) {
-  return (
-    <figure className={`dps-screen${tilt ? ' tilt' : ''}`}>
-      <div className="dps-browser">
-        <i /><i /><i />
-      </div>
-      <img src={src} alt={alt} width="2600" height="1437" loading="lazy" />
-      {children}
-    </figure>
-  );
-}
-
-function Split({ title, children }) {
-  return (
-    <div className="dps-split">
-      <h3>{title}</h3>
-      <div className="dps-split-body">{children}</div>
-    </div>
-  );
-}
 
 export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
@@ -238,10 +195,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
             Every endpoint runs against the sandbox. Fill the parameters, send, read the real response. The UAT twin was the
             riskiest thing I asked engineering for, and this is what it bought.
           </p>
-          <figure className="dps-screen dps-video">
-            <div className="dps-browser"><i /><i /><i /></div>
-            <video src="/dp/dp-try.mp4" poster="/dp/dp-try-poster.webp" width="1920" height="1060" autoPlay muted loop playsInline preload="metadata" />
-          </figure>
+          <Film src="/dp/dp-try.mp4" />
         </div>
 
         <Split title="The same page, two environments">

@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import LineIcon from './LineIcon';
+import CaseRoute from '../CaseRoute';
+import '../story/story.css';
+import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy } from '../story/StoryKit';
+
+/* ---- Polarin Customer Portal ---------------------------------------------
+   Told as one continuous story, like the Developer Portal. The one part
+   that stays a scroll scene is the opening problem: Ananya's 90-day order,
+   then what happens when she opens Polarin instead (AlexJourney and
+   TheBetScene below, unchanged). Everything after is the editorial layout.
+   Same facts and screens as the earlier version. */
 
 const prefersReducedMotion = typeof window !== 'undefined'
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,64 +26,6 @@ const CJ_STEPS = [
   { d: 90, i: 'repeat', t: 'start over', x: 'Three months in. The circuit still is not live. Ananya picks up the phone again.', w: 'the entire cycle repeats - for every single connection' },
 ];
 
-const AUDIT = [
-  { name: 'Megaport', serve: 'strong', onboard: 'complex', india: '✕' },
-  { name: 'Console Connect', serve: 'partial', onboard: 'dev only', india: '✕' },
-  { name: 'PacketFabric', serve: 'API-first', onboard: 'dev only', india: '✕' },
-  { name: 'Equinix Fabric', serve: 'partial', onboard: 'moderate', india: 'limited' },
-];
-
-// the same four names as AUDIT, replotted on one chart instead of a table -
-// reach vs. built-for-India, illustrative placement (same convention as
-// EFFORT_MAP below) rather than a literal published metric. the four global
-// platforms cluster on reach with little to no India fit; Polarin sits in
-// the opposite corner entirely - not a closer competitor on the same axis,
-// a different bet altogether.
-const LANDSCAPE = [
-  { name: 'Megaport', reach: 82, india: 40 },
-  { name: 'Console Connect', reach: 38, india: 18 },
-  { name: 'PacketFabric', reach: 64, india: 58 },
-  { name: 'Equinix Fabric', reach: 62, india: 30 },
-];
-
-const AUDIT_GAPS = [
-  { gap: 'network monitoring', found: 'no live visibility', built: 'per-circuit health - availability, loss, jitter, latency' },
-  { gap: 'plan flexibility', found: 'locked to what you ordered', built: 'upgrade or downgrade without a ticket' },
-  { gap: 'payment terms', found: 'one rigid model', built: 'flexible terms at checkout' },
-  { gap: 'multi-location billing', found: 'no GST input-credit rollup', built: 'billing that rolls up the way Indian tax filing needs' },
-  { gap: 'API sandbox', found: 'nothing to test first', built: 'a live sandbox - try before you buy' },
-  { gap: 'assisted ordering', found: 'reps had no tool', built: 'sales places and manages orders for a customer' },
-];
-
-const SHOTS = {
-  globe: { src: 'https://framerusercontent.com/images/iNQgdhiTrGehsbW3uNIK6gccao.gif', cap: "the customer's network, alive - global connections, regions & performance alerts at a glance", label: '3D globe' },
-  map: { src: 'https://framerusercontent.com/images/N28toXGNVp0F6zjQVyvnzOtfPp4.gif', cap: 'the flat view - service locations, active connections & alerts, manageable at a glance', label: '2D map' },
-  order: { src: 'https://framerusercontent.com/images/fI6NHQWcKIbiG4ZvJjYJfmjLPYY.gif', cap: 'pick both endpoints, check committed availability upfront - feasibility before commitment', label: 'order flow' },
-  services: { src: 'https://framerusercontent.com/images/qOOUZKo67cDJ1Gv7BzoImGUWtkU.gif', cap: 'the full connectivity portfolio - explore, understand use cases, choose the right service', label: 'all services' },
-};
-const SHOT_ORDER = ['globe', 'map', 'order', 'services'];
-
-// the case study's own eleven .inv-section stops, short enough to read as a
-// corner index rather than a repeat of each section's own .inv-step-tag text.
-// no separate "Overview" stop - the hero fold above these already carries
-// that job (wordmark, headline, role/team/devices, a lead paragraph), so a
-// second summary immediately under it was the same job done twice.
-const CP_SECTIONS = [
-  'Problem', 'Solution', 'Approach', 'Research', 'IA & flows', 'Exploration', 'Design system', 'Screens', 'Impact', 'Learnings', 'Still building',
-];
-
-// text is the contrast pick for each hex, not a computed one - five colors is
-// few enough to eyeball once rather than run a luminance formula for.
-const LEARNED = [
-  { t: 'simplicity is a decision', p: "complexity doesn't simplify itself - someone does that work, and it's invisible to the person who benefits" },
-  { t: 'visibility is a feature', p: 'when enterprises can watch their network work in real time, they relax - visual feedback builds trust' },
-  { t: 'systems are the product', p: 'screens age and get replaced; the system built in month one is what made four years of solo delivery possible' },
-];
-
-/* generic pinned-scroll-scene reader: given a container ref and number of
-   beats, tracks scroll progress through the container (relative to the
-   nearest scrolling ancestor, the overlay panel) and returns the active
-   beat index, plus a jump(beat) helper for click-to-scroll nav. */
 function useScrollBeat(ref, beats) {
   const [beat, setBeat] = useState(prefersReducedMotion ? beats - 1 : 0);
 
@@ -168,162 +120,7 @@ function useScrollBeat(ref, beats) {
    scrollable range, the same thing the site's own placeTicks() computes
    against document height. it only needs recomputing on resize (layout),
    not on every scroll tick like progress/active do. */
-function useSectionIndex(count) {
-  const refs = useRef([]);
-  const [active, setActive] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [pos, setPos] = useState(null);
-  const [tickLeft, setTickLeft] = useState([]);
-  const [panelRect, setPanelRect] = useState(null);
-  const pinnedIndex = useRef(null);
-  const pinnedTop = useRef(null);
 
-  useEffect(() => {
-    const panel = document.querySelector('.ovl-panel');
-    if (!panel) return undefined;
-    let raf = null;
-
-    // a plain mount-time measurement races .ovl-panel's own open transition -
-    // the element exists in the DOM the instant this effect runs, but it can
-    // still be mid-transform with a zero-ish rect, and a one-shot read never
-    // gets a second chance. ResizeObserver fires once with the panel's real
-    // size the moment it has one, and again on every genuine resize after -
-    // one mechanism instead of an initial call plus a window listener.
-    const place = () => {
-      const r = panel.getBoundingClientRect();
-      setPanelRect({ top: r.top, left: r.left, width: r.width, height: r.height });
-      // sits at the panel's own top edge, not dropped below .ovl-close - the
-      // the bar runs the full width of the page, edge to edge
-      setPos({ top: r.top, left: r.left, width: r.width }); // edge to edge
-      const scrollable = panel.scrollHeight - panel.clientHeight;
-      setTickLeft(refs.current.map((el) => {
-        if (!el || scrollable <= 0) return 0;
-        const top = el.getBoundingClientRect().top - r.top + panel.scrollTop;
-        return Math.min(100, Math.max(0, (top / scrollable) * 100));
-      }));
-    };
-    // the line a heading has to cross, in px from the panel's own top edge -
-    // generous enough that a section registers as soon as it's meaningfully
-    // in view, not only once perfectly flush with the top.
-    const LINE = 120;
-    const bottomedOut = () => panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 4;
-    const update = () => {
-      const scrollable = panel.scrollHeight - panel.clientHeight;
-      setProgress(scrollable > 0 ? Math.min(100, (panel.scrollTop / scrollable) * 100) : 0);
-
-      // still sitting where the last jump() left it - trust the click over
-      // the geometry, see the block comment above for why the geometry
-      // itself can't distinguish the last couple of stops.
-      if (pinnedIndex.current !== null && Math.abs(panel.scrollTop - pinnedTop.current) < 2) {
-        setActive(pinnedIndex.current);
-        return;
-      }
-      pinnedIndex.current = null;
-      const panelTop = panel.getBoundingClientRect().top;
-      let i = 0;
-      for (let j = 0; j < refs.current.length; j++) {
-        const el = refs.current[j];
-        if (!el) continue;
-        if (el.getBoundingClientRect().top - panelTop <= LINE) i = j;
-        else break;
-      }
-      // an organic scroll to the panel's true bottom - as opposed to a jump
-      // clamped there by lack of room - unambiguously means the last section,
-      // even when its own heading hasn't reached the line.
-      if (bottomedOut()) i = count - 1;
-      setActive(i);
-    };
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => { raf = null; update(); });
-    };
-    panel.addEventListener('scroll', onScroll, { passive: true });
-
-    // this component stays mounted (SURFACES[studyIdx] governs which case
-    // study renders, not studyOpen) even while the overlay itself is closed -
-    // .ovl is display:none until .open, so the very first update() above can
-    // run against a panel that's genuinely 0×0, and the bottomed-out check
-    // reads that as "scrolled to the end" before the reader has opened
-    // anything. the resize from 0 to the panel's real size, when .open
-    // actually lands, is a real ResizeObserver-worthy event - re-running
-    // update() there (not just place()) is what corrects the guess once
-    // there's real geometry to read.
-    const ro = new ResizeObserver(() => { place(); update(); });
-    ro.observe(panel);
-    update();
-
-    return () => {
-      ro.disconnect();
-      panel.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [count]);
-
-  // always instant, never 'smooth' - this case study's own pinned scroll-
-  // scenes (.oscn/.cjx) each span several viewport heights, so the real
-  // distance between two stops can be tens of thousands of pixels. native
-  // smooth-scroll eases at a roughly constant perceptual speed rather than
-  // scaling duration down for a short hop, so a "smooth" jump across the
-  // whole case study takes several real seconds - which both defeats the
-  // point of a quick index and drags the reader through every pinned scene
-  // in between, firing their reveals along the way. an instant jump is the
-  // one that actually behaves like an index.
-  const jump = (i) => {
-    const panel = document.querySelector('.ovl-panel');
-    refs.current[i]?.scrollIntoView({ block: 'start', behavior: 'auto' });
-    if (panel) { pinnedIndex.current = i; pinnedTop.current = panel.scrollTop; }
-    setActive(i);
-  };
-
-  return [refs, active, pos, jump, progress, tickLeft, panelRect];
-}
-
-// reveal-on-scroll for [data-rv] children, scoped to the overlay panel - same
-// pattern as Invoice/Knowledge Base/GenAI (copied per-file, not shared, so one
-// case study's triggers never race another's). only touches the plain static
-// content below (step-tags, headings, paragraphs, card grids); the hero and
-// the pinned scroll-scenes (AlexJourney, TheBetScene, AuditScene,
-// ScreensScene) already reveal themselves via their own obeat progression.
-function useBlockReveal(ref) {
-  useEffect(() => {
-    const root = ref.current;
-    if (!root) return undefined;
-    const nodes = root.querySelectorAll('[data-rv]');
-    if (typeof IntersectionObserver === 'undefined') {
-      nodes.forEach((n) => n.classList.add('on'));
-      return undefined;
-    }
-    const panel = root.closest('.ovl-panel') || document.querySelector('.ovl-panel');
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('on');
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      // a shallower -8% bottom margin fired the reveal the instant an element's
-      // top pixel peeked into the panel - by the time a reader's eye actually
-      // reached it, the transition had already finished off-screen and it just
-      // looked pre-rendered. -28% holds it off until the element is well into
-      // the panel's real reading area, so there's real runway left for the
-      // slide/blur/scale to still be running while it crosses into view -
-      // visibly arriving, not already sitting there.
-      { root: panel || null, rootMargin: '0px 0px -28% 0px', threshold: 0.15 },
-    );
-    nodes.forEach((n) => obs.observe(n));
-    return () => obs.disconnect();
-  }, [ref]);
-}
-
-// the hook phase is four scroll beats, not one static screen: a time-jump
-// back to 2022 first (a narrator's aside, not the persona's own voice - the
-// one line in the whole sequence that isn't bold sans, so it reads as
-// stepping out of the case study rather than into it), then why a persona (a
-// method, not yet a name), who she is, then the one thing she's trying to do
-// - each its own small graphic rather than a paragraph of setup, so the
-// reader arrives at "day 0" already knowing what they're watching happen.
 const HOOK_BEATS = 4;
 
 function AlexJourney() {
@@ -502,440 +299,222 @@ function TheBetScene() {
   );
 }
 
-function AuditScene() {
-  const ref = useRef(null);
-  const [beat] = useScrollBeat(ref, 10);
-  const on = (b) => (beat >= b ? 'on' : '');
-  // two acts, not one accumulating pile: the benchmark (table + what it
-  // found) and then the gap list. stacking all ten beats into .oscn-stage's
-  // fixed 74vh box overflowed it by ~150px, and flexbox answered that by
-  // shrinking the one child that could shrink - the audit table - which its
-  // own overflow:hidden then cropped from six rows to a 104px sliver. the
-  // same reason ExploreScene swaps one beat's content at a time.
-  // useScrollBeat starts at the LAST beat under prefersReducedMotion, which
-  // with a two-act split would have hidden act one - i.e. the benchmark
-  // table itself - from exactly the readers who never scroll it into view.
-  // there, both acts render stacked; the stage's own overflow-y handles it.
-  const act2 = beat >= 8;
-  const showA1 = !act2 || prefersReducedMotion;
-  const showA2 = act2 || prefersReducedMotion;
+/* ---------------------------------------------------------------------------
+   the editorial story
+   --------------------------------------------------------------------------- */
 
-  return (
-    <div className="oscn" ref={ref} style={{ '--beats': 10 }}>
-      <div className={`oscn-stage aud-stage ${prefersReducedMotion ? 'aud-stage-stack' : ''}`}>
-        <div className={`aud-act ${showA1 ? '' : 'aud-act-out'}`}>
-          <p className={`aud-lead obeat ${on(0)}`}><b className="cp-signal">4 global platforms</b>, audited feature by feature. every gap became a requirement:</p>
-          <div className="aud">
-            <div className={`aud-r aud-h obeat ${on(0)}`}><span>platform</span><span>self-serve</span><span>onboarding</span><span>india</span></div>
-            {AUDIT.map((a, i) => (
-              <div className={`aud-r obeat ${on(i + 1)}`} key={a.name}><span>{a.name}</span><span>{a.serve}</span><span>{a.onboard}</span><span>{a.india}</span></div>
-            ))}
-            <div className={`aud-r aud-p obeat ${on(5)}`}><span>Polarin →</span><span>full</span><span>15 minutes</span><span>native</span></div>
-          </div>
-
-          <p className={`aud-finding obeat ${on(6)}`}><b className="cp-rose">None run end-to-end in India.</b> <em className="cp-up">Polarin would be the first.</em></p>
-
-          <p className={`aud-insight obeat ${on(7)}`}>the person approving <em className="cp-amber">₹50L</em> <em className="cp-rose">can&apos;t order without help.</em></p>
-        </div>
-
-        <div className={`aud-act ${showA2 ? '' : 'aud-act-out'}`}>
-          <div className={`aud-gaps obeat ${showA2 ? 'on' : ''}`}>
-            <p className="aud-gaps-lead">six gaps, six things built:</p>
-            <div className="aud-gap-grid">
-              {AUDIT_GAPS.map((g) => (
-                <div className="aud-gap" key={g.gap}>
-                  <b>{g.gap}</b>
-                  <p><span className="aud-gap-found">{g.found}</span> <span className="aud-gap-arrow">→</span> {g.built}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className={`aud-next obeat ${on(9)}`}>tracked <em className="cp-signal">every quarter</em> - competitors ship, expectations move.</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// where effort met impact, plotted per module - the five in the top-left
-// (low effort, high impact) are what actually shipped first; the rest were
-// real modules too, just further down the map. static now (the "Information
-// architecture" section renders it directly, no scroll-beat reveal) - it
-// used to live inside a pinned scroll scene that also carried the seven-step
-// research walkthrough and the design-system hand-off note, both of which
-// now have their own dedicated sections ("Desk research" and "Design
-// system") instead of sharing this one's screen time.
-const EFFORT_MAP = [
-  { m: 'KYC / org verification', effort: 20, impact: 86, first: true, weeks: '2-3 wks', value: 'no KYC, no contract - it gates every order' },
-  { m: 'User management', effort: 30, impact: 76, first: true, weeks: '3-4 wks', value: 'a team shares an account without sharing a password' },
-  { m: 'Order journey', effort: 58, impact: 94, first: true, weeks: '7-8 wks', value: 'the product itself - 90 days down to 10 minutes' },
-  { m: 'Service details', effort: 36, impact: 66, first: true, weeks: '4 wks', value: "answers 'is it up?' without a support call" },
-  { m: 'Activity logs', effort: 24, impact: 52, first: true, weeks: '2 wks', value: 'the audit trail procurement asks for' },
-  { m: 'Billing & invoicing', effort: 74, impact: 62, first: false, weeks: '10 wks', value: "GST input credit, or finance won't sign" },
-  { m: 'Health monitoring', effort: 82, impact: 80, first: false, weeks: '12 wks', value: "evidence for the customer's own SLA review" },
+const AUDIT = [
+  { n: 'Megaport', a: 'Strong', b: 'Complex', v: 'Not in India' },
+  { n: 'Console Connect', a: 'Partial', b: 'Developers only', v: 'Not in India' },
+  { n: 'PacketFabric', a: 'API-first', b: 'Developers only', v: 'Not in India' },
+  { n: 'Equinix Fabric', a: 'Partial', b: 'Moderate', v: 'Limited' },
 ];
 
-
-// the components, rendered as live DOM rather than shown as cropped
-// screenshots. every specimen is built out of the tokens declared once on
-// the tile, and lighting a token in the colour tile dims everything
-// that isn't made of it - which is the claim this section exists to make,
-// demonstrated instead of asserted.
-// the five stages this case study is organised into, each already its own
-// section further down - the chips jump there rather than restating them.
-const APPROACH_STAGES = [
-  { label: 'Desk research', to: 3 },
-  { label: 'Information architecture', to: 4 },
-  { label: 'Exploration', to: 5 },
-  { label: 'Design system', to: 6 },
-  { label: 'Screens', to: 7 },
+const GAPS = [
+  { q: 'Network monitoring', a: 'No live visibility', d: 'Per-circuit health: availability, loss, jitter, latency.' },
+  { q: 'Plan flexibility', a: 'Locked to what you ordered', d: 'Upgrade or downgrade without a ticket.' },
+  { q: 'Payment terms', a: 'One rigid model', d: 'Flexible terms at checkout.' },
+  { q: 'Multi-location billing', a: 'No GST input-credit rollup', d: 'Billing that rolls up the way Indian tax filing needs.' },
+  { q: 'API sandbox', a: 'Nothing to test first', d: 'A live sandbox: try before you buy.' },
+  { q: 'Assisted ordering', a: 'Reps had no tool', d: 'Sales places and manages orders for a customer.' },
 ];
 
-const APPROACH_INPUTS = [
-  { k: 'Architects', n: '4 months', v: 'embedded with the network team' },
-  { k: 'Sales & ops', n: 'Interviews', v: 'what gets asked, what gets stuck' },
-  { k: 'Public record', n: 'Everything', v: 'filings, pricing, NaaS docs' },
+const INPUTS = [
+  { t: '4 months', p: 'Embedded with the network architects.' },
+  { t: 'Interviews', p: 'Sales and ops: what gets asked, what gets stuck.' },
+  { t: 'Public record', p: 'Filings, pricing pages, NaaS docs. Everything.' },
 ];
 
-// the portal's real taxonomy, straight off the product's own navigation: a
-// fixed app shell, and underneath it a catalogue grouped by what a buyer is
-// trying to connect rather than by the technology that does it.
-const IA_SHELL = ['Dashboard', 'Services', 'Settings', 'Invoices', 'Help'];
-const IA_CATALOGUE = [
+const CATALOGUE = [
   { group: 'Cloud Connect', items: ['Cloud-to-Cloud', 'DC to Cloud'] },
   { group: 'Global DCI', items: ['DCI Wave', 'DCI Layer 2'] },
   { group: 'Internet', items: ['Internet Exchange'] },
   { group: 'Core Products', items: ['Port', 'Virtual Router'] },
 ];
 
-// one idea per beat, centred, the same shape Problem and Solution use - a
-// reader should take a screen in within a second or two and keep scrolling,
-// so nothing here carries more than a line or two. the research section is
-// the deliberate exception: that one earns its density.
-// one idea per beat, centred, the same shape Problem and Solution use - a
-// reader should take a screen in within a second or two and keep scrolling,
-// so nothing here carries more than a line or two. the research section is
-// the deliberate exception: that one earns its density.
-//
-// each beat is a function so prefersReducedMotion can render the whole set
-// stacked: useScrollBeat parks that mode on the LAST beat, which with a
-// `beat === n &&` structure would show a reader the closing slide and
-// nothing that led to it.
-function ApproachScene({ jump }) {
-  const ref = useRef(null);
-  const [beat] = useScrollBeat(ref, 5);
+const MODULES = [
+  { q: 'KYC / org verification', a: '2–3 weeks · first release', d: 'No KYC, no contract. It gates every order.' },
+  { q: 'User management', a: '3–4 weeks · first release', d: 'A team shares an account without sharing a password.' },
+  { q: 'Order journey', a: '7–8 weeks · first release', d: 'The product itself: 90 days down to 10 minutes.' },
+  { q: 'Service details', a: '4 weeks · first release', d: 'Answers “is it up?” without a support call.' },
+  { q: 'Activity logs', a: '2 weeks · first release', d: 'The audit trail procurement asks for.' },
+  { q: 'Billing & invoicing', a: '10 weeks · later', d: 'GST input credit, or finance won’t sign.' },
+  { q: 'Health monitoring', a: '12 weeks · later', d: 'Evidence for the customer’s own SLA review.' },
+];
 
-  const beats = [
-    <div className="apr-briefwrap" key="brief">
-      <span className="apr-eyebrow obeat on">The brief</span>
-      <blockquote className="apr-brief obeat on">
-        &quot;Make ordering connectivity <em className="cp-signal">self-serve</em> - where nobody had.&quot;
-      </blockquote>
-    </div>,
-    <h3 className="apr-big obeat on" key="notemplate">
-      No template to copy.<br /><em className="cp-rose">None of them ran in India.</em>
-    </h3>,
-    <div key="inputs">
-      <span className="apr-eyebrow obeat on">Where the understanding came from</span>
-      <div className="apr-inputs obeat on">
-        {APPROACH_INPUTS.map((i) => (
-          <div className="apr-input" key={i.k}>
-            <b className="cp-signal">{i.n}</b>
-            <span>{i.k}</span>
-          </div>
-        ))}
-      </div>
-    </div>,
-    <h3 className="apr-big obeat on" key="doc">
-      The first thing I made<br />wasn&apos;t a screen. It was <em className="cp-up">the document</em>.
-    </h3>,
-    <div key="stages">
-      <p className="apr-willsee obeat on">In this case study we will see</p>
-      <div className="apr-stages obeat on">
-        {APPROACH_STAGES.map((st) => (
-          <button type="button" key={st.label} onClick={() => jump(st.to)}>{st.label}</button>
-        ))}
-      </div>
-    </div>,
-  ];
+const ORDER_QUESTIONS = ['Are you even in my DC?', 'Can I get this bandwidth?', 'For how long?', 'What does it cost?', 'Where does it get billed?', 'How do I want to pay?'];
 
-  if (prefersReducedMotion) {
-    return <div className="apr-static">{beats}</div>;
-  }
+const TEAMS = [
+  { who: 'Network engineering', q: 'Can the platform actually provision this?', got: ['A-end and Z-end, exactly', 'MACSec, tagging, rate limit', 'What the router config needs'] },
+  { who: 'Delivery', q: 'Can we actually deliver what was ordered?', got: ['Which DC, which rack', 'Realistic lead times to promise', 'Who signs off at each end'] },
+  { who: 'Sales', q: 'Is this organisation allowed to order?', got: ['KYC on the organisation', 'The legal entity being billed', 'Credit terms before checkout'] },
+];
 
+const ORDER_ANATOMY = [
+  { box: { left: 31.8, top: 1, width: 39.6, height: 5.2 }, t: 'You always know how much is left', p: 'The same four steps for every product, always visible, so nobody commits to step one without seeing what step four asks for.' },
+  { box: { left: 32.1, top: 25.9, width: 65.7, height: 19.5 }, t: 'The answer sits beside the question', p: 'Available rate limit is live inventory for the exact pair of ports already chosen.' },
+  { box: { left: 32.5, top: 50.3, width: 36.8, height: 15.3 }, t: 'Commitment, shown as value', p: 'Pay as you go, short term or 24 months, with the saving marked on the option itself.' },
+  { box: { left: 32.5, top: 69, width: 38.9, height: 15.6 }, t: 'Finance decides this, not the form', p: 'Some buyers pay upfront for the discount, some need it monthly. The form asks how they already pay.' },
+  { box: { left: 1, top: 55.8, width: 28.6, height: 37.6 }, t: 'Price never arrives as a surprise', p: 'On screen the whole time, recalculating as term and payment split change.' },
+];
+
+const TESTED = ['Lead with “connect two places”, not network terminology.', 'Show availability, location and speed at the decision point.', 'Keep price and commitment visible through the whole flow.', 'Explain exceptions inside the product, not through support.', 'Make every state actionable: what happened, what’s next, who owns it.'];
+
+const RUN_QUESTIONS = ['Is it up right now?', 'Was it up all week?', 'Can I prove that to my boss?', 'What am I locked into?', 'What will I be billed?', 'Can I get more bandwidth today?'];
+
+const SERVICES_ANATOMY = [
+  { box: { left: 12.9, top: 9.7, width: 22.7, height: 88.5 }, t: 'Every service, and which ones need you', p: 'Seventeen connections, counted by state first. The filter leads because “which one is broken” is the first question.' },
+  { box: { left: 36.8, top: 11.5, width: 30, height: 16.5 }, t: 'Identity, status, and the two ways out', p: 'Name, service ID and live state stay pinned; raise a ticket or upgrade sit beside them, not behind a menu.' },
+  { box: { left: 36.8, top: 29.2, width: 30.5, height: 5 }, t: 'Four questions, four tabs', p: 'Is it up, was it healthy, what am I committed to, what will I pay.' },
+  { box: { left: 37, top: 36.6, width: 60.3, height: 19.6 }, t: 'Capacity, and the way to more of it', p: 'The effective rate limit is the number customers ring up about, so it leads the tab.' },
+  { box: { left: 37, top: 60.5, width: 60.3, height: 16 }, t: 'Health, with a timestamp', p: 'A health figure without a timestamp isn’t evidence of anything.' },
+];
+
+const SHOTS = [
+  { src: 'https://framerusercontent.com/images/iNQgdhiTrGehsbW3uNIK6gccao.gif', t: '3D globe', p: 'Global connections, regions and performance alerts at a glance.' },
+  { src: 'https://framerusercontent.com/images/N28toXGNVp0F6zjQVyvnzOtfPp4.gif', t: '2D map', p: 'Service locations, active connections and alerts, flat.' },
+  { src: 'https://framerusercontent.com/images/fI6NHQWcKIbiG4ZvJjYJfmjLPYY.gif', t: 'Order flow', p: 'Pick both endpoints and check committed availability before committing.' },
+  { src: 'https://framerusercontent.com/images/qOOUZKo67cDJ1Gv7BzoImGUWtkU.gif', t: 'All services', p: 'The full portfolio, with use cases, to choose the right service.' },
+];
+
+const IMPACT = [
+  { b: '95%', k: 'Faster onboarding', s: '5–7 days to 15 minutes' },
+  { b: '3×', k: 'Self-serve', s: 'Non-technical users order and manage on their own' },
+  { b: '40%', k: 'Less handoff time', s: 'Design to development, cut by the system' },
+  { b: '9.1', k: 'CSAT, up from 6.2', s: 'How enterprise customers rate the experience' },
+];
+
+const LEARNED = [
+  { t: 'Simplicity is a decision', p: 'Complexity doesn’t simplify itself. Someone does that work, and it’s invisible to the person who benefits.' },
+  { t: 'Visibility is a feature', p: 'When enterprises can watch their network work in real time, they relax.' },
+  { t: 'Systems are the product', p: 'Screens age; the system built in month one is what made four years of solo delivery possible.' },
+];
+
+const ROUTE = ['The problem', 'Research', 'Structure', 'Ordering', 'Running it', 'The system', 'Impact'];
+
+function Sketch({ v, children, win }) {
   return (
-    <div className="oscn apr-oscn" ref={ref} style={{ '--beats': beats.length }}>
-      <div className="oscn-stage apr-stage" key={beat}>{beats[beat]}</div>
-    </div>
+    <figure className={`dps-sketch${win ? ' win' : ''}`}>
+      <svg viewBox="0 0 150 170" aria-hidden="true">{children}</svg>
+      <figcaption>{v}</figcaption>
+    </figure>
   );
 }
 
-function IAScene() {
-  const ref = useRef(null);
-  const [beat] = useScrollBeat(ref, 4);
+export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) {
+  const secs = useRef([]);
+  const at = (i) => (el) => { secs.current[i] = el; };
 
-  const beats = [
-    <h3 className="apr-big obeat on" key="intent">
-      Engineering sees <em className="cp-rose">transport</em>.<br />A buyer sees <em className="cp-up">a rack here, a cloud there</em>.
-    </h3>,
-    <div key="tree">
-      <span className="apr-eyebrow obeat on">Grouped by intent, not by transport</span>
-      <div className="ia-tree obeat on">
-        <div className="ia-shell-row">
-          {IA_SHELL.map((n) => <span className="ia-nav" key={n}>{n}</span>)}
+  return (
+    <div className="dps cp-story">
+      <CaseRoute refs={secs} labels={ROUTE} />
+
+      <Opening
+        name="Customer Portal"
+        intro="Polarin was a name on a whiteboard in 2022. I was Lightstorm’s first designer, with no telecom background and no template to copy. Four years later it’s live, trusted, and I’ve gone from designing it to running it."
+        title="Ordering connectivity, without picking up the phone."
+        chips={['Research', 'Information architecture', 'Interaction design', 'Design system']}
+        facts={[['My role', 'First designer, now Product Manager'], ['Team', '1 designer, 3 PMs, 12 devs'], ['Devices', 'Desktop and mobile']]}
+      />
+
+      <div className="dps-hero-shot">
+        <Screen src="/journey/jr-portal.jpg" alt="The Polarin services page with a DCI Layer 2 connection, its rate limit and 24-hour performance" tilt />
+      </div>
+
+      {/* ---------- the problem: the one scroll scene ---------- */}
+      <section ref={at(0)} className="dps-sec dps-scenes">
+        <div className="cp-legacy">
+          <AlexJourney />
+          <TheBetScene />
         </div>
-        <div className="ia-cat-grid">
-          {IA_CATALOGUE.map((g) => (
-            <div className="ia-group" key={g.group}>
-              <b>{g.group}</b>
-              <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-            </div>
+      </section>
+
+      {/* ---------- research ---------- */}
+      <section ref={at(1)} className="dps-sec">
+        <Split title="No template to copy">
+          <p>The brief: make ordering connectivity self-serve, where nobody had. None of the global platforms ran end to end in India, so the understanding had to come from somewhere else.</p>
+        </Split>
+        <Columns items={INPUTS} />
+        <p className="dps-pull">The first thing I made wasn’t a screen. It was the document.</p>
+
+        <Split title="Four global platforms, feature by feature">
+          <p>Every gap became a requirement. The person approving ₹50L couldn’t order without help.</p>
+        </Split>
+        <div className="dps-table" role="table">
+          <div className="dps-tr dps-th" role="row"><span>Platform</span><span>Self-serve</span><span>Onboarding</span><span>India</span></div>
+          {AUDIT.map((o) => (
+            <div className="dps-tr" role="row" key={o.n}><span>{o.n}</span><span>{o.a}</span><span>{o.b}</span><span>{o.v}</span></div>
           ))}
+          <div className="dps-tr on" role="row"><span>Polarin</span><span>Full</span><span>15 minutes</span><span>Native</span></div>
         </div>
-      </div>
-    </div>,
-    <h3 className="apr-big obeat on" key="seven">
-      <em className="cp-amber">Seven modules, one designer.</em><br />Cheap and unskippable <em className="cp-up">shipped first</em>.
-    </h3>,
-    <div className="ia-effort" key="effort">
-      <span className="apr-eyebrow obeat on">Effort against impact</span>
-      <div className="eff-map obeat on">
-        <span className="eff-axis-y">impact →</span>
-        <span className="eff-axis-x">effort →</span>
-        {EFFORT_MAP.map((m) => (
-          <div
-            className={`eff-dot ${m.first ? 'first' : ''} ${m.effort > 55 ? 'flip' : ''} ${m.impact > 72 ? 'vflip' : ''}`}
-            key={m.m}
-            style={{ left: `${m.effort}%`, bottom: `${m.impact}%` }}
-            tabIndex={0}
-          >
-            <i />
-            <b className="eff-name">{m.m}</b>
-            <div className="eff-pop">
-              <span className="eff-pop-w">{m.weeks} to build</span>
-              <span className="eff-pop-v">{m.value}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-      <p className="apr-cap obeat on">filled = shipped in the first release</p>
-    </div>,
-  ];
-
-  if (prefersReducedMotion) {
-    return <div className="apr-static">{beats}</div>;
-  }
-
-  return (
-    <div className="oscn ia-oscn" ref={ref} style={{ '--beats': beats.length }}>
-      <div className="oscn-stage ia-stage" key={beat}>{beats[beat]}</div>
-    </div>
-  );
-}
-
-// ---- the Polarin design system showcase (exact replica) ----
-function DesignSystemScene() {
-  const [frameHeight, setFrameHeight] = useState(1800);
-
-  useEffect(() => {
-    const onMsg = (e) => {
-      if (e.data && e.data.type === 'ds-resize' && typeof e.data.height === 'number') {
-        setFrameHeight(Math.max(1200, e.data.height));
-      }
-    };
-    window.addEventListener('message', onMsg);
-    return () => window.removeEventListener('message', onMsg);
-  }, []);
-
-  return (
-    <div className="ds">
-      <div className="ds-head cps-rv" data-rv>
-        <h3 className="ds-h">One system. Every <em className="cp-signal">product</em>.</h3>
-        {/* each sentence is its own inline-block, so the line can only break
-            BETWEEN the two sentences - never after "That", which is where
-            balancing the raw string put it. both sit on one line when they
-            fit; each still wraps internally if it has to. */}
-        <p className="ds-lede">
-          <span>A growing product line and one designer.</span>{' '}
-          <span>That only works if a new product is an assembly job.</span>
-        </p>
-      </div>
-
-      {/* no frame: the showcase renders on a transparent ground so its cards
-          sit directly on this section's background rather than inside a
-          second panel. it also breaks the reading column, like the other
-          wide blocks in this case study, so the cards get their real size. */}
-      <div className="ds-frame">
-        <iframe
-          title="Polarin Design System"
-          src="/design-system/index.html"
-          style={{
-            width: '100%',
-            height: `${frameHeight}px`,
-            border: 'none',
-            display: 'block',
-            background: 'transparent',
-          }}
-          sandbox="allow-scripts allow-same-origin allow-forms"
-        />
-      </div>
-
-      <p className="ds-foot cps-rv" data-rv style={{ '--d': '240ms' }}>
-        four years of solo output, because a new product doesn&apos;t get a new design - it gets <em className="cp-up">one step&apos;s worth of fields</em>.
-      </p>
-    </div>
-  );
-}
-
-function ScreensScene() {
-  const ref = useRef(null);
-  const [beat, jump] = useScrollBeat(ref, 4);
-  const [imgOk, setImgOk] = useState(true);
-  const [loaded, setLoaded] = useState({});
-  const key = SHOT_ORDER[beat];
-  const sh = SHOTS[key];
-
-  return (
-    <div className="oscn" ref={ref} style={{ '--beats': 4 }}>
-      <div className="oscn-stage shots-stage">
-        <div className="cs-tabs">
-          {SHOT_ORDER.map((k, i) => (
-            <button key={k} type="button" className={key === k ? 'on' : ''} onClick={() => jump(i)}>{SHOTS[k].label}</button>
-          ))}
+        <div className="dps-showcase dps-wide-shot">
+          <Screen src="/Poalrin on Map.png" alt="A world map placing global NaaS players against Polarin in India" chrome={false} />
         </div>
-        <figure className="cs-shot">
-          <div className={`cs-shot-frame media-ld${imgOk && !loaded[key] ? ' is-loading' : ''}`}>
-            {imgOk ? (
-              <img key={key} src={sh.src} alt="Polarin customer portal screen" loading="lazy" onLoad={() => setLoaded((l) => ({ ...l, [key]: true }))} onError={() => setImgOk(false)} />
-            ) : (
-              <div className="dv-shot" aria-hidden="true" style={{ marginTop: 0 }}>
-                <div className="shot-bar"><i></i><i></i><i></i><em></em></div>
-                <div className="shot-body">
-                  <div className="shot-side"><i></i><i className="on"></i><i></i><i></i><i></i></div>
-                  <div className="shot-main">
-                    <div className="shot-code"><i style={{ '--w': '68%' }}></i><i style={{ '--w': '48%' }}></i><i style={{ '--w': '58%' }}></i></div>
-                    <div className="shot-run"></div>
-                  </div>
-                </div>
+        <Ledger label="Six gaps, six things built" rows={GAPS} />
+      </section>
+
+      {/* ---------- structure ---------- */}
+      <section ref={at(2)} className="dps-sec">
+        <Split title="Grouped by intent, not by transport">
+          <p>Engineering sees transport. A buyer sees a rack here and a cloud there. So the catalogue is organised around what people want to connect.</p>
+        </Split>
+        <div className="dps-ia">
+          <div className="dps-ia-shell">{['Dashboard', 'Services', 'Settings', 'Invoices', 'Help'].map((n) => <span key={n}>{n}</span>)}</div>
+          <div className="dps-ia-groups">
+            {CATALOGUE.map((g) => (
+              <div key={g.group}>
+                <b>{g.group}</b>
+                <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
               </div>
-            )}
+            ))}
           </div>
-          <figcaption key={`${key}-cap`}>{sh.cap}</figcaption>
-        </figure>
-      </div>
-    </div>
-  );
-}
+        </div>
+        <Split title="Seven modules, one designer">
+          <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
+        </Split>
+        <Ledger rows={MODULES} />
+      </section>
 
+      {/* ---------- ordering ---------- */}
+      <section ref={at(3)} className="dps-sec">
+        <Split title="Connectivity is complex. The experience shouldn’t be.">
+          <p>“I know what I need to connect. I shouldn’t need to understand the entire network behind it.” The goal: from intent to live network in minutes, in four guided steps.</p>
+        </Split>
+        <div className="dps-questions">
+          <p className="dps-label">They arrive with six questions</p>
+          <ul>{ORDER_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
+        </div>
 
-// the Exploration section's own framework, not a one-off scene: each real
-// exploration gets its own "chapter" - a title beat, then the same shape
-// every time (the challenge, the objective, how it was explored, what was
-// asked, what it taught, the final experience, the outcome) - so a reader
-// learns the shape once and can skim every chapter after that the same way.
-// chapter 1 (the order journey) is real; chapter 2 is a placeholder tag,
-// same convention as the other sections still being rebuilt one at a time.
-// the beats live in one array, not inline per-beat JSX in the render -
-// EXPLORE_BEATS[beat] is the scroll-driven view (one beat mounted at a time,
-// see the note below), and the same array maps straight down the page for
-// prefersReducedMotion,
-// so neither path can drift out of sync with the other.
-// the buyer's own questions, in their words and in the order they ask them
-// - kept short on purpose. these are scattered raw on the Exploration beat
-// (what came out of the conversations) and then bracketed into three steps
-// on the beat after it (what we did with them), so the pair reads as before
-// and after rather than as a list plus a summary of the list.
-const EXPLORE_THOUGHTS = [
-  'Are you even in my DC?',
-  'Can I get this bandwidth?',
-  'For how long?',
-  'What does it cost?',
-  'Where does it get billed?',
-  'How do I want to pay?',
-];
+        <Split title="Three teams answered back">
+          <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job.</p>
+        </Split>
+        <div className="dps-teams">
+          {TEAMS.map((t) => (
+            <div key={t.who}>
+              <span className="who">{t.who}</span>
+              <b>{t.q}</b>
+              <ul>{t.got.map((g) => <li key={g}>{g}</li>)}</ul>
+            </div>
+          ))}
+        </div>
 
-// the customer's six questions were only the first pass - each one had to be
-// answered by a team that owns a different part of the product's life, and
-// each of those teams added requirements the customer never mentions. this
-// beat is deliberately text-only: it's the one part of the process that
-// never had a screen, and inventing one would misrepresent it.
-const EXPLORE_VALIDATION = [
-  {
-    who: 'Network engineering',
-    q: 'Can the platform actually provision this?',
-    got: ['A-end and Z-end, exactly', 'MACSec, tagging, rate limit', 'what the router config needs'],
-  },
-  {
-    who: 'Delivery',
-    q: 'Can we actually deliver what was ordered?',
-    got: ['which DC, which rack', 'realistic lead times to promise', 'who signs off at each end'],
-  },
-  {
-    who: 'Sales',
-    q: 'Is this organisation allowed to order?',
-    got: ['KYC on the organisation', 'the legal entity being billed', 'credit terms before checkout'],
-  },
-];
-
-// A slot for a real photograph of the paper, with the drawing behind it.
-//
-// The asset is PROBED rather than rendered-and-caught: an <img> pointed at a
-// file that is not there paints a broken-image icon for a frame before the
-// fallback swaps it out, and on a case study beat that flash is worse than
-// the drawing it is trying to improve on. So the image is loaded off-screen
-// first and only swapped in once it has actually decoded.
-//
-// No sketch photographs exist in the project yet, so every one of these
-// currently shows its <svg>. Drop a file at the path each one names and that
-// beat starts showing the real thing - no code change.
-function Paper({ src, alt, children }) {
-  const [real, setReal] = useState(false);
-  useEffect(() => {
-    if (!src) return undefined;
-    let live = true;
-    const probe = new Image();
-    probe.onload = () => { if (live) setReal(true); };
-    probe.src = src;
-    return () => { live = false; };
-  }, [src]);
-  if (!real) return children;
-  return <img className="expl-paper" src={src} alt={alt} />;
-}
-
-// paper first. three of the versions the four steps went through before any
-// of it became a screen - drawn as sketches rather than shown as clean
-// wireframes, because the point of this beat is that the shape was argued
-// over on paper, and a tidy vector would hide exactly that.
-function ExplSketches() {
-  return (
-    <div className="expl-sketches">
-      <figure className="expl-sketch">
-        <Paper src="/explore/sketch-1.jpg" alt="Sketch: every field on one long form, crossed out">
-          <svg viewBox="0 0 150 170" role="img" aria-label="First sketch: every field in one long form">
+        <Split title="Argued out on paper first">
+          <p>Cheap to draw, cheap to throw away. The version that survived was the one where nothing important could be missed by not clicking on it.</p>
+        </Split>
+        <div className="dps-sketches">
+          <Sketch v="v1: one long form. Too much at once.">
             <path d="M9 8 L141 10 L140 161 L10 159 Z" />
             <path d="M20 26 L96 27M20 40 L128 41M20 54 L128 55M20 68 L128 69M20 82 L128 83M20 96 L128 97M20 110 L128 111M20 124 L128 125M20 138 L104 139" />
-            <path className="expl-sketch-x" d="M26 22 L126 146M126 22 L26 146" />
-          </svg>
-        </Paper>
-        <figcaption>v1 — one long form. too much at once.</figcaption>
-      </figure>
-      <figure className="expl-sketch">
-        <Paper src="/explore/sketch-2.jpg" alt="Sketch: the same fields split across tabs">
-          <svg viewBox="0 0 150 170" role="img" aria-label="Second sketch: fields split across tabs">
+            <path className="x" d="M26 22 L126 146M126 22 L26 146" />
+          </Sketch>
+          <Sketch v="v2: tabs. People missed the ones they hadn’t opened.">
             <path d="M9 9 L141 8 L141 160 L9 161 Z" />
             <path d="M10 34 L140 33" />
             <path d="M22 20 L48 21M62 20 L88 21M102 20 L128 21" />
             <path d="M22 50 L128 51M22 66 L128 67M22 82 L96 83" />
             <path d="M22 104 L128 105M22 120 L128 121M22 136 L96 137" />
-            <path className="expl-sketch-note" d="M96 148 L134 149" />
-          </svg>
-        </Paper>
-        <figcaption>v2 — tabs. people missed the ones they hadn&apos;t opened.</figcaption>
-      </figure>
-      <figure className="expl-sketch expl-sketch-win">
-        <Paper src="/explore/sketch-3.jpg" alt="Sketch: a four-step flow with a running price panel">
-          <svg viewBox="0 0 150 170" role="img" aria-label="Third sketch: a four-step flow with a running price panel">
+          </Sketch>
+          <Sketch v="v3: four steps, price always on screen. This one held up." win>
             <path d="M9 8 L141 9 L140 160 L10 161 Z" />
             <circle cx="28" cy="26" r="6" /><circle cx="58" cy="27" r="6" /><circle cx="88" cy="26" r="6" /><circle cx="118" cy="27" r="6" />
             <path d="M34 26 L52 27M64 27 L82 26M94 26 L112 27" />
@@ -943,1062 +522,117 @@ function ExplSketches() {
             <path d="M102 44 L132 45 L131 122 L101 121 Z" />
             <path d="M108 58 L126 59M108 70 L124 71M108 84 L126 85" />
             <path d="M22 130 L58 131M96 130 L132 131" />
-          </svg>
-        </Paper>
-        <figcaption>v3 — four steps, price always on screen. this one held up.</figcaption>
-      </figure>
-    </div>
-  );
-}
-
-// the finished Configure step, read region by region - percentages, not
-// pixels, so the spotlight tracks the screenshot at whatever width the
-// column gives it. coordinates measured off the 1400x771 source.
-const ANATOMY = [
-  {
-    box: { left: 31.8, top: 1, width: 39.6, height: 5.2 },
-    title: 'You always know how much is left.',
-    body: 'the same four steps for every product, always visible, never branching - so nobody commits to step one without seeing what step four asks for.',
-  },
-  {
-    box: { left: 32.1, top: 25.9, width: 65.7, height: 19.5 },
-    title: 'The answer sits beside the question.',
-    body: 'available rate limit is live inventory for the exact pair of ports already chosen. no one has to go and ask what capacity exists before typing a number into the field.',
-  },
-  {
-    box: { left: 32.5, top: 50.3, width: 36.8, height: 15.3 },
-    title: 'Commitment, shown as value.',
-    body: 'pay as you go, short term, or 24 months - with the saving marked on the option itself rather than revealed in a total further down.',
-  },
-  {
-    box: { left: 32.5, top: 69, width: 38.9, height: 15.6 },
-    title: 'Finance decides this, not the form.',
-    body: 'some buyers pay everything upfront for the discount, some need it monthly. the form asks how they already pay instead of assuming one answer.',
-  },
-  {
-    box: { left: 1, top: 55.8, width: 28.6, height: 37.6 },
-    title: 'Price never arrives as a surprise.',
-    body: 'on screen the whole time, recalculating as the term and payment split change - upfront, monthly and total commitment all readable before checkout is reached.',
-  },
-];
-
-// the walkthrough itself. all five beats render this same component under one
-// key, so React keeps the node mounted and only the `i` prop changes - which
-// is what lets the highlight glide from region to region instead of cutting.
-// the dimming is one element: a small transparent box with a very large
-// spread shadow, clipped by the frame's overflow, so the "hole" is the box
-// itself and there's no second mask to keep in sync.
-function ExplAnatomy({ i, stops = ANATOMY, src = '/dci-form-steps.png', alt, eyebrow = 'Anatomy of the screen' }) {
-  const h = stops[i];
-  return (
-    <>
-      <span className="expl-eyebrow">{eyebrow}</span>
-      {/* full width rather than the usual half-and-half split: the region
-          being explained has to stay readable, and at half a column the
-          highlighted text is too small to make the point. */}
-      <div className="expl-anat">
-        <div className="expl-spot">
-          <img src={src} alt={alt ?? 'The finished Configure Connection screen, with the rate limit, subscription term, payment options and running price summary'} />
-          <span
-            className="expl-spot-hole"
-            style={{ left: `${h.box.left}%`, top: `${h.box.top}%`, width: `${h.box.width}%`, height: `${h.box.height}%` }}
-          />
+          </Sketch>
         </div>
-        <div className="expl-anat-copy">
-          <div>
-            <span className="expl-count">{i + 1} / {stops.length}</span>
-            <h3 className="expl-h">{h.title}</h3>
-          </div>
-          <p className="expl-note">{h.body}</p>
+
+        <Split title="Then said in the plainest words">
+          <p>A real vendor, a real location and a live availability count, not a port ID. It still collects everything the API needs, without asking the buyer to speak network first.</p>
+        </Split>
+        <div className="dps-showcase">
+          <Screen src="/dci-form-simple.png" alt="Port selection showing a real vendor, location and live availability for both ends">
+            <Note x="101%" y="22%" point="left" w={160}>advanced options off by default</Note>
+            <Note x="-22%" y="50%" point="right" w={160}>one decision at a time</Note>
+          </Screen>
         </div>
-      </div>
-    </>
-  );
-}
 
-// the three steps those six questions collapsed into, with the row span each
-// one brackets in ExplFlowViz - grouped by decision, and ordered so each
-// answer is available before the next question needs it (no price before a
-// port, no tax treatment before a price).
-const EXPLORE_GROUPS = [
-  { label: 'Location & inventory', rows: [0, 1] },
-  { label: 'Term & price', rows: [2, 3] },
-  { label: 'Billing & payment', rows: [4, 5] },
-];
+        <Split title="One shape, reused">
+          <p>The same four steps and the same live price panel, whichever product is being ordered. A new product needs one step’s fields, not a new form.</p>
+        </Split>
+        <Anatomy src="/dci-form-steps.png" alt="The Configure Connection step with the running price summary" items={ORDER_ANATOMY} />
 
-// the wireframe the six questions became: one field per question, bracketed
-// into the three ordered steps. drawn rather than screenshotted because this
-// is the shaping stage - the point is the grouping, not the finished UI, and
-// a wireframe says "this was a decision" where a polished screen wouldn't.
-function ExplFlowViz() {
-  const rowY = (i) => 56 + i * 40;
-  return (
-    <Paper src="/explore/wireframe-order.jpg" alt="Whiteboard: the order form bracketed into three steps">
-    <svg className="expl-wire" viewBox="0 0 460 300" role="img" aria-label="Wireframe of the order form: six fields bracketed into three steps - location and inventory, term and price, billing and payment">
-      <rect x="10" y="10" width="250" height="282" rx="10" fill="var(--ink2)" stroke="var(--line2)" />
-      <line x1="10" y1="38" x2="260" y2="38" stroke="var(--line2)" />
-      <rect x="24" y="20" width="42" height="8" rx="4" fill="var(--line2)" />
-      {EXPLORE_THOUGHTS.map((q, i) => (
-        <g key={q}>
-          <rect x="26" y={rowY(i) - 12} width="46" height="5" rx="2.5" fill="var(--line2)" />
-          <rect x="26" y={rowY(i)} width="206" height="18" rx="4" fill="var(--raise2)" stroke="var(--line2)" />
-        </g>
-      ))}
-      {EXPLORE_GROUPS.map((g, gi) => {
-        const top = rowY(g.rows[0]) - 16;
-        const bottom = rowY(g.rows[1]) + 22;
-        const mid = (top + bottom) / 2;
-        return (
-          <g key={g.label}>
-            <path
-              d={`M274 ${top} h8 v${bottom - top} h-8`}
-              fill="none"
-              stroke={gi === 1 ? '#6E6E73' : '#1D1D1F'}
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-            <path d={`M282 ${mid} h7`} stroke={gi === 1 ? '#6E6E73' : '#1D1D1F'} strokeWidth="1.5" strokeLinecap="round" />
-            <text x="297" y={mid + 4} className="expl-wire-t">{g.label}</text>
-          </g>
-        );
-      })}
-    </svg>
-    </Paper>
-  );
-}
-
-// the ten real rail steps, walked left to right: which stop is "on" is
-// baked into each EXPLORE_BEATS entry as a plain number, not read from live
-// scroll state - the rail has to render identically whether it's the one
-// active beat on screen (normal scroll) or one of nine stacked cards
-// (prefersReducedMotion), and a fixed index is the only thing that means the
-// same thing in both places. the filled-in stops behind it are the
-// "building" cue the chapter asked for - progress accumulating stop by stop
-// reads as construction, not just a location marker. Outcome isn't a rail
-// stop - it closes the chapter as its own full-screen beat, the same
-// treatment the opening "Chapter 1" title gets, once Final is behind it.
-// Inputs/Simplify/Scale sit between Exploration and Asked - the actual form-
-// design work (what the API needed, how that got simplified, how it stayed
-// reusable across products) rather than a summary of it.
-// beats name the stop they belong to rather than mapping to it one-for-one:
-// the Anatomy walkthrough is five beats under a single stop, so the rail
-// holds "Anatomy" lit while the highlight moves across the screen instead of
-// sprouting five near-identical stops.
-const EXPLORE_STEPS = ['Challenge', 'Objective', 'Exploration', 'Validate', 'Sketches', 'The flow', 'Simplify', 'Scale', 'Anatomy', 'Asked', 'Learned', 'Final'];
-
-function ExplRail({ step, steps = EXPLORE_STEPS, chapter = 'Chapter 1' }) {
-  const lastIdx = steps.length - 1;
-  return (
-    <div className="expl-rail" aria-hidden="true">
-      <span className="expl-rail-ch">{chapter}</span>
-      {steps.map((label, i) => {
-        // the last stop reaching "on" IS the chapter finishing, not one more
-        // thing still loading - an open-ended spinner there undersold that,
-        // so it gets "final" too, swapping the spinner for a real checkmark
-        // (see .expl-rail-stop.on.final in the CSS) - an actual <svg> tick
-        // rather than a CSS border-triangle hack, since that read as a
-        // crude diagonal blob rather than a checkmark at this small a size.
-        const isFinalOn = i === step && i === lastIdx;
-        const cls = ['expl-rail-stop', i < step && 'done', i === step && 'on', isFinalOn && 'final']
-          .filter(Boolean).join(' ');
-        return (
-          <div className={cls} key={label}>
-            <i>
-              {isFinalOn && (
-                <svg className="expl-rail-tick" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 12.5l5 5L20 6" pathLength="1" fill="none" stroke="#0A0D1A" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
-            </i>
-            <span>{label}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-// one gradient glow-badge icon per beat, all built from the same recipe
-// AlexJourney's own hook icons use (a soft radial glow behind a gradient-
-// stroked glyph) so the new graphics read as part of the same visual
-// language rather than a bolted-on icon set. colour carries meaning: rose
-// for the problem, teal for the plan and its execution, amber for the
-// research beats, green for the payoff - the same palette this case study
-// already uses everywhere else (.cp-problem, .cp-signal, .cp-up).
-function ExplIcon({ variant }) {
-  if (variant === 'challenge') {
-    return (
-      <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
-        <defs>
-          <radialGradient id="explRoseGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="explRose" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.4" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="url(#explRoseGlow)" />
-        {/* two tangled lines resolving into one straight one - complexity,
-            then the simplification the whole chapter is about. */}
-        <path d="M14 32q10-14 20 0t20 0q10-14 20 0" fill="none" stroke="url(#explRose)" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
-        <path d="M14 46q7-10 14 0t14 0 14 0 14 0" fill="none" stroke="url(#explRose)" strokeWidth="2" strokeLinecap="round" opacity="0.75" />
-        <path d="M14 66h60" fill="none" stroke="url(#explRose)" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="80" cy="66" r="4.5" fill="#1D1D1F" />
-      </svg>
-    );
-  }
-  if (variant === 'objective') {
-    return (
-      <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
-        <defs>
-          <radialGradient id="explTealGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="explTeal" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.45" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="url(#explTealGlow)" />
-        <circle cx="48" cy="48" r="30" fill="none" stroke="url(#explTeal)" strokeWidth="1.8" opacity="0.5" />
-        <circle cx="48" cy="48" r="18" fill="none" stroke="url(#explTeal)" strokeWidth="2.4" opacity="0.85" />
-        <circle cx="48" cy="48" r="6" fill="#1D1D1F" />
-        <line x1="48" y1="2" x2="48" y2="14" stroke="url(#explTeal)" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (variant === 'ask') {
-    return (
-      <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
-        <defs>
-          <radialGradient id="explAmberGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="explAmber" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0.45" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="url(#explAmberGlow)" />
-        <path d="M20 28h56a6 6 0 016 6v20a6 6 0 01-6 6H46l-14 12V60H20a6 6 0 01-6-6V34a6 6 0 016-6z" fill="none" stroke="url(#explAmber)" strokeWidth="2.2" />
-        <text x="47" y="52" fontSize="22" fontWeight="700" fill="#6E6E73" textAnchor="middle" fontFamily="Arial, sans-serif">?</text>
-      </svg>
-    );
-  }
-  if (variant === 'learned') {
-    return (
-      <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
-        <defs>
-          <radialGradient id="explAmberGlow2" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="explAmber2" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#6E6E73" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#6E6E73" stopOpacity="0.45" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="url(#explAmberGlow2)" />
-        <path d="M48 18a19 19 0 00-11 34c2.4 1.7 3.5 3.9 3.5 6.5v3h15v-3c0-2.6 1.1-4.8 3.5-6.5a19 19 0 00-11-34z" fill="none" stroke="url(#explAmber2)" strokeWidth="2.2" />
-        <line x1="40.5" y1="68" x2="55.5" y2="68" stroke="url(#explAmber2)" strokeWidth="2.2" strokeLinecap="round" />
-        <line x1="42.5" y1="74" x2="53.5" y2="74" stroke="url(#explAmber2)" strokeWidth="2.2" strokeLinecap="round" />
-        <line x1="48" y1="4" x2="48" y2="11" stroke="url(#explAmber2)" strokeWidth="2" strokeLinecap="round" opacity="0.7" />
-        <line x1="22" y1="21" x2="27" y2="26" stroke="url(#explAmber2)" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
-        <line x1="74" y1="21" x2="69" y2="26" stroke="url(#explAmber2)" strokeWidth="2" strokeLinecap="round" opacity="0.55" />
-      </svg>
-    );
-  }
-  if (variant === 'final') {
-    return (
-      <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
-        <defs>
-          <radialGradient id="explTealGlow3" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="explTeal3" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-            <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.45" />
-          </linearGradient>
-        </defs>
-        <circle cx="48" cy="48" r="44" fill="url(#explTealGlow3)" />
-        <circle cx="18" cy="52" r="6.5" fill="none" stroke="url(#explTeal3)" strokeWidth="2" />
-        <circle cx="46" cy="28" r="6.5" fill="none" stroke="url(#explTeal3)" strokeWidth="2" />
-        <circle cx="74" cy="52" r="6.5" fill="none" stroke="url(#explTeal3)" strokeWidth="2" />
-        <circle cx="46" cy="72" r="7.5" fill="#1D1D1F" />
-        <path d="M24 48l16-14M52 24l16 22M46 62V38" fill="none" stroke="url(#explTeal3)" strokeWidth="1.8" strokeDasharray="3 4" />
-      </svg>
-    );
-  }
-  return (
-    <svg className="expl-icon" viewBox="0 0 96 96" aria-hidden="true">
-      <defs>
-        <radialGradient id="explUpGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="explUp" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="92" y2="92">
-          <stop offset="0%" stopColor="#1D1D1F" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#1D1D1F" stopOpacity="0.5" />
-        </linearGradient>
-      </defs>
-      <circle cx="48" cy="48" r="44" fill="url(#explUpGlow)" />
-      <path d="M14 62l19-19 13 11 26-29" fill="none" stroke="url(#explUp)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M60 22h14v14" fill="none" stroke="url(#explUp)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-// the three bookend beats' inner content, each named so the live scroll
-// path and the prefersReducedMotion static path can both render the exact
-// same JSX without copy-pasting it twice.
-const CH1_CONTENT = (
-  <>
-    <span className="expl-ch-n">Chapter 1</span>
-    <p className="cjx-flash expl-ch-t">An order journey that makes networks feel simple</p>
-  </>
-);
-const OUTCOME_CONTENT = (
-  <>
-    <span className="expl-ch-n">The outcome</span>
-    <p className="cjx-flash expl-ch-t">Less network knowledge. <em className="cp-up">More user confidence.</em></p>
-    <div className="eff-first-grid" style={{ justifyContent: 'center', marginTop: '24px' }}>
-      <span>guided four-step flow</span>
-      <span>progressive disclosure</span>
-      <span>live availability</span>
-      <span>persistent price &amp; commitment</span>
-      <span>clear next actions</span>
-      <span>a reusable pattern</span>
-    </div>
-  </>
-);
-const CH2_CONTENT = (
-  <>
-    <span className="expl-ch-n">Chapter 2</span>
-    <h2 className="expl-ch-t">Managing what&apos;s already live</h2>
-  </>
-);
-
-const CH2_OUTCOME = (
-  <>
-    <span className="expl-ch-n">Chapter 2 - outcome</span>
-    <h2 className="expl-ch-t">Seventeen circuits, one page, no phone call</h2>
-  </>
-);
-
-// the six rail-step beats' inner content only - no rail, no .expl-main
-// wrapper. kept separate from EXPLORE_BEATS below for the same reason the
-// bookends are named consts: the live scroll path needs to swap just this
-// part (see the "blink" note on ExploreScene) while the rail stays mounted
-// and merely updates which stop is "on".
-const EXPLORE_CONTENT = [
-  {
-    step: 'Challenge',
-    node: (
-      <>
-      <ExplIcon variant="challenge" />
-      <span className="expl-eyebrow">The challenge</span>
-      <h3 className="expl-h">Connectivity is <em className="cp-rose">complex</em>. The experience shouldn&apos;t be.</h3>
-      <blockquote className="expl-quote">&quot;I know what I need to connect. I shouldn&apos;t need to understand the entire network behind it.&quot;</blockquote>
-      </>
-    ),
-  },
-  {
-    step: 'Objective',
-    node: (
-      <>
-      <ExplIcon variant="objective" />
-      <span className="expl-eyebrow">The objective</span>
-      <h3 className="expl-h">From intent to <em className="cp-signal">live network</em>, in minutes - not handoffs.</h3>
-      <div className="cj-result">
-        <span><b>10 min</b> target time for eligible connections</span>
-        <span><b>4 steps</b> one guided path, port to checkout</span>
-        <span><b className="cp-up">Live</b> visibility from order to connection live</span>
-      </div>
-      </>
-    ),
-  },
-  {
-    step: 'Exploration',
-    node: (
-      <>
-      <span className="expl-eyebrow">Exploration</span>
-      <div className="expl-split">
-        <div className="expl-viz">
-          <div className="expl-scatter">
-            {EXPLORE_THOUGHTS.map((q) => <span key={q}>{q}</span>)}
-          </div>
-          <p className="expl-cap">what buyers actually asked - in their words, before any of it was a screen.</p>
+        <div className="dps-questions dps-taught">
+          <p className="dps-label">What testing taught us</p>
+          <ol>{TESTED.map((q) => <li key={q}>{q}</li>)}</ol>
         </div>
-        <div className="expl-copy">
-          <h3 className="expl-h">They arrive with <em className="cp-rose">six questions</em>.</h3>
-          <p className="expl-note">already in a data centre. already have a router. the flow only has to answer what they walked in asking.</p>
+
+        <div className="dps-centered">
+          <h3 className="dps-h-center">A guided path from port to live</h3>
+          <p>Each screen answers one decision, while a step indicator and a live price summary keep the user oriented.</p>
+          <figure className="dps-screen dps-video">
+            <div className="dps-browser"><i /><i /><i /></div>
+            <video src="/dci-l2-order-flow.mp4" poster="/dci-l2-order-flow-poster.png" width="1600" height="881" autoPlay muted loop playsInline preload="metadata" />
+          </figure>
         </div>
-      </div>
-      </>
-    ),
-  },
-  {
-    step: 'Validate',
-    node: (
-      <>
-      <span className="expl-eyebrow">Validating it</span>
-      <h3 className="expl-h">Six questions in. <em className="cp-signal">Three teams</em> answered back.</h3>
-      <div className="expl-cols">
-        {EXPLORE_VALIDATION.map((v) => (
-          <div className="expl-col" key={v.who}>
-            <span className="expl-col-who">{v.who}</span>
-            <p className="expl-col-q">{v.q}</p>
-            <ul>
-              {v.got.map((g) => <li key={g}>{g}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <p className="expl-note expl-note-wide">the customer never mentions KYC, or a lead time, or a rate limit. every one of them still has to be on the form - or somebody downstream cannot do their job.</p>
-      </>
-    ),
-  },
-  {
-    step: 'Sketches',
-    node: (
-      <>
-      <span className="expl-eyebrow">Iterating on paper</span>
-      <div className="expl-split">
-        <div className="expl-viz">
-          <ExplSketches />
+      </section>
+
+      {/* ---------- running it ---------- */}
+      <section ref={at(4)} className="dps-sec">
+        <Split title="Ordering happens once. Running it never stops.">
+          <p>“The order was the easy part. Now I have seventeen of these, and no idea which one is down.” Before this, the answer lived in an email thread or a call to the NOC.</p>
+        </Split>
+        <div className="dps-questions">
+          <p className="dps-label">A different six questions</p>
+          <ul>{RUN_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
         </div>
-        <div className="expl-copy">
-          <h3 className="expl-h">Argued out on <em className="cp-up">paper</em> first.</h3>
-          <p className="expl-note">cheap to draw, cheap to throw away. the version that survived wasn&apos;t the prettiest one - it was the one where nothing important could be missed by not clicking on it.</p>
+
+        <Split title="One list, one service, four tabs">
+          <p>The list never goes away. Whichever tab is open, the next service is one click sideways, because troubleshooting is rarely about one circuit.</p>
+        </Split>
+        <Anatomy src="/services-overview.png" alt="The Services page Overview tab with the connection list, status, rate limit and 24-hour performance" items={SERVICES_ANATOMY} />
+
+        <div className="dps-trio">
+          <figure>
+            <Screen src="/services-performance.png" alt="The Performance tab, traffic in and out over a selectable range" />
+            <figcaption><b>Proof, not reassurance.</b> Their time range, as a chart or table, exportable.</figcaption>
+          </figure>
+          <figure>
+            <Screen src="/services-subscription.png" alt="The Subscription tab with term, dates, billing profile and add-ons" />
+            <figcaption><b>What was agreed, still visible.</b> Term, dates, billing profile and add-ons.</figcaption>
+          </figure>
+          <figure>
+            <Screen src="/services-invoices.png" alt="The Invoices tab with total monthly charge and the next invoice date" />
+            <figcaption><b>The bill, before the bill.</b> Amount, split and the date it lands.</figcaption>
+          </figure>
         </div>
-      </div>
-      </>
-    ),
-  },
-  {
-    step: 'The flow',
-    node: (
-      <>
-      <span className="expl-eyebrow">Shaping the flow</span>
-      <div className="expl-split">
-        <div className="expl-viz">
-          <ExplFlowViz />
-          <p className="expl-cap">one field per question, bracketed into three steps.</p>
+      </section>
+
+      {/* ---------- the system ---------- */}
+      <section ref={at(5)} className="dps-sec">
+        <Split title="One system, every product">
+          <p>A growing product line and one designer only works if a new product is an assembly job. A new product doesn’t get a new design; it gets one step’s worth of fields.</p>
+        </Split>
+        <div className="dps-showcase">
+          <Screen src="/journey/jr-ds.jpg" alt="Polarin design system foundations and components: colour, type, inputs, network nodes and time range" chrome={false} />
         </div>
-        <div className="expl-copy">
-          <h3 className="expl-h">Grouped into <em className="cp-signal">steps</em>, then made a process.</h3>
-          <ul className="expl-pills">
-            <li className="expl-pill">Grouped by decision</li>
-            <li className="expl-pill">Ordered by dependency</li>
-            <li className="expl-pill">Every answer inline</li>
-          </ul>
-          <p className="expl-note">a missing data centre becomes a request, not a dead end. billing is tagged per state, for GST - not wherever the order was placed.</p>
-        </div>
-      </div>
-      </>
-    ),
-  },
-  {
-    step: 'Simplify',
-    node: (
-      <>
-      <span className="expl-eyebrow">Simplifying the input</span>
-      <div className="expl-split">
-        <div className="expl-viz">
-          <img src="/dci-form-simple.png" alt="Port selection, showing a real vendor, location and live availability for the A-End and Z-End ports" />
-          <p className="expl-cap">a real vendor, a real location, a live availability count - not a port ID.</p>
-        </div>
-        <div className="expl-copy">
-          <h3 className="expl-h">Then said in the <em className="cp-up">plainest words</em>.</h3>
-          <ul className="expl-pills">
-            <li className="expl-pill">Advanced off by default</li>
-            <li className="expl-pill">One decision at a time</li>
-            <li className="expl-pill">Numbers where they&apos;re needed</li>
-          </ul>
-          <p className="expl-note">still collects everything the API needs. never asks the buyer to speak network first.</p>
-        </div>
-      </div>
-      </>
-    ),
-  },
-  {
-    step: 'Scale',
-    node: (
-      <>
-      <span className="expl-eyebrow">Designing for scale</span>
-      <div className="expl-split">
-        <div className="expl-viz">
-          <img src="/dci-form-steps.png" alt="The Configure Connection step with the live price summary panel and the shared four-step indicator" />
-          <p className="expl-cap">the same four steps and the same live price panel, whichever product is being ordered.</p>
-        </div>
-        <div className="expl-copy">
-          <h3 className="expl-h">One shape, <em className="cp-rose">reused</em>.</h3>
-          <ul className="expl-pills">
-            <li className="expl-pill">One four-step skeleton</li>
-            <li className="expl-pill">Only Configure changes</li>
-            <li className="expl-pill">New product, one step</li>
-          </ul>
-          <p className="expl-note">what made four years of solo output possible - a new product needs one step&apos;s fields, not a new form.</p>
-        </div>
-      </div>
-      </>
-    ),
-  },
-  // one entry per highlighted region, all under the same rail stop and the
-  // same React key - see the note on ExplAnatomy for why the key matters.
-  ...ANATOMY.map((_, i) => ({ step: 'Anatomy', key: 'anatomy', node: <ExplAnatomy i={i} /> })),
-  {
-    step: 'Asked',
-    node: (
-      <>
-      <ExplIcon variant="ask" />
-      <span className="expl-eyebrow">What we asked</span>
-      <h3 className="expl-h">Could a first-time user complete the task <em className="cp-rose">without an expert</em>?</h3>
-      <ul className="expl-bullets">
-        <li>what would you expect to select first when connecting two locations?</li>
-        <li>would A-End and Z-End make sense without context?</li>
-        <li>what information would help you trust a port choice?</li>
-        <li>what would you need to understand before committing to a price?</li>
-        <li>what should happen when an order is delayed, or needs a purchase order?</li>
-        <li>how would you know when the connection is actually live?</li>
-      </ul>
-      </>
-    ),
-  },
-  {
-    step: 'Learned',
-    node: (
-      <>
-      <ExplIcon variant="learned" />
-      <span className="expl-eyebrow">What we learned</span>
-      <h3 className="expl-h">Users understand the <em className="cp-up">outcome</em> before they understand the architecture.</h3>
-      <ul className="expl-bullets">
-        <li>lead with &quot;connect two places,&quot; not network terminology</li>
-        <li>show availability, location and speed at the decision point</li>
-        <li>keep price and commitment visible through the whole flow</li>
-        <li>explain exceptions inside the product, not through support</li>
-        <li>make every state actionable - what happened, what&apos;s next, who owns it</li>
-      </ul>
-      </>
-    ),
-  },
-  {
-    step: 'Final',
-    node: (
-      <>
-      <ExplIcon variant="final" />
-      <span className="expl-eyebrow">The final experience</span>
-      <h3 className="expl-h">A guided path from port to <em className="cp-up">live</em>.</h3>
-      <p className="dv-p dim">progressive disclosure - each screen answers one decision, while a step indicator and a live price summary keep the user oriented.</p>
-      {/* autoPlay/loop only without prefersReducedMotion - an autoplaying
-          video is exactly the unrequested motion that setting exists to
-          suppress. controls stay either way, so it's still one click to
-          watch it - the poster frame (the real Port Selection screen, not a
-          black box) is what shows until then. */}
-      <video
-        className="expl-video"
-        src="/dci-l2-order-flow.mp4"
-        poster="/dci-l2-order-flow-poster.png"
-        autoPlay={!prefersReducedMotion}
-        loop={!prefersReducedMotion}
-        muted
-        playsInline
-        controls
-        preload="metadata"
-      >
-        order journey walkthrough - DCI Layer 2 order flow
-      </video>
-      </>
-    ),
-  },
-];
 
-// ---- Chapter 2: the service, once it's running ----------------------------
-// ordering is one afternoon; running the circuit is every day after it. these
-// are the questions that replace the six ordering ones the moment a service
-// goes live - same treatment as Chapter 1's scatter, deliberately, because
-// they came out of the same conversations.
-const SERVICES_QUESTIONS = [
-  'Is it up right now?',
-  'Was it up all week?',
-  'Can I prove that to my boss?',
-  'What am I locked into?',
-  'What will I be billed?',
-  'Can I get more bandwidth today?',
-];
-
-// the page's own shape, drawn rather than screenshotted: a product rail, a
-// filterable list of every service, and one service in detail behind four
-// tabs. the badges key to the legend beside it.
-const SERVICES_SHAPE_LEGEND = [
-  'every service, filtered by state',
-  'one service, always identified',
-  'four questions, four tabs',
-];
-
-function ServicesShapeViz() {
-  return (
-    <>
-      <Paper src="/explore/wireframe-services.jpg" alt="Whiteboard: the services page as a rail, a list and one service in detail">
-      <svg className="expl-wire" viewBox="0 0 312 300" role="img" aria-label="Wireframe of the services page: a product rail, a filterable service list, and one service in detail behind four tabs">
-      <rect x="10" y="10" width="290" height="280" rx="10" fill="var(--ink2)" stroke="var(--line2)" />
-      <line x1="10" y1="42" x2="300" y2="42" stroke="var(--line2)" />
-      <rect x="22" y="21" width="40" height="8" rx="4" fill="var(--line2)" />
-      {/* product rail */}
-      <line x1="52" y1="42" x2="52" y2="290" stroke="var(--line2)" />
-      {[58, 76, 94, 112, 130].map((y) => <rect key={y} x="20" y={y} width="24" height="5" rx="2.5" fill="var(--line2)" />)}
-      {/* the list column */}
-      <line x1="140" y1="42" x2="140" y2="290" stroke="var(--line2)" />
-      <rect x="62" y="56" width="68" height="14" rx="7" fill="none" stroke="var(--line2)" />
-      <rect x="62" y="78" width="20" height="10" rx="5" fill="#1D1D1F" opacity="0.5" />
-      <rect x="86" y="78" width="20" height="10" rx="5" fill="none" stroke="var(--line2)" />
-      <rect x="110" y="78" width="20" height="10" rx="5" fill="none" stroke="var(--line2)" />
-      {[100, 148, 196, 244].map((y, k) => (
-        <rect key={y} x="62" y={y} width="68" height="40" rx="5" fill={k === 0 ? 'rgba(29,29,31,0.14)' : 'var(--raise2)'} stroke={k === 0 ? '#1D1D1F' : 'var(--line2)'} />
-      ))}
-      {/* the detail pane */}
-      <rect x="152" y="56" width="80" height="9" rx="4.5" fill="var(--line2)" />
-      <rect x="152" y="72" width="46" height="12" rx="6" fill="none" stroke="var(--line2)" />
-      <rect x="204" y="72" width="46" height="12" rx="6" fill="none" stroke="var(--line2)" />
-      <line x1="140" y1="96" x2="300" y2="96" stroke="var(--line2)" />
-      {[152, 188, 224, 260].map((x, k) => (
-        <rect key={x} x={x} y="102" width="32" height="12" rx="6" fill={k === 0 ? '#1D1D1F' : 'none'} opacity={k === 0 ? 0.55 : 1} stroke={k === 0 ? 'none' : 'var(--line2)'} />
-      ))}
-      <rect x="152" y="128" width="136" height="42" rx="5" fill="rgba(29,29,31,0.16)" stroke="#1D1D1F" />
-      {[182, 226].map((y) => <rect key={y} x="152" y={y} width="136" height="34" rx="5" fill="var(--raise2)" stroke="var(--line2)" />)}
-      {/* badges keyed to the legend rendered below - the labels live in HTML
-          rather than as <text>, where they'd have to fit the viewBox and
-          would be clipped by it the moment one of them got longer. */}
-      {[{ n: 1, x: 96, y: 92 }, { n: 2, x: 244, y: 52 }, { n: 3, x: 296, y: 108 }].map((b) => (
-        <g key={b.n}>
-          <circle cx={b.x} cy={b.y} r="9" fill="#6E6E73" />
-          <text x={b.x} y={b.y + 4} className="expl-wire-n">{b.n}</text>
-        </g>
-      ))}
-      </svg>
-      </Paper>
-      <ol className="expl-legend">
-        {SERVICES_SHAPE_LEGEND.map((t, k) => (
-          <li key={t}><span>{k + 1}</span>{t}</li>
-        ))}
-      </ol>
-    </>
-  );
-}
-
-// regions of the Overview tab, measured off the 1600x885 screenshot.
-const SERVICES_ANATOMY = [
-  {
-    box: { left: 12.9, top: 9.7, width: 22.7, height: 88.5 },
-    title: 'Every service, and which ones need you.',
-    body: 'seventeen connections, counted by state before anything else - six live, none down, six still in design. the filter is the first thing on the page because "which one is broken" is the first thing asked of it.',
-  },
-  {
-    box: { left: 36.8, top: 11.5, width: 30, height: 16.5 },
-    title: 'Identity, status, and the two ways out.',
-    body: 'name, service ID and live state stay pinned above the tabs - and the two actions anyone actually arrives wanting, raise a ticket or upgrade, sit beside them rather than behind a menu.',
-  },
-  {
-    box: { left: 36.8, top: 29.2, width: 30.5, height: 5 },
-    title: 'Four questions, four tabs.',
-    body: 'is it up, was it healthy, what am I committed to, what will I pay. tabs rather than separate pages, so the service stays in focus and nothing needs re-finding between answers.',
-  },
-  {
-    box: { left: 37, top: 36.6, width: 60.3, height: 19.6 },
-    title: 'Capacity, and the way to more of it.',
-    body: 'the effective rate limit is the number customers ring up about. it leads the tab, with the base rate, any temporary add-on, and the upgrade path all readable without leaving the page.',
-  },
-  {
-    box: { left: 37, top: 60.5, width: 60.3, height: 16 },
-    title: 'Health, at a glance, with a timestamp.',
-    body: 'flaps, latency and availability for the last 24 hours - and the time the numbers were last updated, because a health figure without a timestamp is not evidence of anything.',
-  },
-];
-
-const SERVICES_STEPS = ['Challenge', 'Questions', 'The shape', 'Anatomy', 'Performance', 'Subscription', 'Invoices'];
-
-const SERVICES_CONTENT = [
-  {
-    step: 'Challenge',
-    node: (
-      <>
-        <span className="expl-eyebrow">The challenge</span>
-        <h3 className="expl-h">Ordering happens once. <em className="cp-rose">Running it</em> never stops.</h3>
-        <blockquote className="expl-quote">&quot;The order was the easy part. Now I have seventeen of these, and no idea which one is down.&quot;</blockquote>
-        <p className="expl-note expl-note-wide">before this, the answer lived in an email thread or a call to the NOC - which meant the customer only found out how their network was doing by asking someone.</p>
-      </>
-    ),
-  },
-  {
-    step: 'Questions',
-    node: (
-      <>
-        <span className="expl-eyebrow">Questions after go-live</span>
-        <div className="expl-split">
-          <div className="expl-viz">
-            <div className="expl-scatter">
-              {SERVICES_QUESTIONS.map((q) => <span key={q}>{q}</span>)}
-            </div>
-            <p className="expl-cap">the six ordering questions are gone. these replace them, permanently.</p>
-          </div>
-          <div className="expl-copy">
-            <h3 className="expl-h">A different <em className="cp-signal">six questions</em>.</h3>
-            <p className="expl-note">nobody asks about MACSec again after go-live. they ask whether it&apos;s up, whether it stayed up, and what it is going to cost them this month.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    step: 'The shape',
-    node: (
-      <>
-        <span className="expl-eyebrow">Shaping the page</span>
-        <div className="expl-split">
-          <div className="expl-viz">
-            <ServicesShapeViz />
-          </div>
-          <div className="expl-copy">
-            <h3 className="expl-h">One list, one service, <em className="cp-up">four tabs</em>.</h3>
-            <ul className="expl-pills">
-              <li className="expl-pill">State before detail</li>
-              <li className="expl-pill">One service in focus</li>
-              <li className="expl-pill">Tabs, not pages</li>
-            </ul>
-            <p className="expl-note">the list never goes away. whichever tab is open, the next service is one click sideways - because troubleshooting is rarely about only one circuit.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  ...SERVICES_ANATOMY.map((_, i) => ({
-    step: 'Anatomy',
-    key: 'services-anatomy',
-    node: (
-      <ExplAnatomy
-        i={i}
-        stops={SERVICES_ANATOMY}
-        src="/services-overview.png"
-        alt="The Services page Overview tab, showing the filtered connection list, service status, effective rate limit and 24-hour performance"
-        eyebrow="Anatomy of the page"
-      />
-    ),
-  })),
-  {
-    step: 'Performance',
-    node: (
-      <>
-        <span className="expl-eyebrow">Performance</span>
-        <div className="expl-split">
-          <div className="expl-viz">
-            <img src="/services-performance.png" alt="The Performance tab, showing traffic in and out over a selectable time range" />
-            <p className="expl-cap">traffic in and out, over whatever window the question needs.</p>
-          </div>
-          <div className="expl-copy">
-            <h3 className="expl-h">Proof, not <em className="cp-signal">reassurance</em>.</h3>
-            <ul className="expl-pills">
-              <li className="expl-pill">Their window, not ours</li>
-              <li className="expl-pill">Chart or table</li>
-              <li className="expl-pill">Exportable</li>
-            </ul>
-            <p className="expl-note">an IT manager asked about last Tuesday needs to answer with a chart, not with what support told them. so the range is theirs to set, and the data leaves the page.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    step: 'Subscription',
-    node: (
-      <>
-        <span className="expl-eyebrow">Subscription</span>
-        <div className="expl-split">
-          <div className="expl-viz">
-            <img src="/services-subscription.png" alt="The Subscription tab, showing term, dates, billing profile, billing cycle and active add-ons" />
-            <p className="expl-cap">term, dates, billing profile and add-ons - the Chapter 1 decisions, now as live state.</p>
-          </div>
-          <div className="expl-copy">
-            <h3 className="expl-h">What was agreed, still <em className="cp-up">visible</em>.</h3>
-            <ul className="expl-pills">
-              <li className="expl-pill">Term and dates up front</li>
-              <li className="expl-pill">Billing profile per entity</li>
-              <li className="expl-pill">Add-ons listed, not buried</li>
-            </ul>
-            <p className="expl-note">the billing profile chosen at order time for GST reasons is the same one shown here - so the reason the circuit bills to that state never has to be reconstructed later.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-  {
-    step: 'Invoices',
-    node: (
-      <>
-        <span className="expl-eyebrow">Invoices &amp; payments</span>
-        <div className="expl-split">
-          <div className="expl-viz">
-            <img src="/services-invoices.png" alt="The Invoices and Payments tab, showing total monthly charge, next invoice date and a breakdown of base and add-on amounts" />
-            <p className="expl-cap">the next invoice, before it arrives - with the date it will generate on.</p>
-          </div>
-          <div className="expl-copy">
-            <h3 className="expl-h">The bill, before the <em className="cp-rose">bill</em>.</h3>
-            <ul className="expl-pills">
-              <li className="expl-pill">Total monthly, up top</li>
-              <li className="expl-pill">Base and add-ons split</li>
-              <li className="expl-pill">Next invoice dated</li>
-            </ul>
-            <p className="expl-note">finance teams don&apos;t like surprises more than engineers do. the amount, the split and the date it lands are all on the page before an invoice is ever raised.</p>
-          </div>
-        </div>
-      </>
-    ),
-  },
-];
-
-// prefersReducedMotion's own flat list - every beat stacked plainly, each
-// rail-step beat carrying its own baked-in rail (safe here: nothing here
-// ever remounts on scroll, so there's no "blink" risk the live path had).
-function chapterBeats({ chapter, steps, content, open, close }) {
-  return [
-    <div className="expl-ch" key="open">{open}</div>,
-    ...content.map((entry, i) => (
-      <div className="expl-layout" key={i}>
-        <ExplRail step={steps.indexOf(entry.step)} steps={steps} chapter={chapter} />
-        <div className="expl-main">{entry.node}</div>
-      </div>
-    )),
-    // the chapter's own close, not one more rail stop - same full-width,
-    // no-rail treatment as the title screen it echoes, so a chapter reads as
-    // opening and closing on the same kind of beat, with the worked steps
-    // running between them.
-    ...close.map((node, i) => <div className="expl-ch" key={`close${i}`}>{node}</div>),
-  ];
-}
-
-// one scroll scene, driven by a chapter's own rail steps and beats - both
-// chapters run through this rather than each keeping its own copy of the
-// pinning, beat-swapping and bookend logic.
-function ChapterScene({ chapter, steps, content, open, close }) {
-  const ref = useRef(null);
-  const beats = chapterBeats({ chapter, steps, content, open, close });
-  const [beat] = useScrollBeat(ref, beats.length);
-
-  if (prefersReducedMotion) {
-    return <div className="expl-static">{beats}</div>;
-  }
-
-  // one beat's content in the DOM at a time, not an AuditScene-style
-  // cumulative build-up - a chapter is meant to be read as a slide deck (see
-  // the reference this was modelled on), and stacking every beat into
-  // .oscn-stage's fixed 74vh box would have clipped the earliest ones the
-  // moment total content outgrew the box, since overflow:hidden + a centred
-  // flex column crops symmetrically as height grows, not from the bottom only.
-  //
-  // key={beat} used to sit on .expl-stage itself, which remounted the RAIL
-  // along with the content on every single beat change - the rail's own
-  // dots don't need to (and visually shouldn't) disappear and refade every
-  // time in a row just because the copy beside them changed; that's the
-  // "blink" this was rewritten to fix. now key={beat} sits only on the
-  // swapped content (.expl-main for a rail beat, .expl-ch for a bookend),
-  // so the rail mounts once and simply re-renders with a new `step` prop -
-  // its dots transition their own colour/border smoothly via the plain CSS
-  // transitions already on .expl-rail-stop, never touching the DOM node.
-  const beatIdx = beat - 1;
-  const showRail = beatIdx >= 0 && beatIdx < content.length;
-  const entry = showRail ? content[beatIdx] : null;
-  const bookend = beat === 0 ? open : close[beat - content.length - 1] ?? null;
-
-  return (
-    <div className="oscn expl-oscn" ref={ref} style={{ '--beats': beats.length }}>
-      <div className="oscn-stage expl-stage">
-        {showRail ? (
-          <div className="expl-layout">
-            <ExplRail step={steps.indexOf(entry.step)} steps={steps} chapter={chapter} />
-            {/* entry.key, where a run of beats shares one: the node stays
-                mounted across them, so the highlight animates between
-                regions rather than the whole panel refading each time. */}
-            <div className="expl-main expl-fade" key={entry.key ?? beat}>{entry.node}</div>
-          </div>
-        ) : (
-          <div className="expl-ch expl-fade" key={beat}>{bookend}</div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) {
-  const [sectionRefs, activeSection, routePos, jumpToSection, routeProgress, tickLeft, panelRect] = useSectionIndex(CP_SECTIONS.length);
-  const at = (i) => (el) => { sectionRefs.current[i] = el; };
-  const wrap = useRef(null);
-  useBlockReveal(wrap);
-
-  return (
-    <div className="inv-wrap cp-wrap" ref={wrap}>
-      {/* fixed to the panel's own rect (not .cp-wrap's own absolute
-          background, which scrolled with the tens-of-thousands-of-px-tall
-          content and could only ever fade near its very top or bottom edge)
-          - this one stays visually pinned to the panel while the actual
-          sections scroll underneath it, so the same "grid fading to plain
-          background" spotlight is what's on screen at every scroll
-          position, not just once near the start of the page. */}
-      {panelRect && (
-        <div
-          className="cp-grid-fixed"
-          style={{ top: panelRect.top, left: panelRect.left, width: panelRect.width, height: panelRect.height }}
-        ></div>
-      )}
-      {routePos && (
-        <div className="cp-route-wrap" style={{ top: routePos.top, left: routePos.left, width: routePos.width }}>
-          <div className="route-line" aria-label="Jump to section">
-            <div className="route-fill" style={{ width: `${routeProgress}%` }}></div>
-            <div className="route-packet" style={{ left: `${routeProgress}%` }}>
-              <span className="route-now" style={{ transform: `translateX(calc(${16 - routeProgress * 0.32}px - ${routeProgress}%))` }}>
-                <i>{String(activeSection + 1).padStart(2, '0')}</i>{CP_SECTIONS[activeSection]}
-              </span>
-            </div>
-            {CP_SECTIONS.map((label, i) => (
-              <button
-                key={label}
-                type="button"
-                className={`route-tick ${i === activeSection ? 'on' : ''}`}
-                data-cp-ch={label}
-                aria-label={`Jump to ${label}`}
-                style={{ left: `${tickLeft[i] || 0}%` }}
-                onClick={() => jumpToSection(i)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-      <div className="inv-hero cs-hero">
-        <div className="cp-logo-wrap">
-          <img className="cp-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" />
-        </div>
-        <h2>Ordering connectivity, <span className="cp-signal">without picking up the phone.</span></h2>
-        <p>Polarin was a name on a whiteboard in 2022. I was Lightstorm&apos;s first designer, no telecom background, no template to copy. Four years later it&apos;s live, trusted, and I&apos;ve gone from designing it to running it.</p>
-        <div className="inv-meta">
-          <div><span>My role</span><b>First designer, 0 → 1 → now Product Manager</b></div>
-          <div><span>Team</span><b>1 designer, 3 PMs, 12 devs</b></div>
-          <div>
-            <span>Devices</span>
-            <b className="inv-meta-devices">
-              <svg viewBox="0 0 32 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="1" y="1" width="19" height="12.5" rx="1.6" />
-                <rect x="23" y="3.5" width="8" height="15" rx="2" />
-                <circle cx="27" cy="16" r="0.7" fill="currentColor" stroke="none">
-                  <animate attributeName="opacity" values="1;0.15;1" dur="1.8s" repeatCount="indefinite" />
-                </circle>
-              </svg>
-              responsive - desktop & mobile
-            </b>
-          </div>
-        </div>
-        {/* the fold used to simply stop under the spec strip, which left the
-            bottom third of a tall window empty with nothing saying there was
-            more below it. */}
-        <span className="cp-scroll" aria-hidden="true"><i></i>scroll</span>
-      </div>
-
-      <div className="inv-section" ref={at(0)}>
-        <AlexJourney />
-      </div>
-
-      <div className="inv-section" ref={at(1)}>
-        <TheBetScene />
-      </div>
-
-      {/* sections 2-6 (Approach through Design system) are placeholders,
-          content stripped deliberately - the old copy/scenes/charts here were
-          replaced piece by piece as each one gets rebuilt for real, one
-          section at a time, rather than rewritten in one pass. AuditScene,
-          LANDSCAPE and EFFORT_MAP stay defined further up (not
-          deleted): each is reference material for rebuilding its own section,
-          not dead code from a direction that got abandoned. */}
-      <div className="inv-section" ref={at(2)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>How we achieved it</div>
-        <ApproachScene jump={jumpToSection} />
-      </div>
-
-      <div className="inv-section" ref={at(3)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>Desk research</div>
-        <AuditScene />
-      </div>
-
-      <div className="inv-section" ref={at(4)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>Information architecture</div>
-        <IAScene />
-      </div>
-
-      <div className="inv-section" ref={at(5)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>Exploration</div>
-        {/* two chapters, one after the other: ordering the service, then
-            living with it. each is its own pinned scene with its own rail. */}
-        <ChapterScene
-          chapter="Chapter 1"
-          steps={EXPLORE_STEPS}
-          content={EXPLORE_CONTENT}
-          open={CH1_CONTENT}
-          close={[OUTCOME_CONTENT]}
-        />
-        <ChapterScene
-          chapter="Chapter 2"
-          steps={SERVICES_STEPS}
-          content={SERVICES_CONTENT}
-          open={CH2_CONTENT}
-          close={[CH2_OUTCOME]}
-        />
-      </div>
-
-      <div className="inv-section" ref={at(6)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>Design system</div>
-        <DesignSystemScene />
-      </div>
-
-      <div className="inv-section" ref={at(7)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>Major screens</div>
-        <h3 className="dv-h cps-rv" data-rv style={{ '--d': '90ms' }}>Scroll through the product</h3>
-        <ScreensScene />
-      </div>
-
-      <div className="inv-section" ref={at(8)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>What moved</div>
-        <h3 className="dv-h cps-rv" data-rv style={{ '--d': '90ms' }}>Impact</h3>
-        <div className="ivx-principles dv4 cps-stagger" data-rv style={{ '--d': '160ms' }}>
-          <div className="ivp"><b className="cp-up">95% faster</b><p>onboarding & deployment - 5–7 days → 15 minutes</p></div>
-          <div className="ivp"><b className="cp-signal">3× self-serve</b><p>non-technical users now order & manage independently</p></div>
-          <div className="ivp"><b className="cp-signal">40% handoff cut</b><p>design-to-dev time reduced by the system</p></div>
-          <div className="ivp"><b className="cp-up">CSAT 6.2 → 9.1</b><p>enterprise customers rate the experience</p></div>
-        </div>
-      </div>
-
-      <div className="inv-section" ref={at(9)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>What I learned</div>
-        <h3 className="dv-h cps-rv" data-rv style={{ '--d': '90ms' }}>Three things I know for sure</h3>
-        <div className="inv-learn cps-stagger" data-rv style={{ '--d': '160ms' }}>
-          {LEARNED.map((l) => (
-            <div className="inv-learn-card" key={l.t}><h4>{l.t}</h4><p>{l.p}</p></div>
+        <Split title="Scroll through the product">
+          <p>The screens customers live in, moving.</p>
+        </Split>
+        <div className="dps-gifs">
+          {SHOTS.map((s) => (
+            <figure key={s.t}>
+              <div className="dps-screen"><div className="dps-browser"><i /><i /><i /></div><img src={s.src} alt={`Polarin ${s.t}`} loading="lazy" /></div>
+              <figcaption><b>{s.t}</b> {s.p}</figcaption>
+            </figure>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="inv-section" ref={at(10)}>
-        <div className="inv-step-tag cps-rv" data-rv><i></i>Still building</div>
-        <h3 className="plain cps-rv" data-rv style={{ '--d': '90ms' }}>What changed, and what&apos;s next</h3>
-        <div className="inv-result cps-rv" data-rv style={{ '--d': '160ms' }}><span className="cp-signal">3× self-serve</span> adoption, 90 days → <span className="cp-up">10 minutes</span>, India&apos;s <span className="cp-rose">first</span> self-serve NaaS platform.</div>
-        <p className="dv-p dim cps-rv" data-rv style={{ marginTop: '20px', '--d': '240ms' }}>still building - new modules ship every quarter, and the system built in month one is what lets one designer keep pace with them.</p>
-      </div>
+      {/* ---------- impact ---------- */}
+      <section ref={at(6)} className="dps-sec">
+        <Split title="What moved">
+          <p>India’s first self-serve NaaS platform. Ordering that took around 90 days now takes 10 minutes.</p>
+        </Split>
+        <div className="dps-stats">
+          {IMPACT.map((d) => (
+            <div key={d.k}><b>{d.b}</b><span>{d.k}</span><small>{d.s}</small></div>
+          ))}
+        </div>
+        <Split title="Three things I know for sure">
+          <p>Four years in, these hold.</p>
+        </Split>
+        <Columns items={LEARNED} />
+      </section>
 
-      <div className="ovl-nav">
-        <button type="button" onClick={onPrev}>← Prev</button>
-        <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next</button>
-      </div>
+      <section className="dps-sec dps-end">
+        <Ending
+          line="Still building."
+          result="New modules ship every quarter, and the system built in month one is what lets one designer keep pace with them."
+          screens={['/journey/jr-portal.jpg', '/dci-form-steps.png', '/services-performance.png', '/dci-form-simple.png', '/services-overview.png', '/services-subscription.png', '/services-invoices.png', '/journey/jr-portal.jpg', '/dci-form-steps.png']}
+        />
+      </section>
+
+      <CaseNav onPrev={onPrev} onNext={onNext} idx={idx} total={total} />
     </div>
   );
 }
