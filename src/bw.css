@@ -160,3 +160,46 @@ html.bw img[src*="logo"], html.bw img[src$="mark.svg"] { filter: grayscale(1) co
 
 /* oversized background words sit behind content: keep them faint */
 html.bw body .ab-mix-word span, html.bw body .cross-word span { -webkit-text-stroke: 0; color: #F2F2F4; -webkit-text-fill-color: #F2F2F4; }
+
+/* ---------- case studies: use the page, quieter chapter index ---------- */
+.cs-page .inv-wrap { max-width: 1240px; }
+/* blocks that were sized for the old narrow overlay get room to breathe */
+.cs-page .aud-stage .aud { width: min(100%, 880px); font-size: 17px; }
+.cs-page .aud-stage .aud-r { padding: 16px 24px; }
+.cs-page .aud-lead { font-size: 15px; }
+.cs-page .aud-insight, .cs-page .aud-next { font-size: 19px; max-width: 70ch; }
+html.bw .expl-rail { flex-basis: 132px; }
+html.bw .expl-rail-ch { font-size: 12px; color: #AEAEB2; margin-bottom: 16px; }
+html.bw body .expl-rail-stop { font-size: 13px; font-weight: 400; padding-bottom: 16px; padding-left: 22px; color: #C7C7CC; }
+html.bw body .expl-rail-stop.done { color: #8E8E93; }
+html.bw body .expl-rail-stop.on { color: #1D1D1F; font-weight: 600; }
+html.bw body .expl-rail-stop.on span { background: none; color: #1D1D1F; padding: 0; margin: 0; border-radius: 0; }
+html.bw body .expl-rail-stop i { width: 7px; height: 7px; top: 4px; left: 1px; border-width: 1px; box-shadow: none; animation: none; }
+html.bw body .expl-rail-stop i::after { display: none; }
+html.bw body .expl-rail-stop.done i, html.bw body .expl-rail-stop.on i { background: #1D1D1F; border-color: #1D1D1F; }
+html.bw body .expl-rail-stop:not(:last-child)::after { left: 4px; top: 12px; background: #E5E5EA; }
+html.bw body .expl-rail-stop.done:not(:last-child)::after { background: #8E8E93; }
+
+/* the Polarin logo is white artwork made for a dark page: draw it solid black */
+html.bw body .cp-logo, html.bw body .land-polarin img { filter: brightness(0); box-shadow: none; background: none; padding: 0; }
+
+/* case studies on wide screens: a larger type scale so the content, not the
+   white space, fills the page */
+@media (min-width: 1100px) {
+  .cs-page {
+    --t-section: clamp(36px, 4vw, 60px);
+    --t-lead: clamp(28px, 3vw, 46px);
+    --t-sub: clamp(24px, 2.4vw, 34px);
+    --t-lede: 21px;
+    --t-body: 19px;
+    --t-body-sm: 17px;
+    --t-body-xs: 16px;
+    --t-card: 21px;
+    --t-card-sm: 18px;
+    --t-stat: clamp(34px, 3.4vw, 50px);
+    --t-eyebrow: 14px;
+    --t-meta: 13px;
+    --t-micro: 12px;
+  }
+}
+.cs-page .aud-act { width: 100%; max-width: 900px; }

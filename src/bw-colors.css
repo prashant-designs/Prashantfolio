@@ -171,7 +171,7 @@ html.bw .expl-rail-stop { text-transform: none; letter-spacing: 0; }
 html.bw .expl-rail-stop::first-letter { text-transform: uppercase; }
 html.bw .expl-rail-stop.done i { background: #848484; border-color: #848484; }
 html.bw .expl-rail-stop.done:not(:last-child)::after { background: #848484; }
-html.bw .expl-rail-stop.on i { background: #848484; border-color: #848484; box-shadow: 0 0 10px rgba(132, 132, 132, 0.6); animation: raildotpulse-bw 1.6s ease-in-out infinite; }
+html.bw .expl-rail-stop.on i { background: #848484; border-color: #848484; box-shadow: none; animation: raildotpulse-bw 1.6s ease-in-out infinite; }
 html.bw .expl-rail-stop.on i::after { background: conic-gradient(from 0deg, rgba(132, 132, 132, 0) 0deg, rgba(132, 132, 132, 0) 250deg, rgba(132, 132, 132, 0.85) 330deg, #D2D2D2 360deg); }
 html.bw .expl-wire-n { fill: #0D0D0D; }
 html.bw .expl-legend span { background: #AAAAAA; color: #0D0D0D; }
@@ -190,7 +190,7 @@ html.bw .land-lead { text-transform: none; letter-spacing: 0; }
 html.bw .land-lead::first-letter { text-transform: uppercase; }
 html.bw .land-axis-y, html.bw .land-axis-x { text-transform: none; letter-spacing: 0; }
 html.bw .land-axis-y::first-letter, html.bw .land-axis-x::first-letter { text-transform: uppercase; }
-html.bw .land-polarin img { box-shadow: 0 0 0 3px rgba(132, 132, 132, 0.35), 0 0 22px rgba(132, 132, 132, 0.55); }
+html.bw .land-polarin img { box-shadow: none; }
 html.bw .land-polarin span { color: #606060; background: rgba(132, 132, 132, 0.14); border-color: rgba(132, 132, 132, 0.45); }
 html.bw .apr-eyebrow { text-transform: none; letter-spacing: 0; }
 html.bw .apr-eyebrow::first-letter { text-transform: uppercase; }
@@ -202,7 +202,7 @@ html.bw .apr-stages button:hover, html.bw .apr-stages button:focus-visible { bor
 html.bw .ia-group li::before { background: #848484; }
 html.bw .eff-axis-y, html.bw .eff-axis-x { text-transform: none; letter-spacing: 0; }
 html.bw .eff-axis-y::first-letter, html.bw .eff-axis-x::first-letter { text-transform: uppercase; }
-html.bw .eff-dot.first i { box-shadow: 0 0 10px rgba(217, 217, 217, 0.3); }
+html.bw .eff-dot.first i { box-shadow: none; }
 html.bw .eff-pop-w { text-transform: none; letter-spacing: 0; color: #606060; }
 html.bw .eff-pop-w::first-letter { text-transform: uppercase; }
 html.bw .eff-first-lead { text-transform: none; letter-spacing: 0; }
@@ -218,7 +218,7 @@ html.bw .apr-stages button:hover, html.bw .apr-stages button:focus-visible { bor
 html.bw .ia-group li::before { background: #848484; }
 html.bw .eff-axis-y, html.bw .eff-axis-x { text-transform: none; letter-spacing: 0; }
 html.bw .eff-axis-y::first-letter, html.bw .eff-axis-x::first-letter { text-transform: uppercase; }
-html.bw .eff-dot.first i { box-shadow: 0 0 10px rgba(217, 217, 217, 0.3); }
+html.bw .eff-dot.first i { box-shadow: none; }
 html.bw .eff-pop-w { text-transform: none; letter-spacing: 0; color: #606060; }
 html.bw .eff-pop-w::first-letter { text-transform: uppercase; }
 html.bw .eff-first-lead { text-transform: none; letter-spacing: 0; }
@@ -234,7 +234,7 @@ html.bw .apr-stages button:hover, html.bw .apr-stages button:focus-visible { bor
 html.bw .ia-group li::before { background: #848484; }
 html.bw .eff-axis-y, html.bw .eff-axis-x { text-transform: none; letter-spacing: 0; }
 html.bw .eff-axis-y::first-letter, html.bw .eff-axis-x::first-letter { text-transform: uppercase; }
-html.bw .eff-dot.first i { box-shadow: 0 0 10px rgba(217, 217, 217, 0.3); }
+html.bw .eff-dot.first i { box-shadow: none; }
 html.bw .eff-pop-w { text-transform: none; letter-spacing: 0; color: #606060; }
 html.bw .eff-pop-w::first-letter { text-transform: uppercase; }
 html.bw .eff-first-lead { text-transform: none; letter-spacing: 0; }
@@ -250,7 +250,7 @@ html.bw .apr-stages button:hover, html.bw .apr-stages button:focus-visible { bor
 html.bw .ia-group li::before { background: #848484; }
 html.bw .eff-axis-y, html.bw .eff-axis-x { text-transform: none; letter-spacing: 0; }
 html.bw .eff-axis-y::first-letter, html.bw .eff-axis-x::first-letter { text-transform: uppercase; }
-html.bw .eff-dot.first i { box-shadow: 0 0 10px rgba(217, 217, 217, 0.3); }
+html.bw .eff-dot.first i { box-shadow: none; }
 html.bw .eff-pop-w { text-transform: none; letter-spacing: 0; color: #606060; }
 html.bw .eff-pop-w::first-letter { text-transform: uppercase; }
 html.bw .eff-first-lead { text-transform: none; letter-spacing: 0; }
@@ -266,7 +266,7 @@ html.bw .apr-stages button:hover, html.bw .apr-stages button:focus-visible { bor
 html.bw .ia-group li::before { background: #848484; }
 html.bw .eff-axis-y, html.bw .eff-axis-x { text-transform: none; letter-spacing: 0; }
 html.bw .eff-axis-y::first-letter, html.bw .eff-axis-x::first-letter { text-transform: uppercase; }
-html.bw .eff-dot.first i { box-shadow: 0 0 10px rgba(217, 217, 217, 0.3); }
+html.bw .eff-dot.first i { box-shadow: none; }
 html.bw .eff-pop-w { text-transform: none; letter-spacing: 0; color: #606060; }
 html.bw .eff-pop-w::first-letter { text-transform: uppercase; }
 html.bw .eff-first-lead { text-transform: none; letter-spacing: 0; }
@@ -372,7 +372,7 @@ html.bw .gax-eyebrow { text-transform: none; letter-spacing: 0; }
 html.bw .gax-eyebrow::first-letter { text-transform: uppercase; }
 html.bw .gax-path li.done::before, html.bw .gax-path li.now::before { background: #848484; }
 html.bw .gax-path .done i { border-color: #848484; background: #848484; }
-html.bw .gax-path .now i { border-color: #B3B3B3; box-shadow: 0 0 0 6px rgba(179, 179, 179, 0.14); animation: gaxPulse-bw 2.2s ease-in-out infinite; }
+html.bw .gax-path .now i { border-color: #B3B3B3; box-shadow: none; animation: gaxPulse-bw 2.2s ease-in-out infinite; }
 html.bw .gax-path .now i::after { background: #B3B3B3; }
 html.bw .gax-path li > span { text-transform: none; letter-spacing: 0; }
 html.bw .gax-path li > span::first-letter { text-transform: uppercase; }
@@ -430,7 +430,7 @@ html.bw .pp-meta span::first-letter { text-transform: uppercase; }
 html.bw .pp-h em { color: #606060; }
 html.bw .pp-stats span { text-transform: none; letter-spacing: 0; }
 html.bw .pp-stats span::first-letter { text-transform: uppercase; }
-html.bw .pp-pipe li.me::before { border-color: #656565; background: #656565; box-shadow: 0 0 0 5px rgba(101, 101, 101, 0.16); }
+html.bw .pp-pipe li.me::before { border-color: #656565; background: #656565; box-shadow: none; }
 html.bw .pp-pipe .me b { color: #606060; }
 html.bw .pp-stack span { text-transform: none; letter-spacing: 0; }
 html.bw .pp-stack span::first-letter { text-transform: uppercase; }

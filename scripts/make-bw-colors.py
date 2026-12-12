@@ -58,6 +58,9 @@ def rules_out(rules, indent=''):
                 if d.type != 'declaration' or d.name.startswith('--doc-'): continue
                 val = tinycss2.serialize(d.value).strip()
                 new, ch = convert(val, text=d.name.startswith('--') or d.name in ('color', '-webkit-text-fill-color', 'caret-color'))
+                # coloured glows (shadows with no offset) are dropped, not greyed
+                if ch and d.name == 'box-shadow' and all(re.match(r'\s*(inset\s+)?0(px)?\s+0(px)?\s', part) for part in new.split('),') if part.strip()):
+                    new = 'none'
                 if ch:
                     body.append(f'{d.name}: {new}{" !important" if d.important else ""};')
                 if ANIM and d.name in ('animation', 'animation-name') and ANIM.search(val):
