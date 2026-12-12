@@ -14,8 +14,8 @@ const study = caseHref;
 function Pills({ used }) {
   return (
     <div className="st-pills">
-      {SKILLS.map((s) => (
-        <span key={s} className={`st-pill ${used.includes(s) ? 'on' : ''}`}>{s}</span>
+      {SKILLS.filter((s) => used.includes(s)).map((s) => (
+        <span key={s} className="st-pill on">{s}</span>
       ))}
     </div>
   );
@@ -128,7 +128,10 @@ export default function Studio() {
         {/* ---------- hero ---------- */}
         <div className="st-t f c4 st-hero-photo">
           <figure className="st-quote">
+            <span className="qm" aria-hidden="true">&ldquo;</span>
+            <figcaption className="st-quote-label">Something I hold on to</figcaption>
             <blockquote className="st-quote-text">The interface is never the product. The decision behind it is.</blockquote>
+            <span className="qm" aria-hidden="true">&rdquo;</span>
           </figure>
           <div className="halo" aria-hidden="true"></div>
           <img src="/portrait-bw.png" alt="Prashant Kumar" />
