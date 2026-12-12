@@ -192,9 +192,9 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
 
         <div className="dps-showcase">
           <Screen src="/kb/kb-article.jpg" alt="An article page with read time, a type chip, an on-this-page rail and a tip callout">
-            <Note x="-22%" y="4%" point="right" w={160}>read time and a type chip</Note>
+            <Note x="101%" y="30%" point="left" w={160}>read time and a type chip</Note>
             <Note x="101%" y="6%" point="left" w={160}>on this page</Note>
-            <Note x="-22%" y="70%" point="right" w={160}>a tip callout the old wiki couldn’t hold</Note>
+            <Note x="101%" y="70%" point="left" w={160}>a tip callout the old wiki couldn’t hold</Note>
           </Screen>
           <p className="dps-caption">Because a page knows what type it is, it can be filtered, cross-linked and reused, not just read.</p>
         </div>
@@ -208,7 +208,7 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
 
         <div className="dps-showcase">
           <Screen src="/kb/kb-release.jpg" alt="Release notes filtered by year and month, grouped into new features, improvements and fixes">
-            <Note x="-22%" y="4%" point="right" w={160}>filter by year and month</Note>
+            <Note x="101%" y="4%" point="left" w={160}>filter by year and month</Note>
             <Note x="101%" y="44%" point="left" w={170}>features, improvements, fixes, each counted</Note>
           </Screen>
           <p className="dps-caption">Release notes became a type, not a page. The Jira work later writes into this exact shape.</p>
@@ -239,7 +239,7 @@ export default function KnowledgeBaseCaseStudy({ onPrev, onNext, idx, total }) {
 
         <div className="dps-showcase">
           <Screen src="/kb/kb-menu.jpg" alt="The Copy page menu: copy as markdown, view as markdown, download PDF, open in ChatGPT, Claude, Gemini or Perplexity">
-            <Note x="-22%" y="14%" point="right" w={160}>every route out of the page, in one menu</Note>
+            <Note x="101%" y="14%" point="left" w={160}>every route out of the page, in one menu</Note>
           </Screen>
         </div>
 

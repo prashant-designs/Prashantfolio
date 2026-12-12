@@ -343,4 +343,14 @@
 /* customer portal: the three service tabs, one per row; the live design system */
 .dps-tabs > .dps-page + .dps-page { margin-top: 112px; }
 .dps-tabs .dps-page { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-.dps-ds { margin-left: calc(clamp(24px, 5vw, 64px) * -1); margin-right: calc(clamp(24px, 5vw, 64px) * -1); }
+.dps-ds { margin: 0; }
+
+/* one left edge for everything on a story page: screens no longer centre
+   themselves; handwritten notes sit in the space to their right */
+.dps-showcase { margin-left: 0 !important; margin-right: 0 !important; width: min(76%, 860px); }
+.dps-video { margin-left: 0; margin-right: 0; }
+.dps-cycle { margin-left: 0; margin-right: 0; }
+.dps-quote-card, .dps-questions, .dps-ia, .dps-rewrite, .dps-phases { margin-left: 0; }
+@media (max-width: 1100px) { .dps-showcase { width: 100%; } }
+.dps-end { text-align: left; }
+.dps-script, .dps-result { margin-left: 0 !important; margin-right: 0 !important; }

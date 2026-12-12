@@ -177,13 +177,13 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <div className="dps-showcase">
           <Screen src="/dp/dp-welcome.jpg" alt="The welcome page: get access, authenticate, call the APIs">
             <Note x="101%" y="1%" point="left" w={170}>the search counts what it covers, so you can size the job</Note>
-            <Note x="-22%" y="52%" point="right" w={170}>three steps, in the order you’ll do them</Note>
+            <Note x="101%" y="52%" point="left" w={170}>three steps, in the order you’ll do them</Note>
           </Screen>
         </div>
 
         <div className="dps-showcase">
           <Screen src="/dp/dp-access.jpg" alt="Getting Access: five numbered steps ending in a first API call in under thirty minutes">
-            <Note x="-22%" y="70%" point="right" w={170}>zero to first call in under 30 minutes</Note>
+            <Note x="101%" y="70%" point="left" w={170}>zero to first call in under 30 minutes</Note>
             <Note x="101%" y="20%" point="left" w={170}>register, KYC, activation, email, UAT</Note>
           </Screen>
           <p className="dps-caption">The faster someone reaches a working call, the less likely the integration stalls in procurement.</p>
@@ -224,7 +224,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
 
         <div className="dps-showcase">
           <Screen src="/dp/dp-alerts.jpg" alt="API alerts with a suspended endpoint and a deprecation notice, each with a required action and deadline">
-            <Note x="-22%" y="62%" point="right" w={170}>every alert says what to do, and by when</Note>
+            <Note x="101%" y="62%" point="left" w={170}>every alert says what to do, and by when</Note>
           </Screen>
           <p className="dps-caption">Once a customer automates against you, a silent change is an outage in their tooling. Breaking changes get their own page.</p>
         </div>

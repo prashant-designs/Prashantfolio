@@ -532,7 +532,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <div className="dps-showcase">
           <Screen src="/dci-form-simple.png" alt="Port selection showing a real vendor, location and live availability for both ends">
             <Note x="101%" y="14%" point="left" w={160}>pick an existing port, or create a new one right here</Note>
-            <Note x="-22%" y="50%" point="right" w={160}>one decision at a time</Note>
+            <Note x="101%" y="50%" point="left" w={160}>one decision at a time</Note>
           </Screen>
         </div>
 
