@@ -1,6 +1,6 @@
 import { useEffect, useId } from 'react';
 import './studio.css';
-import { caseHref, REQUEST_ACCESS } from '../cases';
+import { caseHref, requestAccess } from '../cases';
 
 /* The black-and-white home page (redesign, Dec 2026).
    One page, built as a mosaic of tiles. It renders on its own, without the
@@ -284,13 +284,13 @@ export default function Studio() {
         </div>
 
         {/* Developer Portal */}
-        <div className="st-t c4 st-trio st-hov" onClick={go(REQUEST_ACCESS)}>
+        <div className="st-t c4 st-trio st-hov" onClick={go(requestAccess('Developer Portal'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Live with customers</div>
             <h3 className="st-h3" style={{ marginTop: 6 }}>Developer Portal</h3>
             <p className="st-sub" style={{ marginTop: 10 }}>Our API, turned into a product.</p>
             <Pills used={['Design', 'Define', 'Build']} />
-            <div className="cta"><a href={REQUEST_ACCESS} className="st-btn"><svg width="12" height="13" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ marginRight: 8, verticalAlign: -1 }}><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>Request access</a></div>
+            <div className="cta"><a href={requestAccess('Developer Portal')} className="st-btn"><svg width="12" height="13" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ marginRight: 8, verticalAlign: -1 }}><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>Request access</a></div>
           </div>
           <Scene shape="arcs" src="/thumbs/devportal.webp" alt="Polarin API developer portal" />
         </div>
@@ -308,13 +308,13 @@ export default function Studio() {
         </div>
 
         {/* AI Assistance */}
-        <div className="st-t c4 st-trio st-hov" onClick={go(study('Polarin AI Assistance'))}>
+        <div className="st-t c4 st-trio st-hov" onClick={go(requestAccess('Polarin AI Assistance'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>In build</div>
             <h3 className="st-h3" style={{ marginTop: 6 }}>Polarin AI Assistance</h3>
             <p className="st-sub" style={{ marginTop: 10 }}>Answers with evidence, not guesses.</p>
             <Pills used={['Design', 'Define', 'Prototype']} />
-            <div className="cta"><a href={study('Polarin AI Assistance')} className="st-btn">View case study</a></div>
+            <div className="cta"><a href={requestAccess('Polarin AI Assistance')} className="st-btn"><svg width="12" height="13" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ marginRight: 8, verticalAlign: -1 }}><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>Request access</a></div>
           </div>
           <Scene shape="dots" src="/thumbs/ai.webp" alt="Polarin AI assistant answering an SLA question" />
         </div>

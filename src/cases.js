@@ -5,10 +5,11 @@ export const CASES = [
   { slug: 'invoice', name: 'Invoice Design' },
   { slug: 'developer-portal', name: 'Developer Portal', locked: true },
   { slug: 'knowledge-base', name: 'Knowledge Base' },
-  { slug: 'ai-assistance', name: 'Polarin AI Assistance' },
+  { slug: 'ai-assistance', name: 'Polarin AI Assistance', locked: true },
 ];
 // shared on request: the link opens an email instead of the study
-export const REQUEST_ACCESS = 'mailto:prashant.kumar3058@gmail.com?subject=Developer%20Portal%20case%20study&body=Hi%20Prashant%2C%20I%27d%20like%20to%20read%20the%20Developer%20Portal%20case%20study.';
+export const requestAccess = (name) =>
+  `mailto:prashant.kumar3058@gmail.com?subject=${encodeURIComponent(`${name} case study`)}&body=${encodeURIComponent(`Hi Prashant, I'd like to read the ${name} case study.`)}`;
 
 export const caseSlug = (name) => CASES.find((c) => c.name === name)?.slug;
 export const caseHref = (name) => {
