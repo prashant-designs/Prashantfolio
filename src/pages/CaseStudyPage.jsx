@@ -5,6 +5,7 @@ import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
 import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
 import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
 import { CASES, requestAccess } from '../cases';
+import IMG_SIZES from '../img-sizes.json';
 
 /* A case study as a full page, with a back button.
 
@@ -46,6 +47,44 @@ export default function CaseStudyPage() {
     panelRef.current?.scrollTo(0, 0);
     if (idx >= 0) document.title = `${CASES[idx].name} | Prashant Kumar`;
     return () => { document.title = 'Prashant Kumar'; };
+  }, [idx]);
+
+  // Images that haven't arrived yet get their real shape (from img-sizes.json)
+  // and a shimmer, so they never show as a thin line and the page doesn't jump
+  // when they land. Watches the whole case study, including scenes that mount
+  // their images later as you scroll.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+    const prep = (img) => {
+      if (img.dataset.ld || img.closest('.media-ld')) return;
+      img.dataset.ld = '1';
+      if (img.complete && img.naturalWidth) return;
+      let path = '';
+      try { path = decodeURI(new URL(img.src, window.location.href).pathname); } catch { /* keep empty */ }
+      const size = IMG_SIZES[path];
+      if (size && !img.getAttribute('width') && !img.getAttribute('height')) {
+        img.setAttribute('width', size[0]);
+        img.setAttribute('height', size[1]);
+      }
+      img.classList.add('img-wait');
+      const done = () => img.classList.remove('img-wait');
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    };
+    const scan = (root) => {
+      if (root.tagName === 'IMG') prep(root);
+      root.querySelectorAll?.('img').forEach(prep);
+    };
+    scan(panel);
+    const mo = new MutationObserver((list) => {
+      list.forEach((m) => {
+        if (m.type === 'attributes') { m.target.removeAttribute('data-ld'); prep(m.target); }
+        else m.addedNodes.forEach((n) => n.nodeType === 1 && scan(n));
+      });
+    });
+    mo.observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+    return () => mo.disconnect();
   }, [idx]);
 
   // back: to the home page, where every case study is linked

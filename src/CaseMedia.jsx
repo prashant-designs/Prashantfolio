@@ -22,12 +22,13 @@
    an icon set - each case study passes its own glyph. */
 
 import { useState } from 'react';
+import IMG_SIZES from './img-sizes.json';
 
-function Frame({ variant, eyebrow, note, icon, loading, children }) {
+function Frame({ variant, eyebrow, note, icon, loading, ratio, children }) {
   return (
     <div className={`kbm kbm-${variant}`}>
       {eyebrow ? <span className="kbs-eyebrow">{eyebrow}</span> : null}
-      <figure className={`kbm-frame media-ld${loading ? ' is-loading' : ''}`}>
+      <figure className={`kbm-frame media-ld${loading ? ' is-loading' : ''}`} style={loading && ratio ? { aspectRatio: ratio } : undefined}>
         {children}
         {note ? (
           <figcaption className={`kbm-note${icon ? '' : ' kbm-note-plain'}`}>
@@ -47,9 +48,10 @@ function Frame({ variant, eyebrow, note, icon, loading, children }) {
    (media-ld in bw.css) instead of an empty dark box. */
 export function Shot({ src, alt, eyebrow, note, icon, variant = 'beat', className = '' }) {
   const [done, setDone] = useState(false);
+  const size = IMG_SIZES[src];
   return (
     <div className={`${variant === 'beat' ? 'kbs-wide ' : ''}${className}`.trim() || undefined}>
-      <Frame variant={variant} eyebrow={eyebrow} note={note} icon={icon} loading={!done}>
+      <Frame variant={variant} eyebrow={eyebrow} note={note} icon={icon} loading={!done} ratio={size ? `${size[0]} / ${size[1]}` : undefined}>
         <img src={src} alt={alt} loading="lazy" onLoad={() => setDone(true)} onError={() => setDone(true)} />
       </Frame>
     </div>

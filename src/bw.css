@@ -244,3 +244,7 @@ html.bw .expl-video { background: #F5F5F7; }
 @keyframes media-shimmer { to { background-position: -220% 0; } }
 @keyframes media-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .media-ld.is-loading { animation: none; } .media-ld.is-loading::after { animation-duration: 2.4s; } }
+
+/* images still on their way (see CaseStudyPage): real shape, soft shimmer */
+img.img-wait { background: linear-gradient(100deg, #F5F5F7 30%, #ECECEF 50%, #F5F5F7 70%) 0 0 / 220% 100%; animation: media-shimmer 1.4s linear infinite; border-radius: 12px; min-height: 48px; min-width: 48px; }
+@media (prefers-reduced-motion: reduce) { img.img-wait { animation: none; } }
