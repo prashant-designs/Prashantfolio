@@ -46,7 +46,7 @@ function Shape({ kind }) {
     <circle key={i} cx={cx} cy={cy} r={from + i * step} />
   ));
   return (
-    <svg className="st-shape" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className="st-shape" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
       <defs>
         <radialGradient id={`g${id}`} cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="var(--glow)" stopOpacity="1" />
@@ -60,7 +60,7 @@ function Shape({ kind }) {
         <filter id={`n${id}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.07 0" /></filter>
       </defs>
       <ellipse cx="380" cy="260" rx="300" ry="220" fill={`url(#g${id})`} />
-      <g mask={`url(#m${id})`} fill="none" stroke="var(--line)" strokeWidth="1">
+      <g fill="none" stroke="var(--line)" strokeWidth="1">
         {kind === 'rings' && <>{ring(420, 260, 40, 420, 22)}<circle cx="420" cy="260" r="10" fill="var(--line)" /></>}
         {kind === 'sun' && <>{ring(300, 230, 150, 420, 16)}<circle cx="300" cy="230" r="150" fill="var(--disc)" stroke="none" /></>}
         {kind === 'arcs' && Array.from({ length: 18 }, (_, i) => (
@@ -74,15 +74,16 @@ function Shape({ kind }) {
         })}
         {kind === 'orbit' && <>{[0, 1, 2, 3, 4, 5].map((i) => <ellipse key={i} cx="320" cy="240" rx={120 + i * 46} ry={50 + i * 20} transform="rotate(-14 320 240)" />)}<circle cx="536" cy="168" r="12" fill="var(--line)" stroke="none" /><circle cx="150" cy="300" r="6" fill="var(--line)" stroke="none" /></>}
       </g>
-      <rect width="600" height="400" filter={`url(#n${id})`} mask={`url(#m${id})`} />
+      <rect width="600" height="400" filter={`url(#n${id})`} />
     </svg>
   );
 }
 
 function Scene({ src, alt, shape, wide, paper }) {
   return (
+    <>
+    <Shape kind={shape} />
     <div className={`st-scene ${wide ? 'wide' : ''} ${paper ? 'paper' : ''}`}>
-      <Shape kind={shape} />
       {paper ? (
         <img className="st-paper" src={src} alt={alt} loading="lazy" />
       ) : (
@@ -92,6 +93,7 @@ function Scene({ src, alt, shape, wide, paper }) {
         </div>
       )}
     </div>
+    </>
   );
 }
 
