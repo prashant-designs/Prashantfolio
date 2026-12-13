@@ -1,3 +1,4 @@
+import RoleCycler from './RoleCycler';
 import { useEffect, useId } from 'react';
 import './studio.css';
 import { caseHref, requestAccess } from '../cases';
@@ -148,8 +149,8 @@ export default function Studio() {
         </div>
         <section className="st-t c8 st-hero">
           <div className="st-eyebrow st-in" style={{ animationDelay: '.1s' }}>Lightstorm, Gurugram</div>
-          <h1 className="st-display st-in" style={{ marginTop: 18, animationDelay: '.2s' }}>Product designer.</h1>
-          <p className="st-in" style={{ marginTop: 8, fontSize: 'clamp(32px, 3.6vw, 52px)', lineHeight: 1.05, fontWeight: 600, letterSpacing: '-0.035em', color: '#AEAEB2', animationDelay: '.35s' }}>Who also specs, prototypes and ships.</p>
+          <RoleCycler className="st-in" style={{ marginTop: 18, animationDelay: '.2s' }} />
+          <p className="st-in" style={{ marginTop: 8, fontSize: 'clamp(32px, 3.6vw, 52px)', lineHeight: 1.05, fontWeight: 600, letterSpacing: '-0.035em', color: '#AEAEB2', animationDelay: '.35s' }}>All three, every day, at Lightstorm.</p>
           <p className="st-in" style={{ marginTop: 36, fontSize: 19, lineHeight: 1.5, color: '#6E6E73', maxWidth: '28em', animationDelay: '.5s' }}>Four years on Polarin, from its first screen to its roadmap.</p>
           <div className="st-in" style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 40, animationDelay: '.65s' }}>
             <Jump to="work" className="st-btn dark">See the work</Jump>

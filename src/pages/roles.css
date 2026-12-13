@@ -1,0 +1,74 @@
+/* RoleCycler: the hero headline, three roles on a loop (see the component).
+   Timeline per role is 5.2s: enter, play, hold, leave. */
+
+.st-display.rc { position: relative; font-size: clamp(44px, 5.1vw, 80px); }
+.rc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rc-stage { position: relative; display: block; height: 1.95em; }
+.rc-role { position: absolute; left: 0; top: .8em; display: inline-block; white-space: nowrap; animation: rc-leave .45s 4.75s cubic-bezier(.4, 0, 1, 1) forwards; }
+.rc-word { position: relative; display: inline-block; }
+@keyframes rc-leave { to { opacity: 0; transform: translateY(-.18em); filter: blur(4px); } }
+
+/* progress dots under the headline */
+.rc-dots { display: flex; gap: 6px; margin-top: 26px; }
+.rc-dots i { width: 6px; height: 6px; border-radius: 3px; background: #D2D2D7; transition: width .4s, background .4s; }
+.rc-dots i.on { width: 22px; background: #1D1D1F; }
+
+/* ---------- designer ---------- */
+.rc-designer { --sel: #0D99FF; }
+.rc-designer .rc-word { color: transparent; -webkit-text-stroke: 1.5px #1D1D1F; animation: rc-fill .5s 1.5s ease forwards, rc-in .5s ease both; }
+@keyframes rc-fill { to { color: #1D1D1F; -webkit-text-stroke-color: transparent; } }
+@keyframes rc-in { from { opacity: 0; transform: translateY(.12em); } }
+.rc-frame { position: absolute; inset: -.06em -.14em -.02em -.12em; border: 1.5px solid var(--sel); clip-path: inset(0 100% 100% 0); animation: rc-draw .6s .55s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes rc-draw { 60% { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.rc-h { position: absolute; width: 9px; height: 9px; background: #fff; border: 1.5px solid var(--sel); transform: scale(0); animation: rc-pop .25s 1.15s ease forwards; }
+.rc-h.tl { left: calc(-.12em - 5px); top: calc(-.06em - 5px); }
+.rc-h.tr { right: calc(-.14em - 5px); top: calc(-.06em - 5px); }
+.rc-h.bl { left: calc(-.12em - 5px); bottom: calc(-.02em - 5px); }
+.rc-h.br { right: calc(-.14em - 5px); bottom: calc(-.02em - 5px); }
+@keyframes rc-pop { to { transform: scale(1); } }
+.rc-size { position: absolute; left: 50%; bottom: -.02em; transform: translate(-50%, calc(100% + 10px)) scale(.8); padding: 3px 7px; border-radius: 4px; background: var(--sel); color: #fff; font: 600 12px/1.2 'Inter Tight', system-ui, sans-serif; letter-spacing: 0; opacity: 0; animation: rc-label .3s 1.3s ease forwards; }
+@keyframes rc-label { to { opacity: 1; transform: translate(-50%, calc(100% + 10px)) scale(1); } }
+.rc-cursor { position: absolute; right: -2.4em; bottom: -1.2em; opacity: 0; animation: rc-move 1.5s .15s cubic-bezier(.3, 0, .2, 1) forwards; }
+@keyframes rc-move {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  70% { transform: translate(-2.1em, -.95em); }
+  80% { transform: translate(-2.1em, -.95em) scale(.86); }
+  90%, 100% { opacity: 1; transform: translate(-2.1em, -.95em) scale(1); }
+}
+
+/* ---------- manager ---------- */
+.rc-manager .rc-word { animation: rc-in .5s ease both; }
+.rc-status { position: absolute; left: 0; bottom: calc(100% + 10px); height: 26px; font: 600 13px/26px 'Inter Tight', system-ui, sans-serif; letter-spacing: 0; }
+.rc-status span { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 0 12px 0 24px; border-radius: 13px; opacity: 0; }
+.rc-status span::before { content: ''; position: absolute; left: 10px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.rc-status .s1 { background: #F2F2F5; color: #6E6E73; animation: rc-st 1s .3s both; }
+.rc-status .s2 { background: #F2F2F5; color: #1D1D1F; animation: rc-st 1s 1.3s both; }
+.rc-status .s3 { background: #E8F3EC; color: #2B7A52; animation: rc-st-last .3s 2.6s both; }
+@keyframes rc-st { 0% { opacity: 0; transform: translateY(6px); } 20%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes rc-st-last { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rc-progress { position: absolute; left: 0; right: .2em; bottom: -.16em; height: 5px; border-radius: 3px; background: #E5E5EA; overflow: hidden; }
+.rc-progress span { display: block; height: 100%; width: 0; background: #1D1D1F; border-radius: 3px; animation: rc-bar 2.3s .4s cubic-bezier(.5, 0, .3, 1) forwards, rc-bar-done .3s 2.6s forwards; }
+@keyframes rc-bar { 30% { width: 34%; } 55% { width: 58%; } to { width: 100%; } }
+@keyframes rc-bar-done { to { background: #2B7A52; } }
+
+/* ---------- frontend ---------- */
+.rc-code { position: absolute; left: 0; top: .3em; display: inline-flex; align-items: center; font: 500 .4em/1 'JetBrains Mono', ui-monospace, Menlo, monospace; letter-spacing: 0; color: #6E6E73; animation: rc-code-out .4s 2.05s ease forwards; }
+.rc-typed { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: rc-type 1.5s .2s steps(var(--n)) forwards; }
+@keyframes rc-type { to { width: calc(var(--n) * 1ch); } }
+.rc-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; background: #1D1D1F; animation: rc-blink .9s steps(1) infinite; }
+@keyframes rc-blink { 50% { opacity: 0; } }
+@keyframes rc-code-out { to { opacity: 0; transform: translateY(-.5em); } }
+.rc-frontend .rc-word { opacity: 0; animation: rc-render .55s 2.2s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes rc-render { from { opacity: 0; filter: blur(10px); transform: translateY(.1em); letter-spacing: -0.01em; } to { opacity: 1; filter: none; transform: none; } }
+
+/* reduced motion: the three roles, listed */
+.st-display.rc-static { font-size: clamp(40px, 4.4vw, 68px); }
+
+@media (max-width: 900px) {
+  .st-display.rc { font-size: min(64px, 9.2vw); }
+}
+@media (max-width: 600px) {
+  .rc-status { transform: scale(.85); transform-origin: left center; }
+  .rc-cursor { display: none; }
+}
