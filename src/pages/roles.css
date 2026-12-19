@@ -65,8 +65,13 @@
 /* reduced motion: the three roles, listed */
 .st-display.rc-static { font-size: clamp(40px, 4.4vw, 68px); }
 
+/* under the hero headline: the roles are the how, so they sit a size down */
+.st-display.rc.rc-sub { font-size: clamp(34px, 3.8vw, 56px); }
+.st-display.rc-static.rc-sub { font-size: clamp(28px, 3vw, 44px); color: #1D1D1F; }
+
 @media (max-width: 900px) {
   .st-display.rc { font-size: min(64px, 9.2vw); }
+  .st-display.rc.rc-sub { font-size: min(48px, 8.6vw); }
 }
 @media (max-width: 600px) {
   .rc-status { transform: scale(.85); transform-origin: left center; }

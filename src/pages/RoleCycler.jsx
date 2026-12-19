@@ -8,7 +8,8 @@ import './roles.css';
      manager   - a status pill moves To do > In progress > Shipped while a
                  progress line fills under the words
      frontend  - the words are typed as code, then render as the headline
-   Each role plays for PLAY ms and the loop never stops. Screen readers get
+   Each role plays for PLAY ms and the loop never stops. It renders as an h1
+   by default; pass `as` to use it under another headline. Screen readers get
    one plain sentence; with reduced motion the roles are simply listed. */
 
 const ROLES = ['designer', 'manager', 'frontend'];
@@ -66,7 +67,7 @@ function Frontend() {
 
 const VIEWS = { designer: Designer, manager: Manager, frontend: Frontend };
 
-export default function RoleCycler({ className = '', style }) {
+export default function RoleCycler({ as: Tag = 'h1', className = '', style }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reduced) return undefined;
@@ -76,15 +77,15 @@ export default function RoleCycler({ className = '', style }) {
 
   if (reduced) {
     return (
-      <h1 className={`st-display rc-static ${className}`} style={style}>
+      <Tag className={`st-display rc-static ${className}`} style={style}>
         Product designer.<br />Product manager.<br />Frontend developer.
-      </h1>
+      </Tag>
     );
   }
 
   const View = VIEWS[ROLES[i]];
   return (
-    <h1 className={`st-display rc ${className}`} style={style}>
+    <Tag className={`st-display rc ${className}`} style={style}>
       <span className="rc-sr">Product designer, product manager and frontend developer.</span>
       <span className="rc-stage" aria-hidden="true">
         <View key={i} />
@@ -92,6 +93,6 @@ export default function RoleCycler({ className = '', style }) {
       <span className="rc-dots" aria-hidden="true">
         {ROLES.map((r, n) => <i key={r} className={n === i ? 'on' : undefined} />)}
       </span>
-    </h1>
+    </Tag>
   );
 }
