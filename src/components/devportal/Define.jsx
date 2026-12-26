@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import useScene from '../../story/useScene';
-import { Beats, Canvas, Choice, clamp, cx, ease, HUE, mix, span } from './shared';
+import { Beats, Canvas, clamp, cx, ease, HUE, mix, span } from './shared';
 
-/* Chapter 2: hundreds of calls sorted into nine jobs, then two decisions
-   you can operate. */
+/* Chapter 3: hundreds of calls sorted into nine jobs. */
 
 const JOBS = [
   { t: 'Sign in', d: 'Log in, refresh a token, manage two-step sign-in.', p: ['/login', '/token/refresh', '/mfa/verify'] },
@@ -109,83 +108,6 @@ export function DeckScene({ beats }) {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-/* ---------- decision: two ways in, one record ---------- */
-const CMD = ['curl -X POST /orders/ports \\', '  -H "access-token: ••••••" \\', '  -d \'{ "city": "Mumbai" }\''];
-const PLACES = ['Mumbai', 'Chennai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Pune'];
-function TwoDoors() {
-  const [rows, setRows] = useState([{ id: 1, by: 'person', city: 'Delhi' }, { id: 0, by: 'script', city: 'Chennai' }]);
-  const [beam, setBeam] = useState(null);
-  const n = useRef(2);
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const go = (by) => {
-    const id = n.current; n.current += 1;
-    setBeam({ by, id });
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setRows((r) => [{ id, by, city: PLACES[id % PLACES.length] }, ...r].slice(0, 4)), 420);
-  };
-  return (
-    <div className="ill-two">
-      <div className={cx('pane term', beam?.by === 'script' && 'hot')} key={`s${beam?.by === 'script' ? beam.id : ''}`}>
-        <div className="dots"><i /><i /><i /></div>
-        <pre>{CMD.map((c, i) => <span key={c} style={{ '--k': i }}>{c.replace('Mumbai', PLACES[n.current % 6] || 'Mumbai')}</span>)}</pre>
-        <button type="button" onClick={() => go('script')}>Run script</button>
-      </div>
-      <div className={cx('pane ui', beam?.by === 'person' && 'hot')} key={`p${beam?.by === 'person' ? beam.id : ''}`}>
-        <div className="dots"><i /><i /><i /></div>
-        <p>New port<small>{PLACES[n.current % 6]}</small></p>
-        <span className="spd"><i>1G</i><i className="on">10G</i><i>100G</i></span>
-        <button type="button" onClick={() => go('person')}>Place order</button>
-      </div>
-      <svg className="beams" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M150 0C150 40 300 20 300 60" /><path d="M450 0C450 40 300 20 300 60" />
-        {beam ? <path key={beam.id} className="run" pathLength="100" style={{ stroke: beam.by === 'script' ? HUE.orange : HUE.blue }} d={beam.by === 'script' ? 'M150 0C150 40 300 20 300 60' : 'M450 0C450 40 300 20 300 60'} /> : null}
-      </svg>
-      <div className="pane rec">
-        <b>What everyone sees</b>
-        <ul aria-live="polite">{rows.map((r) => <li key={r.id}><i style={{ background: r.by === 'script' ? HUE.orange : HUE.blue }} />Port ordered, {r.city}<small>{r.by === 'script' ? 'by a script' : 'by a person'}</small></li>)}</ul>
-      </div>
-    </div>
-  );
-}
-
-/* ---------- decision: open docs ---------- */
-function DocsRace() {
-  const [open, setOpen] = useState(false);
-  const bars = open
-    ? [['Contract', 0, 46, '#8E8E93'], ['Read the docs', 0, 16, HUE.blue], ['Write the code', 16, 34, HUE.violet], ['Test in the sandbox', 50, 14, HUE.green]]
-    : [['Contract', 0, 46, '#8E8E93'], ['Read the docs', 46, 16, HUE.blue], ['Write the code', 62, 24, HUE.violet], ['Test in the sandbox', 86, 14, HUE.green]];
-  return (
-    <div className={cx('ill-race', open && 'open')}>
-      <Choice label="Documentation" value={open} onChange={setOpen} options={[{ v: false, t: 'Docs behind login' }, { v: true, t: 'Open docs' }]} />
-      <ol>
-        {bars.map(([t, l, w, c], i) => (
-          <li key={t}><span>{t}</span><div><i style={{ left: `${l}%`, width: `${open && i === 2 ? 30 : w}%`, background: c }} /></div></li>
-        ))}
-      </ol>
-      <div className="fin"><i style={{ left: open ? '64%' : '100%' }}><b>Live</b></i><span className="gain">Time won back</span></div>
-    </div>
-  );
-}
-
-const ART = { doors: TwoDoors, race: DocsRace };
-export function DecisionStack({ items }) {
-  const [ref] = useScene();
-  return (
-    <div className="dpx-stack w" ref={ref}>
-      {items.map((d, i) => {
-        const Art = ART[d.art];
-        return (
-          <article key={d.t} className={`c-${d.art}`} style={{ '--i': i, '--n': items.length }}>
-            <div className="txt"><p className="was">{d.was}</p><h3>{d.t}</h3><p>{d.p}</p></div>
-            <div className="art"><Art /></div>
-          </article>
-        );
-      })}
     </div>
   );
 }
