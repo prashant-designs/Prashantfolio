@@ -1,270 +1,171 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Film , Chapter } from '../story/StoryKit';
+import '../story/devportal.css';
+import { CaseNav } from '../story/StoryKit';
+import { Requirements, WallScene } from './devportal/Gather';
+import { DecisionStack, DeckScene } from './devportal/Define';
+import { JourneyScene, RequestLab, RouteMap, Stream } from './devportal/Flows';
+import { Draft, EnvSwitch, ReleaseScene, ScreenTour, ScreenWall, Versions } from './devportal/Build';
 
 /* ---- Polarin Developer Portal ------------------------------------------
-   Written as one continuous story you read top to bottom - no pinned
-   scenes. Each part pairs a heading with a short paragraph, then lets a
-   big screen or a simple drawing carry the point. Handwritten notes point
-   at the one thing worth seeing on each screen.
+   The end-to-end story, in the order the work happened: the ask, the
+   product, market and price, the flows, the frontend, then the release with
+   the dev team, UAT, production, demos and sales training.
 
-   Every fact here comes from the earlier version of this study; nothing
-   is added. */
+   Black, white and grey like the other case studies. Colour appears only
+   inside the graphics, to point at what is moving or what matters. The
+   graphics are in ./devportal; the two 3D ones load after the page.
 
-const ASKS = [
-  { t: 'Pull our metrics into our NMS', p: 'Network-ops teams already watch one screen all day. They wanted Polarin performance on it, not in another tab.' },
-  { t: 'Place and change orders from code', p: 'Provision a port, change a bandwidth, run a MACD, without a person opening the portal to do it.' },
-  { t: 'Everything the portal can do', p: 'Parity, not a convenient subset. A partial API just moves the dead end somewhere less obvious.' },
+   This page is public. Limits, prices and the welcome email are mentioned
+   but never quoted, at Prashant's request. */
+
+const NetworkWorld = lazy(() => import('./devportal/World').then((m) => ({ default: m.NetworkWorld })));
+
+/* to: the chapter each row jumps to */
+const LOG = [
+  { did: 'Gathered the requirement', made: 'Customers, our Swagger list, our own teams', to: 0 },
+  { did: 'Defined the product', made: 'Requirements, access, rules', to: 1 },
+  { did: 'Compared and priced it', made: 'Benchmark and pricing model', to: 2 },
+  { did: 'Mapped the flows', made: 'Onboarding, sandbox, two customer routes', to: 3 },
+  { did: 'Built the frontend', made: 'Every screen, designed and coded', to: 4 },
+  { did: 'Built with the dev team', made: 'Gateway, sandbox, integration', to: 5 },
+  { did: 'Tested, then released', made: 'UAT first, production next', to: 5 },
+  { did: 'Demoed and trained', made: 'Customers, then the sales team', to: 5 },
 ];
+const ROUTE = ['Gathered', 'Defined', 'Compared and priced', 'Mapped the flows', 'Built the frontend', 'Released and demoed', 'Where it stands'];
 
+const WALL_BEATS = [
+  { t: 'Network engineers watch one screen', p: 'Their own monitoring system, the NMS, 24/7. Everything they run is on it.' },
+  { t: 'Everything, except us', p: 'Polarin lived in its own portal. To see a detail or make a change, they had to log in there.' },
+  { t: 'Then a few asked for API access', p: 'Different jobs, same request: let us stay on our own screen.' },
+  { t: 'That became the brief', p: 'Bring Polarin to the engineers’ screen. Everyone else in their company keeps the portal.' },
+];
+const DECK_BEATS = [
+  { t: 'We already had an API', p: '236 calls today. Back then everything was just stored in Swagger. Not grouped, not a product.' },
+  { t: 'Nobody wants an endpoint', p: 'They want to change a bandwidth. It’s in there somewhere.' },
+  { t: 'So I sorted it by job', p: 'Nine things customers come to do. That order shaped the portal’s navigation.' },
+];
 const DECISIONS = [
-  { t: 'Free to call', p: 'Lightstorm earns from the services, not the requests.' },
-  { t: 'A ceiling, not a bill', p: 'Limits sit at the gateway, so heavy polling can’t choke the platform.' },
-  { t: 'Both surfaces in sync', p: 'An API order still shows on the portal and still sends the email.' },
-  { t: 'A UAT twin', p: 'Demo circuits, a mock write layer, a nightly reset. Nothing real happens.' },
+  { art: 'doors', was: 'Two ways in could mean two truths', t: 'Keep one record behind both doors', p: 'Engineers work from their own tools, colleagues from the portal. Both see the same thing. It’s the decision I’d defend hardest.' },
+  { art: 'race', was: 'Developers had to buy before they could read', t: 'Open the docs to everyone', p: 'Then the code gets written while the contract is still being signed.' },
+];
+const MARKET = [
+  { n: 'Megaport', t: 'Our own industry. Open docs, and a staging copy of the network to test on.' },
+  { n: 'Stripe', t: 'What developers now expect from any API. Open docs, and sandboxes.' },
+  { n: 'Twilio', t: 'Open docs, and test credentials that never touch a real phone.' },
+];
+const JOURNEY = [
+  { t: 'Sign up', p: 'The same account as every Polarin customer.' },
+  { t: 'Get verified', p: 'Company checks, once. API access unlocks by itself.' },
+  { t: 'Open one email', p: 'It goes to the developer, not only the person who signed. Everything they need is linked inside.' },
+  { t: 'Take a key', p: 'A sandbox key, straight away. Nobody to ask.' },
+  { t: 'Make the first call', p: 'The goal I set: under 30 minutes from that email.' },
+];
+const SHOTS = [
+  { src: '/dp/dp-welcome.jpg', at: ['52%', '78%'], zoom: 1.5, t: 'Know where to start', p: 'Three steps, in the order you’ll do them.', alt: 'The welcome page with three steps: get access, authenticate, call the APIs' },
+  { src: '/dp/dp-access.jpg', at: ['30%', '45%'], zoom: 1.45, t: 'The onboarding flow, as a page', p: 'The same route I mapped, now something you can follow.', alt: 'The Getting Access page with numbered steps' },
+  { src: '/dp/dp-auth.jpg', at: ['55%', '62%'], zoom: 1.45, t: 'The question support heard most', p: 'Which token, when, and what to do when it expires. Answered once.', alt: 'The authentication guide comparing two kinds of token' },
+  { src: '/dp/dp-try.mp4', film: true, at: ['75%', '60%'], zoom: 1.35, t: 'Run it, don’t just read it', p: 'Fill it in, send it, read the real response. No code.', alt: 'Recording of a request being sent from the portal' },
+  { src: '/dp/dp-alerts.jpg', at: ['58%', '40%'], zoom: 1.4, t: 'Hear about it before it breaks', p: 'Every change that needs action gets an alert that says what to do.', alt: 'The API alerts page with a critical alert and a deprecation notice' },
+];
+const RELEASE = [
+  { t: 'Built with the dev team', p: 'I brought the requirements and the frontend. They built the layers underneath and wired it all together.' },
+  { t: 'Tested in UAT', p: 'We checked it against the requirements, in the one place where nothing real could break.' },
+  { t: 'Moved to production', p: 'The same portal, now talking to the real network.' },
+  { t: 'Demoed to customers, taught to sales', p: 'I walked customers through it, then trained the sales team to do the same.' },
 ];
 
-const LEDGER = [
-  { q: 'Where did the requirement come from?', a: 'Customers, not a roadmap', d: 'Teams already running an in-house NMS asked for it directly. The API existed long before; the product was the decision to sell it.' },
-  { q: 'Charge per call?', a: 'No, free', d: 'Metering an ordering API puts friction in front of our own revenue. The ceiling sits at the gateway instead, so nobody models a bill before they integrate.' },
-  { q: 'API only, or both surfaces?', a: 'Both, always in sync', d: 'Otherwise a customer’s team splits in two: the engineer sees the truth, their colleagues see a stale screen.' },
-  { q: 'Docs public or behind login?', a: 'Public', d: 'Reference and examples are open to read, so integration code gets written while procurement runs. Keys still need full onboarding and KYC.' },
-  { q: 'UAT data shared or per customer?', a: 'Shared, for phase 1', d: 'Shared demo circuits with a nightly reset answer every integration question and ship far faster. Per-customer data can come later.' },
-];
-
-const TOOLS = [
-  { t: 'Figma', p: 'Structure and developer experience: navigation, page anatomy, the states an endpoint can be in.' },
-  { t: 'Claude Code', p: 'The entire frontend, written by me against that structure instead of waiting for an engineering slot.' },
-  { t: 'Claude', p: 'Getting-started steps, module docs and reference copy, drafted fast and then edited for accuracy.' },
-  { t: 'Git', p: 'The repo handed to a developer; engineering took it from there for integration.' },
-];
-
-const ROUTE = ['How it began', 'The product', 'The portal', 'How it shipped', 'Where it stands'];
-
-const CHAPTERS = [
-  { t: 'The pull', l: 'Customers asked to use an API we had built for ourselves.' },
-  { t: 'The product', l: 'Four calls set its shape before any screen existed.' },
-  { t: 'The portal', l: 'One front door, 236 endpoints behind it.' },
-  { t: 'How it shipped', l: 'The frontend never waited for an engineering slot.' },
-];
+function Head({ n, title, children }) {
+  return (
+    <header className="dps-ch dpx-head w">
+      {n ? <span className="dps-ch-n">{n}</span> : null}
+      <h2>{title}</h2>
+      <p>{children}</p>
+    </header>
+  );
+}
 
 export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
   const at = (i) => (el) => { secs.current[i] = el; };
+  const jump = (i) => secs.current[i]?.scrollIntoView({ block: 'start', behavior: 'auto' });
 
   return (
-    <div className="dps">
+    <div className="dps dpx">
       <CaseRoute refs={secs} labels={ROUTE} />
 
-      {/* ---------- opening ---------- */}
-      <header className="dps-open">
-        <img className="cp-logo dps-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" />
-        <p className="dps-kicker">Developer Portal</p>
-        <p className="dps-intro">
-          Polarin built an API because the platform needed one. This is the story of how it became something we sell,
-          and why I ended up defining it, designing it and building its frontend.
-        </p>
-        <div className="dps-title-wrap">
-          <svg className="dps-loop" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M-20 330C140 300 250 360 330 300 420 230 360 40 250 60 150 80 170 250 300 300 470 365 600 160 760 170 900 180 960 300 1040 340" />
-          </svg>
-          <h2 className="dps-title">The API was plumbing. We made it a product.</h2>
+      <header className="dpx-hero">
+        <Suspense fallback={null}><NetworkWorld /></Suspense>
+        <div className="w">
+          <img className="cp-logo dps-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" />
+          <p className="dps-kicker">Developer Portal</p>
+          <h1 className="dps-title">The API was plumbing. We made it a product.</h1>
+          <p className="dps-intro">A few customers asked if their systems could talk to ours. I took it from that question to a live product: requirements, pricing, flows and frontend, then UAT, launch, demos and sales training.</p>
         </div>
-        <ul className="dps-chips">
-          <li>Product definition</li>
-          <li>Developer experience</li>
-          <li>Frontend build</li>
-        </ul>
-        <dl className="dps-facts">
-          <div><dt>Endpoints</dt><dd>236</dd></div>
-          <div><dt>Status</dt><dd>Live, already upselling</dd></div>
-          <div><dt>My part</dt><dd>Definition, design, frontend</dd></div>
-        </dl>
       </header>
 
-      <div className="dps-hero-shot">
-        <Screen src="/dp/dp-welcome.jpg" alt="The Polarin developer portal welcome page with a search for 236 endpoints and a three-step how it works" tilt />
+      <div className="w dpx-index">
+        <p className="dps-label">What I did, start to finish</p>
+        <ol>
+          {LOG.map((r) => <li key={r.did}><button type="button" onClick={() => jump(r.to)}><b>{r.did}</b><span>{r.made}</span></button></li>)}
+        </ol>
       </div>
 
-      {/* ---------- how it began ---------- */}
-      <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l}>
-        <Split title="How it all began">
-          <p>
-            We built an API to run our own platform. Nobody planned to sell it. Then customers who already ran their own
-            network management systems started asking to drive Polarin from inside their tooling.
-          </p>
-          <p>
-            They weren’t asking for an API. They were asking to stop leaving the screen they already watch.
-          </p>
-        </Split>
-
-        <div className="dps-insights">
-          <p className="dps-label">What they asked for</p>
-          <ol>
-            {ASKS.map((a, i) => (
-              <li key={a.t}>
-                <span className="dps-num">{i + 1}.</span>
-                <b>{a.t}</b>
-                <p>{a.p}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <p className="dps-pull">So we stopped treating it as plumbing, and made it a new way to sell what we already had.</p>
-      </Chapter>
-
-      {/* ---------- the product ---------- */}
-      <Chapter innerRef={at(1)} n="02" title={CHAPTERS[1].t} lede={CHAPTERS[1].l}>
-        <Split title="Deciding what the product was">
-          <p>
-            Before any screen, the product needed a shape. Four calls set it, and every page of the portal follows from them.
-          </p>
-        </Split>
-
-        <div className="dps-cycle" role="list">
-          <div className="dps-cycle-core"><b>Developer Portal</b><span>four calls that set its shape</span></div>
-          {DECISIONS.map((d, i) => (
-            <div className={`dps-cycle-node n${i}`} role="listitem" key={d.t}>
-              <b>{d.t}</b>
-              <p>{d.p}</p>
-            </div>
-          ))}
-        </div>
-
-        <Split title="The decision I’d defend hardest">
-          <p>
-            An order placed through the API still appears on the portal, and still lands in the inbox. The engineer who
-            automates it is rarely the only person who needs to see it, so adoption spreads past the one person who wrote
-            the integration.
-          </p>
-        </Split>
-
-        <div className="dps-flow" aria-label="An order placed by API appears on the portal and in the inbox">
-          <span className="dps-flow-box">Order placed by API</span>
-          <svg viewBox="0 0 120 120" className="dps-flow-fork" aria-hidden="true">
-            <path d="M0 60H40C70 60 70 18 120 18" /><path d="M40 60C70 60 70 102 120 102" />
-          </svg>
-          <span className="dps-flow-stack">
-            <span className="dps-flow-box on">Shows on the portal</span>
-            <span className="dps-flow-box on">Lands in their inbox</span>
-          </span>
-          <Note x="calc(100% + 8px)" y="34%" point="left" w={190}>so the whole team sees it, not just the engineer</Note>
-        </div>
-
-        <div className="dps-ledger">
-          <p className="dps-label">Arguments, settled one by one</p>
-          {LEDGER.map((l) => (
-            <div className="dps-ledger-row" key={l.q}>
-              <span className="q">{l.q}</span>
-              <b>{l.a}</b>
-              <p>{l.d}</p>
-            </div>
-          ))}
-        </div>
-      </Chapter>
-
-      {/* ---------- the portal ---------- */}
-      <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
-        <Split title="Designing the front door">
-          <p>
-            Then I designed the experience and built the frontend myself. One front door, 236 endpoints behind it, and a
-            path from sign-up to a first working call that reads like a page, not a conversation.
-          </p>
-        </Split>
-
-        <div className="dps-showcase">
-          <Screen src="/dp/dp-welcome.jpg" alt="The welcome page: get access, authenticate, call the APIs">
-            <Note x="101%" y="1%" point="left" w={170}>the search counts what it covers, so you can size the job</Note>
-            <Note x="101%" y="52%" point="left" w={170}>three steps, in the order you’ll do them</Note>
-          </Screen>
-        </div>
-
-        <div className="dps-showcase">
-          <Screen src="/dp/dp-access.jpg" alt="Getting Access: five numbered steps ending in a first API call in under thirty minutes">
-            <Note x="101%" y="70%" point="left" w={170}>zero to first call in under 30 minutes</Note>
-            <Note x="101%" y="20%" point="left" w={170}>register, KYC, activation, email, UAT</Note>
-          </Screen>
-          <p className="dps-caption">The faster someone reaches a working call, the less likely the integration stalls in procurement.</p>
-        </div>
-
-        <div className="dps-showcase">
-          <Screen src="/dp/dp-auth.jpg" alt="The authentication guide with access and refresh tokens side by side">
-            <Note x="101%" y="44%" point="left" w={180}>the question support answered most, answered once</Note>
-          </Screen>
-          <p className="dps-caption">Short-lived access token, long-lived refresh token, and the whole lifecycle including the 401 retry, on a page instead of in a ticket.</p>
-        </div>
-
-        <div className="dps-centered">
-          <h3 className="dps-h-center">Executable, not just readable</h3>
-          <p>
-            Every endpoint runs against the sandbox. Fill the parameters, send, read the real response. The UAT twin was the
-            riskiest thing I asked engineering for, and this is what it bought.
-          </p>
-          <Film src="/dp/dp-try.mp4" />
-        </div>
-
-        <Split title="The same page, two environments">
-          <p>
-            One switch rewrites every base URL and every curl example on the page, so a sandbox call can never be copied
-            and fired at production by accident.
-          </p>
-        </Split>
-        <div className="dps-pair">
-          <figure>
-            <Screen src="/dp/dp-uat.jpg" alt="An endpoint page in UAT, with a UAT badge and the uat-api base URL" />
-            <figcaption><b>UAT</b> nothing real happens</figcaption>
-          </figure>
-          <figure>
-            <Screen src="/dp/dp-prod.jpg" alt="The same endpoint page in production, with the production base URL" />
-            <figcaption><b>Production</b> live and billable</figcaption>
-          </figure>
-        </div>
-
-        <div className="dps-showcase">
-          <Screen src="/dp/dp-alerts.jpg" alt="API alerts with a suspended endpoint and a deprecation notice, each with a required action and deadline">
-            <Note x="101%" y="62%" point="left" w={170}>every alert says what to do, and by when</Note>
-          </Screen>
-          <p className="dps-caption">Once a customer automates against you, a silent change is an outage in their tooling. Breaking changes get their own page.</p>
-        </div>
-      </Chapter>
-
-      {/* ---------- how it shipped ---------- */}
-      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
-        <Split title="Four tools, one pair of hands">
-          <p>
-            The frontend never waited for an engineering slot. Their time went to integration, which is where it was needed.
-          </p>
-        </Split>
-        <div className="dps-tools">
-          {TOOLS.map((t) => (
-            <div key={t.t}><b>{t.t}</b><p>{t.p}</p></div>
-          ))}
-        </div>
-      </Chapter>
-
-      {/* ---------- where it stands ---------- */}
-      <section ref={at(4)} className="dps-sec dps-end">
-        <p className="dps-script">From a customer request to a sellable product.</p>
-        <p className="dps-result">
-          Already upselling into existing accounts. It opened a segment that runs its own NMS tooling, and every
-          integration makes the service sticky the moment it goes live.
-        </p>
-        <div className="dps-mosaic" aria-hidden="true">
-          <div className="dps-mosaic-grid">
-            {['welcome', 'ref', 'access', 'uat', 'auth', 'alerts', 'prod', 'welcome', 'access'].map((n, i) => (
-              <img key={i} src={`/dp/dp-${n}.jpg`} alt="" width="2600" height="1437" loading="lazy" />
-            ))}
-          </div>
-        </div>
+      <section ref={at(0)}>
+        <Head n="01" title="Gathering the requirement">It started with a few customers and one question.</Head>
+        <WallScene beats={WALL_BEATS} />
+        <Head title="Three sources, one document">A request isn’t a requirement yet. I marked up everything we’d heard, and wrote the document everyone could build from.</Head>
+        <div className="w"><Requirements /></div>
       </section>
 
-      <div className="ovl-nav">
-        <button type="button" onClick={onPrev}>← Prev</button>
-        <span className="ovl-count"><b>{idx + 1}</b> / {total} surfaces</span>
-        <button type="button" onClick={onNext}>Next</button>
-      </div>
+      <section ref={at(1)}>
+        <Head n="02" title="Defining the product">First the shape, then the rules.</Head>
+        <DeckScene beats={DECK_BEATS} />
+        <Head title="Every gap became a decision">These two are working models. Try them.</Head>
+        <DecisionStack items={DECISIONS} />
+      </section>
+
+      <section ref={at(2)}>
+        <Head n="03" title="Market and price">One direct competitor, and two companies developers already love.</Head>
+        <ul className="dpx-market w">
+          {MARKET.map((m) => <li key={m.n}><b>{m.n}</b><p>{m.t}</p></li>)}
+          <li className="us"><b>Polarin</b><p>Open docs, a sandbox that resets every night, and one record for people and scripts.</p></li>
+        </ul>
+        <Head title="Charge for the network, not for asking">We earn from the service, so calling us is free. Only round-the-clock monitoring is paced.</Head>
+        <div className="w"><Stream /></div>
+      </section>
+
+      <section ref={at(3)}>
+        <Head n="04" title="Mapping the flows">From sign-up to a first call, with nobody to ask.</Head>
+        <JourneyScene beats={JOURNEY} />
+        <Head title="A second city, where nothing is real">On our API, a stray test could order a real circuit. So I asked for a twin of the whole network, made of nothing. Send something to each.</Head>
+        <div className="w"><RequestLab /></div>
+        <Head title="Two customers, one route">Both do the hard part in the sandbox, so going live is the easy part.</Head>
+        <div className="w"><RouteMap /></div>
+      </section>
+
+      <section ref={at(4)}>
+        <Head n="05" title="Building the frontend">Structure in Figma, frontend written with Claude Code, docs drafted with Claude and edited by hand. It never waited for an engineering slot.</Head>
+        <div className="w"><Draft /></div>
+        <ScreenTour shots={SHOTS} />
+        <Head title="One switch, every address">Flip it. The badge, the addresses and every example change together, so a test can’t hit production by accident.</Head>
+        <div className="w"><EnvSwitch /></div>
+      </section>
+
+      <section ref={at(5)}>
+        <Head n="06" title="Releasing it, together">Dev team, UAT, production, then the people who’d use it and sell it.</Head>
+        <ReleaseScene beats={RELEASE} />
+        <Head title="A silent change is an outage">Once customers automate against you, your release can be their incident. So old and new versions overlap. Drag through it.</Head>
+        <div className="w"><Versions /></div>
+      </section>
+
+      <section ref={at(6)} className="dpx-end w">
+        <h2>From a customer’s question to a product we sell.</h2>
+        <p>It’s live and already upselling into existing accounts. It opened up customers who run their own network tools, and every integration makes Polarin harder to leave.</p>
+        <ScreenWall names={['welcome', 'ref', 'access', 'uat', 'auth', 'alerts', 'prod', 'welcome', 'access']} />
+        <CaseNav onPrev={onPrev} onNext={onNext} idx={idx} total={total} />
+      </section>
     </div>
   );
 }
