@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import useScene from '../../story/useScene';
-import { Beats, Canvas, Choice, clamp, cx, ease, HUE, mix, span, wob } from './shared';
+import { Beats, Canvas, Choice, clamp, cx, ease, HUE, mix, span } from './shared';
 
-/* Chapter 2: hundreds of calls sorted into nine jobs, then three decisions
+/* Chapter 2: hundreds of calls sorted into nine jobs, then two decisions
    you can operate. */
 
 const JOBS = [
@@ -113,81 +113,7 @@ export function DeckScene({ beats }) {
   );
 }
 
-/* ---------- decision 1: keys ---------- */
-const HEX = '0123456789abcdef';
-function Secret({ fresh, tail }) {
-  const [s, setS] = useState(() => (fresh ? '' : `••••••••${tail}`));
-  useEffect(() => {
-    if (!fresh) return undefined;
-    let n = 0;
-    const id = setInterval(() => {
-      n += 1;
-      if (n < 20) setS(Array.from({ length: 12 }, (_, i) => (i < n - 7 ? `7c1e90b4${tail}`[i] : HEX[Math.floor(Math.random() * 16)])).join(''));
-      else if (n > 58) { setS(`••••••••${tail}`); clearInterval(id); }
-    }, 55);
-    return () => clearInterval(id);
-  }, [fresh, tail]);
-  return <code>{s}</code>;
-}
-function Pulse({ state, color, seed }) {
-  const lvl = useRef(state === 'new' ? 0 : 1);
-  return (
-    <Canvas className="pulse" draw={(ctx, w, h, t, dt, still) => {
-      const goal = state === 'dead' ? 0 : 1;
-      lvl.current += (goal - lvl.current) * (still ? 1 : 0.05);
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 2) {
-        const v = Math.max(0, wob((x + t * 34) * 0.06, seed)) ** 1.6 * lvl.current * (state === 'dead' ? span(w - x, w * (1 - lvl.current), w) : 1);
-        const y = h - 4 - v * (h - 8); if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y);
-      }
-      ctx.strokeStyle = state === 'dead' ? '#C7C7CC' : color; ctx.lineWidth = 2; ctx.stroke();
-      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fillStyle = state === 'dead' ? 'transparent' : `${color}1f`; ctx.fill();
-    }} />
-  );
-}
-const START = [
-  { id: 1, n: 'Grafana', c: HUE.blue, tail: '4f2a', s: 'ok' },
-  { id: 2, n: 'Finance sync', c: HUE.violet, tail: '91be', s: 'ok' },
-  { id: 3, n: 'Bandwidth script', c: HUE.green, tail: 'd07c', s: 'ok' },
-];
-function KeyDesk() {
-  const [keys, setKeys] = useState(START);
-  const [note, setNote] = useState('Three tools, three keys, each with its own traffic.');
-  const next = useRef(4);
-  const timers = useRef([]);
-  useEffect(() => { const list = timers.current; return () => list.forEach(clearTimeout); }, []);
-  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
-
-  const rotate = (k) => {
-    const id = next.current; next.current += 1;
-    setNote(`Both ${k.n} keys work while the tool moves across. Traffic never drops.`);
-    setKeys((a) => a.flatMap((x) => (x.id === k.id ? [{ ...x, s: 'old' }, { ...x, id, tail: `${HEX[id % 16]}8e${HEX[(id * 5) % 16]}`, s: 'new' }] : [x])));
-    later(() => { setKeys((a) => a.filter((x) => x.id !== k.id).map((x) => (x.id === id ? { ...x, s: 'ok' } : x))); }, 5200);
-  };
-  const revoke = (k) => { setNote(`${k.n} is cut off at once. Nothing else notices.`); setKeys((a) => a.map((x) => (x.id === k.id ? { ...x, s: 'dead' } : x))); };
-  const reset = () => { timers.current.forEach(clearTimeout); timers.current.length = 0; setKeys(START); setNote('Three tools, three keys, each with its own traffic.'); };
-  const touched = keys.some((k) => k.s !== 'ok') || keys.some((k) => k.id > 3);
-  return (
-    <div className="ill-keys">
-      <ul>
-        {keys.map((k) => (
-          <li key={k.id} className={k.s}>
-            <span className="nm"><i style={{ background: k.s === 'dead' ? '#C7C7CC' : k.c }} />{k.n}</span>
-            <Secret fresh={k.s === 'new' || (k.id > 3 && k.s === 'ok')} tail={k.tail} key={k.tail} />
-            <Pulse state={k.s} color={k.c} seed={k.c.charCodeAt(2)} />
-            <span className="act">
-              {k.s === 'ok' ? <><button type="button" onClick={() => rotate(k)}>Rotate</button><button type="button" onClick={() => revoke(k)}>Revoke</button></> : <em>{{ old: 'Still works', new: 'New', dead: 'Revoked' }[k.s]}</em>}
-            </span>
-            {k.s === 'old' ? <span className="fuse" style={{ background: k.c }} /> : null}
-          </li>
-        ))}
-      </ul>
-      <p aria-live="polite">{note}{touched ? <button type="button" onClick={reset}>Reset</button> : null}</p>
-    </div>
-  );
-}
-
-/* ---------- decision 2: two ways in, one record ---------- */
+/* ---------- decision: two ways in, one record ---------- */
 const CMD = ['curl -X POST /orders/ports \\', '  -H "access-token: ••••••" \\', '  -d \'{ "city": "Mumbai" }\''];
 const PLACES = ['Mumbai', 'Chennai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Pune'];
 function TwoDoors() {
@@ -227,7 +153,7 @@ function TwoDoors() {
   );
 }
 
-/* ---------- decision 3: open docs ---------- */
+/* ---------- decision: open docs ---------- */
 function DocsRace() {
   const [open, setOpen] = useState(false);
   const bars = open
@@ -246,7 +172,7 @@ function DocsRace() {
   );
 }
 
-const ART = { keys: KeyDesk, doors: TwoDoors, race: DocsRace };
+const ART = { doors: TwoDoors, race: DocsRace };
 export function DecisionStack({ items }) {
   const [ref] = useScene();
   return (

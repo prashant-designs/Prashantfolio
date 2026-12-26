@@ -24,7 +24,7 @@ const NetworkWorld = lazy(() => import('./devportal/World').then((m) => ({ defau
 
 /* to: the chapter each row jumps to */
 const LOG = [
-  { did: 'Gathered the requirement', made: 'Customers, the old API page, our own teams', to: 0 },
+  { did: 'Gathered the requirement', made: 'Customers, our Swagger list, our own teams', to: 0 },
   { did: 'Defined the product', made: 'Requirements, access, rules', to: 1 },
   { did: 'Compared and priced it', made: 'Benchmark and pricing model', to: 2 },
   { did: 'Mapped the flows', made: 'Onboarding, sandbox, two customer routes', to: 3 },
@@ -36,19 +36,18 @@ const LOG = [
 const ROUTE = ['Gathered', 'Defined', 'Compared and priced', 'Mapped the flows', 'Built the frontend', 'Released and demoed', 'Where it stands'];
 
 const WALL_BEATS = [
-  { t: 'Network teams live on one screen', p: 'Their own monitoring system, the NMS. Everything they run is on it.' },
-  { t: 'Everything, except us', p: 'To check a Polarin circuit they had to leave it, log in somewhere else, or call support.' },
+  { t: 'Network engineers watch one screen', p: 'Their own monitoring system, the NMS, 24/7. Everything they run is on it.' },
+  { t: 'Everything, except us', p: 'Polarin lived in its own portal. To see a detail or make a change, they had to log in there.' },
   { t: 'Then a few asked for API access', p: 'Different jobs, same request: let us stay on our own screen.' },
-  { t: 'That became the brief', p: 'Put Polarin where they already look.' },
+  { t: 'That became the brief', p: 'Bring Polarin to the engineers’ screen. Everyone else in their company keeps the portal.' },
 ];
 const DECK_BEATS = [
-  { t: 'We already had an API', p: '236 calls today. Back then they sat on a bare page, in no order a customer would recognise.' },
+  { t: 'We already had an API', p: '236 calls today. Back then everything was just stored in Swagger. Not grouped, not a product.' },
   { t: 'Nobody wants an endpoint', p: 'They want to change a bandwidth. It’s in there somewhere.' },
   { t: 'So I sorted it by job', p: 'Nine things customers come to do. That order shaped the portal’s navigation.' },
 ];
 const DECISIONS = [
-  { art: 'keys', was: 'A key meant a support ticket', t: 'Let customers run their own keys', p: 'One key per tool. Rotate one, or cut one off, and watch the others.' },
-  { art: 'doors', was: 'Two ways in could mean two truths', t: 'Keep one record behind both doors', p: 'Order by script or by hand. The whole team sees the same thing. It’s the decision I’d defend hardest.' },
+  { art: 'doors', was: 'Two ways in could mean two truths', t: 'Keep one record behind both doors', p: 'Engineers work from their own tools, colleagues from the portal. Both see the same thing. It’s the decision I’d defend hardest.' },
   { art: 'race', was: 'Developers had to buy before they could read', t: 'Open the docs to everyone', p: 'Then the code gets written while the contract is still being signed.' },
 ];
 const MARKET = [
@@ -123,7 +122,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
       <section ref={at(1)}>
         <Head n="02" title="Defining the product">First the shape, then the rules.</Head>
         <DeckScene beats={DECK_BEATS} />
-        <Head title="Every gap became a decision">These three are working models. Try them.</Head>
+        <Head title="Every gap became a decision">These two are working models. Try them.</Head>
         <DecisionStack items={DECISIONS} />
       </section>
 

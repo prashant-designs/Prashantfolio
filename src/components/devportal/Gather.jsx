@@ -88,40 +88,99 @@ const ASKS = [
   { who: 'IT manager', c: HUE.violet, t: 'Can the API do everything the portal does?' },
 ];
 
-/* the lead you drag into the empty panel. Follows the pointer with a little
-   weight, and snaps in when it is close enough. */
+/* The lead you drag into the empty panel. The plug is a damped spring; the
+   cable is a rope of points with gravity, a floor to lie on, and a fixed
+   end in the Polarin box, which pays out length as you pull. */
+const N = 26;
+const FLOOR = 90; // below the wall
+const TAIL = 58; // plug tip to where the cable starts
+
+function rope(from, to) {
+  return Array.from({ length: N }, (_, i) => { const x = mix(from.x, to.x, i / (N - 1)); const y = mix(from.y, to.y, i / (N - 1)); return { x, y, px: x, py: y }; });
+}
+function stepRope(s, tail, port, floor, h) {
+  const { pts } = s;
+  const dx = Math.abs(port.x - tail.x);
+  const dy = Math.abs(port.y - tail.y);
+  const want = Math.max(Math.hypot(dx, dy) * 1.05, (dx + Math.max(0, floor - tail.y)) * 0.95);
+  s.len += (want - s.len) * (1 - Math.exp(-16 * h));
+  const seg = s.len / (N - 1);
+  const drag = Math.exp(-4.5 * h);
+  const ratio = s.h ? h / s.h : 1; s.h = h;
+  pts.forEach((p) => {
+    const vx = (p.x - p.px) * drag * ratio; const vy = (p.y - p.py) * drag * ratio;
+    p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + 2400 * h * h;
+  });
+  const ax = -Math.sin(s.a); const ay = Math.cos(s.a);
+  const hold = (p, x, y) => { p.x = x; p.y = y; };
+  for (let k = 0; k < 24; k += 1) {
+    // both ends leave straight out of what holds them
+    hold(pts[0], tail.x, tail.y); hold(pts[1], tail.x + ax * seg, tail.y + ay * seg);
+    hold(pts[N - 1], port.x, port.y); hold(pts[N - 2], port.x - seg, port.y);
+    for (let gap = 2; gap > 0; gap -= 1) for (let i = 0; i + gap < N; i += 1) {
+      const p = pts[i]; const q = pts[i + gap];
+      const ex = q.x - p.x; const ey = q.y - p.y; const d = Math.hypot(ex, ey) || 1;
+      // gap 2 is the cable's own stiffness: it resists folding, never stretching
+      const rest = gap === 2 ? seg * 1.94 : seg;
+      if (gap === 2 && d > rest) continue;
+      const f = ((d - rest) / d) * (gap === 2 ? 0.16 : 0.5);
+      p.x += ex * f; p.y += ey * f; q.x -= ex * f; q.y -= ey * f;
+    }
+    pts.forEach((p) => { if (p.y > floor) p.y = floor; });
+  }
+  pts.forEach((p) => { if (p.y >= floor - 0.5) p.px = mix(p.px, p.x, 0.25); });
+}
+const curve = (pts) => {
+  let d = `M${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 1; i < N - 1; i += 1) d += `Q${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${((pts[i].x + pts[i + 1].x) / 2).toFixed(1)} ${((pts[i].y + pts[i + 1].y) / 2).toFixed(1)}`;
+  return `${d}L${pts[N - 1].x.toFixed(1)} ${pts[N - 1].y.toFixed(1)}`;
+};
+
 function Lead({ show, on, setOn, box, socket }) {
   const plug = useRef(null);
-  const wire = useRef(null);
-  const glow = useRef(null);
-  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, tx: null, ty: null, drag: false, sx: 0, sy: 0 });
+  const src = useRef(null);
+  const wires = useRef([]);
+  const st = useRef({ x: 0, y: 0, vx: 0, vy: 0, a: 0, len: 0, tx: 0, ty: 0, drag: false });
   const onRef = useRef(on);
   useEffect(() => { onRef.current = on; }, [on]);
 
   useEffect(() => {
     if (!show) return undefined;
     let raf = 0;
+    let last = 0;
     const s = st.current;
+    s.pts = null;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tick = () => {
+    const tick = (now) => {
       const b = box.current?.getBoundingClientRect();
       const k = socket.current?.getBoundingClientRect();
-      if (b && k) {
-        const home = { x: b.width * 0.8, y: b.height + 14 };
-        const port = { x: k.left - b.left + k.width / 2, y: k.top - b.top + k.height + (onRef.current ? -6 : 0) };
-        s.port = port;
-        const to = s.drag ? { x: s.tx, y: s.ty } : onRef.current ? port : home;
-        if (!s.init) { s.x = home.x; s.y = home.y; s.init = true; }
-        if (still) { s.x = to.x; s.y = to.y; } else {
-          s.vx = (s.vx + (to.x - s.x) * 0.16) * 0.68; s.vy = (s.vy + (to.y - s.y) * 0.16) * 0.68;
-          s.x += s.vx; s.y += s.vy;
+      const o = src.current;
+      if (b && k && o) {
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+        last = now;
+        const floor = b.height + FLOOR;
+        const port = { x: o.offsetLeft, y: o.offsetTop + o.offsetHeight / 2 };
+        s.port = { x: k.left - b.left + k.width / 2, y: k.top - b.top + k.height };
+        const home = { x: b.width * 0.46, y: b.height + 14 };
+        const to = s.drag ? { x: s.tx, y: s.ty } : onRef.current ? { x: s.port.x, y: s.port.y - 6 } : home;
+        const tail = () => ({ x: s.x - Math.sin(s.a) * TAIL, y: s.y + Math.cos(s.a) * TAIL });
+        const fresh = !s.pts;
+        if (fresh) { Object.assign(s, to, { vx: 0, vy: 0, a: 0, h: 0 }); const t = tail(); s.len = Math.hypot(port.x - t.x, port.y - t.y) * 1.05; s.pts = rope(t, port); }
+        // small equal steps, so it moves the same on any screen refresh rate
+        const n = fresh || still ? 60 : Math.max(1, Math.ceil(dt / (1 / 120)));
+        const h = fresh || still ? 1 / 120 : dt / n;
+        for (let i = 0; i < n; i += 1) {
+          if (still) { s.x = to.x; s.y = to.y; } else {
+            const [kk, c] = s.drag ? [900, 46] : [390, 24];
+            s.vx += ((to.x - s.x) * kk - s.vx * c) * h; s.vy += ((to.y - s.y) * kk - s.vy * c) * h;
+            s.x += s.vx * h; s.y += s.vy * h;
+            s.a += (clamp(s.vx * 0.0006, -0.42, 0.42) - s.a) * (1 - Math.exp(-13 * h));
+          }
+          stepRope(s, tail(), port, floor, h);
         }
-        const x0 = b.width * 0.98; const y0 = b.height + 90;
-        s.sx += (((s.x + x0) / 2 + s.vx * 3) - s.sx) * (still ? 1 : 0.14);
-        s.sy += ((Math.max(s.y + 70, y0) + 40 + s.vy * 3) - s.sy) * (still ? 1 : 0.14);
-        const d = `M${x0} ${y0}Q${s.sx} ${s.sy} ${s.x} ${s.y + 44}`;
-        wire.current?.setAttribute('d', d); glow.current?.setAttribute('d', d);
-        if (plug.current) plug.current.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, 0) rotate(${clamp(s.vx * 1.6, -22, 22)}deg)`;
+        const d = curve(s.pts);
+        wires.current.forEach((w) => w?.setAttribute('d', d));
+        if (plug.current) plug.current.style.transform = `translate(${s.x}px, ${s.y}px) translate(-50%, 0) rotate(${s.a}rad)`;
       }
       raf = requestAnimationFrame(tick);
     };
@@ -134,13 +193,14 @@ function Lead({ show, on, setOn, box, socket }) {
   const move = (e) => {
     const s = st.current; if (!s.drag) return;
     at(e); s.moved = true;
-    if (s.port && Math.hypot(s.tx - s.port.x, s.ty - s.port.y) < 90) { s.drag = false; setOn(true); }
+    if (s.port && Math.hypot(s.tx - s.port.x, s.ty - s.port.y) < 70) { s.drag = false; setOn(true); }
   };
   const up = () => { const s = st.current; if (s.drag && !s.moved) setOn(true); s.drag = false; };
 
   return (
     <div className={cx('lead', show && 'show', on && 'on')}>
-      <svg aria-hidden="true"><path ref={wire} className="w1" /><path ref={glow} className="w2" pathLength="100" /></svg>
+      <svg aria-hidden="true">{['edge', 'w1', 'hi', 'w2'].map((c, i) => <path key={c} className={c} ref={(el) => { wires.current[i] = el; }} pathLength={c === 'w2' ? 100 : undefined} />)}</svg>
+      <span className="src" ref={src}>Polarin</span>
       <button type="button" ref={plug} tabIndex={show ? 0 : -1} aria-label={on ? 'Unplug Polarin' : 'Plug Polarin into the empty panel'}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOn(!on); } }}>
@@ -166,7 +226,7 @@ export function WallScene({ beats }) {
     <div className="dpx-scene dpx-wallscene" ref={ref} style={{ '--n': beats.length }}>
       <div className="stage w">
         <Beats items={beats} step={step}>
-          <p className="hint">{lit ? 'Connected. Same screen, nothing to log in to.' : 'Drag the plug into the empty panel.'}</p>
+          <p className="hint">{lit ? 'Connected. On their screen, 24/7.' : 'Drag the plug into the empty panel.'}</p>
         </Beats>
         <div className="dpx-desk" ref={box}>
           <div className={cx('dpx-wall', `s${step}`, lit && 'lit')}>
@@ -175,10 +235,14 @@ export function WallScene({ beats }) {
               {PANELS.map((p) => <div className={`pn ${p.k}`} key={p.k}><b>{p.t}</b><Canvas draw={p.d} /></div>)}
               <div className="pn polarin" ref={socket}>
                 <b>Polarin circuits</b>
-                {lit ? <Canvas draw={polarin} label="Polarin traffic and latency, now live in the customer's own screen" /> : <p>No data<small>Log in somewhere else to check</small></p>}
+                {lit ? <Canvas draw={polarin} label="Polarin traffic and latency, now live in the customer's own screen" /> : <p>No data<small>Only in the Polarin portal</small></p>}
               </div>
             </div>
           </div>
+          <figure className={cx('dpx-portal', step === 1 && 'show')} aria-hidden={step !== 1}>
+            <img src="/services-overview.png" alt="The Polarin portal, listing a customer’s services" width="1600" height="885" loading="lazy" />
+            <figcaption>The Polarin portal<small>A separate login. The rest of their company works here.</small></figcaption>
+          </figure>
           <ul className={cx('dpx-asks', step === 2 && 'show')}>
             {ASKS.map((a) => <li key={a.t}><i style={{ background: a.c }}>{a.who[0]}</i><span><small>{a.who}</small>{a.t}</span></li>)}
           </ul>
@@ -247,8 +311,9 @@ export function Requirements() {
             <p>Can it do {M({ id: 'c3', children: 'whatever the portal does' })}?</p>
           </section>
           <section className="old">
-            <h4>The old API page</h4>
-            {[['GET', 86], ['POST', 62], ['GET', 74]].map(([m, w], i) => <div className="ep" key={w}><i className={m}>{m}</i><span style={{ width: `${w}%` }} />{i === 1 ? <em /> : null}</div>)}
+            <h4>Swagger, where it was all stored</h4>
+            {[['GET', 'blue', '/metrics/latency'], ['POST', 'green', '/orders/ports'], ['GET', 'blue', '/invoices'], ['PATCH', 'orange', '/services/bandwidth']].map(([m, c, p]) => <div className="ep" key={p}><i style={{ background: HUE[c] }}>{m}</i><span>{p}</span></div>)}
+            <p className="more">Hundreds more, not grouped</p>
             <p>{M({ id: 'a1', children: 'Which one do I need?' })}</p>
             <p>{M({ id: 'a2', children: 'Is this the live network?' })}</p>
             <p>{M({ id: 'a3', children: 'Where do I get a key?' })}</p>
