@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import useScene from '../../story/useScene';
-import { Beats, Canvas, Choice, clamp, cx, HUE } from './shared';
+import { Beats, Choice, clamp, cx, HUE } from './shared';
 
 /* Chapters 5 and 6: outline to finished screen, the portal tour, the
    release, and old and new versions side by side. */
@@ -103,42 +103,6 @@ export function ReleaseScene({ beats }) {
           <div className="call" aria-hidden="true"><span className="me">Prashant, presenting</span>{PEOPLE.map(([n, c], i) => <span key={i} style={{ '--c': c }}><i />{n}</span>)}</div>
         </div>
       </div>
-    </div>
-  );
-}
-
-/* ---------- old version, new version, and the overlap ---------- */
-export function Versions() {
-  const [v, setV] = useState(50);
-  const val = useRef(50);
-  const say = v < 32 ? ['Before', 'Everyone is on version 1.'] : v < 72 ? ['Notice period', 'Both versions work. Customers move when it suits them.'] : ['After', 'Version 1 is retired, and its error points to the guide.'];
-  const draw = (ctx, w, h, t, dt, still) => {
-    val.current += (v - val.current) * (still ? 1 : 0.14);
-    const at = (val.current / 100) * w; const mid = h * 0.52;
-    const one = (x) => { const k = clamp((x / w - 0.32) / 0.4); return 1 - k * k * (3 - 2 * k); };
-    const band = (f, up, c, solid) => {
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 4) { const a = f(x) * h * 0.4 * (1 + 0.05 * Math.sin(x * 0.03 - t * 2)); const y = mid - up * (4 + a); if (x) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
-      ctx.lineTo(w, mid - up * 4); ctx.lineTo(0, mid - up * 4); ctx.closePath();
-      ctx.save(); ctx.clip(); ctx.fillStyle = '#E8E8ED'; ctx.fillRect(0, 0, w, h); ctx.beginPath(); ctx.rect(0, 0, at, h); ctx.clip(); ctx.fillStyle = solid; ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = c;
-      for (let i = 0; i < 150; i += 1) { const x = ((i * 67.3 + t * 46 * (0.7 + (i % 5) * 0.12)) % (w + 40)) - 20; const a = f(x) * h * 0.4; const y = mid - up * (10 + ((i * 0.618) % 1) * Math.max(0, a - 14)); if (a > 16) { ctx.beginPath(); ctx.roundRect(x, y - 1.5, 14, 3, 1.5); ctx.fill(); } }
-      ctx.restore();
-    };
-    band(one, 1, '#fff', '#1D1D1F'); band((x) => 1 - one(x), -1, '#fff', HUE.blue);
-    ctx.fillStyle = '#1D1D1F'; ctx.fillRect(at - 1.5, 0, 3, h);
-    ctx.beginPath(); ctx.arc(at, mid, 17, 0, 7); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#1D1D1F'; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(at - 3, mid - 5); ctx.lineTo(at - 8, mid); ctx.lineTo(at - 3, mid + 5); ctx.moveTo(at + 3, mid - 5); ctx.lineTo(at + 8, mid); ctx.lineTo(at + 3, mid + 5); ctx.lineWidth = 2; ctx.stroke();
-    ctx.font = '600 17px "Inter Tight", Inter, sans-serif'; ctx.textBaseline = 'middle';
-    [['Version 1', 20, mid - h * 0.2], ['Version 2', w - 116, mid + h * 0.2]].forEach(([name, x, y]) => {
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(x, y - 17, 96, 34, 9); ctx.fill();
-      ctx.fillStyle = '#1D1D1F'; ctx.fillText(name, x + 13, y + 1);
-    });
-  };
-  return (
-    <div className="dpx-ver">
-      <div className="cv"><Canvas draw={draw} /><input type="range" min="2" max="98" value={v} onChange={(e) => setV(+e.target.value)} aria-label="Time, from before the new version to after the old one retires" aria-valuetext={say[0]} /></div>
-      <p aria-live="polite"><b>{say[0]}</b>{say[1]}</p>
     </div>
   );
 }
