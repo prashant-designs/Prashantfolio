@@ -5,9 +5,14 @@ import '../story/devportal.css';
 import { CaseNav } from '../story/StoryKit';
 import { Requirements, WallScene } from './devportal/Gather';
 import { Market, Stream } from './devportal/Market';
+import { FlowScene } from './devportal/Flow';
 import { DeckScene } from './devportal/Define';
+import { Echo } from './devportal/Echo';
+import { Channels } from './devportal/Channels';
 import { Draft, EnvSwitch, ReleaseScene, ScreenTour, ScreenWall } from './devportal/Build';
+import { CycleScene } from './devportal/Cycle';
 import Stitch from './devportal/Stitch';
+import useSteps from './devportal/useSteps';
 
 /* ---- Polarin Developer Portal ------------------------------------------
    The end-to-end story, in the order the work happened: the ask, the market
@@ -29,7 +34,7 @@ const LOG = [
   { did: 'Collected the requirement', made: 'Customers, our Swagger list, our own teams', to: 0 },
   { did: 'Studied the market', made: 'Our own domain, then outside it', to: 1 },
   { did: 'Set the pricing model', made: 'What’s free, and what’s paced', to: 1 },
-  { did: 'Defined the product', made: 'Hundreds of API calls, sorted by job', to: 2 },
+  { did: 'Defined the product', made: 'Same way in, one key, nine modules', to: 2 },
   { did: 'Built the frontend', made: 'Every screen, designed and coded', to: 3 },
   { did: 'Built the rest with the dev team', made: 'Tested in UAT, then moved to production', to: 4 },
   { did: 'Demoed and trained', made: 'Customers, then the sales team', to: 4 },
@@ -42,10 +47,16 @@ const WALL_BEATS = [
   { t: 'Then a few asked for API access', p: 'Different jobs, same request: let us stay on our own screen.' },
   { t: 'That became the brief', p: 'Bring Polarin to the engineers’ screen. Everyone else in their company keeps the portal.' },
 ];
+const FLOW_BEATS = [
+  { t: 'Joining stays the same', p: 'Register, KYC, account live. All on Polarin, like every other customer. API access opens with the account.' },
+  { t: 'The next step gets a choice', p: 'Order from the Polarin portal as before, or open the Developer Portal and connect your own system.' },
+  { t: 'One key connects it', p: 'Customers create the key themselves and put it into the system they already use.' },
+  { t: 'Then their system does the asking', p: 'It calls Polarin directly, day and night. Two ways in, one Polarin underneath.' },
+];
 const DECK_BEATS = [
-  { t: 'We already had an API', p: '236 calls today. Back then everything was just stored in Swagger. Not grouped, not a product.' },
+  { t: 'What does the key open?', p: 'Every API call we have, 236 today. Back then everything was just stored in Swagger. Not grouped, not a product.' },
   { t: 'Nobody wants an endpoint', p: 'They want to change a bandwidth. It’s in there somewhere.' },
-  { t: 'So I sorted it by job', p: 'Nine things customers come to do. That order shaped the portal’s navigation.' },
+  { t: 'So I made nine modules', p: 'One for each job customers come to do. All of them can be used from their own system.' },
 ];
 const SHOTS = [
   { src: '/dp/dp-welcome.jpg', at: ['52%', '78%'], zoom: 1.5, t: 'Know where to start', p: 'Three steps, in the order you’ll do them.', alt: 'The welcome page with three steps: get access, authenticate, call the APIs' },
@@ -74,11 +85,13 @@ function Head({ n, title, linked, children }) {
 
 export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
+  const page = useRef(null);
+  useSteps(page);
   const at = (i) => (el) => { secs.current[i] = el; };
   const jump = (i) => secs.current[i]?.scrollIntoView({ block: 'start', behavior: 'auto' });
 
   return (
-    <div className="dps dpx">
+    <div className="dps dpx" ref={page}>
       <CaseRoute refs={secs} labels={ROUTE} />
 
       <header className="dpx-hero">
@@ -93,6 +106,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
 
       <div className="w dpx-index">
         <p className="dps-label">What I did, start to finish</p>
+        <p className="keys">Step through it with <kbd>←</kbd> <kbd>→</kbd></p>
         <ol>
           {LOG.map((r) => <li key={r.did}><button type="button" onClick={() => jump(r.to)}><b>{r.did}</b><span>{r.made}</span></button></li>)}
         </ol>
@@ -115,9 +129,14 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
       </section>
 
       <section ref={at(2)}>
-        <Head n="03" title="Defining the product" linked>The API calls existed. They needed a shape customers would recognise.</Head>
+        <Head n="03" title="Defining the product" linked>Polarin already had a way in that worked. I kept it, and defined what comes after.</Head>
+        <FlowScene beats={FLOW_BEATS} />
         <DeckScene beats={DECK_BEATS} />
-        <Stitch made="Nine jobs">Nine jobs gave me the navigation, and the navigation gave me the screens. So I built them.</Stitch>
+        <Head title="Done by API, seen in the portal">The team in the portal never loses track. Whatever a system does shows up there straight away. Press something and watch the other side.</Head>
+        <div className="w"><Echo /></div>
+        <Head title="Every step has a channel">I also defined how we talk to the customer: what they hear at each step, and where they hear it.</Head>
+        <div className="w"><Channels /></div>
+        <Stitch made="The product">The flow, the modules and the messages were defined. Now they needed screens, so I built them.</Stitch>
       </section>
 
       <section ref={at(3)}>
@@ -132,6 +151,8 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
       <section ref={at(4)}>
         <Head n="05" title="Releasing it, together" linked>Dev team, UAT, production, then the people who’d use it and sell it.</Head>
         <ReleaseScene beats={RELEASE} />
+        <Head title="How it ships, start to finish">Every step hands something to the next one. The last step hands it back to the first.</Head>
+        <CycleScene />
       </section>
 
       <section ref={at(5)} className="dpx-end w">
