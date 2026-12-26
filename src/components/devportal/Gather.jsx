@@ -1,9 +1,11 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react';
 import useScene from '../../story/useScene';
 import { Beats, Canvas, clamp, cx, HUE, mix, wob } from './shared';
 
-/* Chapter 1: the customer's monitoring screen with an empty panel that
-   Polarin fills, and the three sources behind the requirements. */
+/* Chapter 1: the customer's monitoring screen with an empty panel you can
+   plug Polarin into, and the three sources behind the requirements. */
+
+const Plug = lazy(() => import('./Plug'));
 
 const FONT = '500 11px Inter, sans-serif';
 const DIM = '#8E8E93';
@@ -89,16 +91,29 @@ const ASKS = [
 ];
 
 export function WallScene({ beats }) {
-  const [ref, step] = useScene({ steps: beats.length });
-  const lit = step === beats.length - 1; // the last beat fills the empty panel
+  const [on, setOn] = useState(false);
+  const auto = useRef(false);
+  const plug = useRef(null);
+  const [ref, step] = useScene({
+    steps: beats.length,
+    // past the end of the scene it plugs itself in, so nobody misses it
+    onFrame: (p) => {
+      if (p > 0.955 && !auto.current) { auto.current = true; plug.current?.dock(); }
+      if (p < 0.7 && auto.current) { auto.current = false; plug.current?.reset(); }
+    },
+  });
+  const wall = useRef(null);
+  const jack = useRef(null);
+  const last = beats.length - 1;
+  const lit = on && step === last;
   return (
     <div className="dpx-scene dpx-wallscene" ref={ref} style={{ '--n': beats.length }}>
       <div className="stage w">
         <Beats items={beats} step={step}>
-          <p className="hint">Connected. On their screen, 24/7.</p>
+          <p className="hint">{lit ? 'Connected. On their screen, 24/7.' : 'One lead is missing. Plug it in.'}</p>
         </Beats>
         <div className="dpx-desk">
-          <div className={cx('dpx-wall', `s${step}`, lit && 'lit')}>
+          <div className={cx('dpx-wall', `s${step}`, lit && 'lit')} ref={wall}>
             <div className="chrome"><b>Network operations</b><span>Last 6 hours</span><span className="ok">Live</span></div>
             <div className="grid">
               {PANELS.map((p) => <div className={`pn ${p.k}`} key={p.k}><b>{p.t}</b><Canvas draw={p.d} /></div>)}
@@ -107,6 +122,7 @@ export function WallScene({ beats }) {
                 {lit ? <Canvas draw={polarin} label="Polarin traffic and latency, now live in the customer's own screen" /> : <p>No data<small>Only in the Polarin portal</small></p>}
               </div>
             </div>
+            <div className="chin" aria-hidden="true"><span>Polarin</span><i ref={jack} /><span>{lit ? 'Connected' : 'Not connected'}</span></div>
           </div>
           <figure className={cx('dpx-portal', step === 1 && 'show')} aria-hidden={step !== 1}>
             <img src="/services-overview.png" alt="The Polarin portal, listing a customer’s services" width="1600" height="885" loading="lazy" />
@@ -116,6 +132,7 @@ export function WallScene({ beats }) {
             {ASKS.map((a) => <li key={a.t}><i style={{ background: a.c }}>{a.who[0]}</i><span><small>{a.who}</small>{a.t}</span></li>)}
           </ul>
         </div>
+        <Suspense fallback={null}><Plug show={step === last} on={lit} setOn={setOn} jack={jack} wall={wall} api={plug} /></Suspense>
       </div>
     </div>
   );
