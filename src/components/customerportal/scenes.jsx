@@ -9,7 +9,7 @@ import { MAP } from './dots';
      OpeningGlobe  one connection, on a whole earth of them
      MapGap        the global platforms go around India
      Sorting       network jargon falls into four plain groups
-     NavLayers     a crowded top bar empties into Settings
+     ModulesToMenu every module, sorted by how often it's needed, into the menu
      OnePath       six questions join into one guided order
      Signals       the same dots as traffic, then a term, then a bill
      NinetyDays    ninety days become one dot
@@ -169,47 +169,66 @@ export function Sorting({ groups }) {
   );
 }
 
-/* ---------- structure: what stays in the top bar ---------- */
+/* ---------- modules: a list, a question, a menu ---------- */
 
-export function NavLayers({ top, groups }) {
+/* Every module name is one element that travels between three layouts: the
+   list, the two sides of the question, and the finished menu. The layouts are
+   real CSS, drawn underneath with their own details; each holds an invisible
+   slot per module and the names are placed on those slots. */
+export function ModulesToMenu({ modules }) {
   const field = useRef(null);
+  const up = modules.filter((m) => m.top);
+  const down = modules.filter((m) => !m.top);
+  const groups = [...new Set(down.map((m) => m.group))];
+  const slot = (m) => <span className="slot" data-m={m.t}>{m.t}</span>;
+
   const [ref, step] = useScene({
     steps: 3,
     onFrame: (p, now, still) => {
       const el = field.current;
       if (!el) return;
-      const q = still ? 1 : p;
-      const w = el.clientWidth;
-      const narrow = w < 700;
-      const cols = narrow ? 2 : 5;
-      const line = narrow ? 34 : 62;
-      const items = [...el.querySelectorAll('.nav-top span, .nav-rest li')].filter((n) => !('late' in n.dataset));
-      const rows = Math.ceil(items.length / cols);
-      const slim = ease(span(q, 0.44, 0.62));
-      el.style.setProperty('--bar', `${mix(rows * line + 40, el.querySelector('.nav-top').offsetHeight, slim)}px`);
-      /* everything starts packed in the bar, in an order nobody chose */
-      items.forEach((n, i) => {
-        const seat = (i * 5) % items.length;
-        const go = ease(n.closest('.nav-top') ? span(q, 0.34, 0.54) : span(q, 0.18 + (i % 5) * 0.03, 0.4 + (i % 5) * 0.03));
-        const x = ((seat % cols) + 0.5) * (w / cols) - n.offsetWidth / 2;
-        const y = 20 + (Math.floor(seat / cols) + 0.5) * line - n.offsetHeight / 2;
-        n.style.transform = `translate(${(x - n.offsetLeft) * (1 - go)}px, ${(y - n.offsetTop) * (1 - go)}px)`;
+      /* the question holds the reasons, so that is the one to show still */
+      const q = still ? 0.5 : p;
+      const o = el.getBoundingClientRect();
+      const layouts = [...el.querySelectorAll('.lay')].map((l) => Object.fromEntries([...l.querySelectorAll('.slot')].map((n) => {
+        const r = n.getBoundingClientRect();
+        return [n.dataset.m, [r.left - o.left, r.top - o.top]];
+      })));
+      el.querySelectorAll('.mod').forEach((n, i) => {
+        const [a, b, c] = layouts.map((l) => l[n.dataset.m]);
+        const one = ease(span(q, 0.2 + i * 0.008, 0.33 + i * 0.008));
+        const two = ease(span(q, 0.6 + i * 0.007, 0.72 + i * 0.007));
+        const x = mix(mix(a[0], b[0], one), c[0], two);
+        const y = mix(mix(a[1], b[1], one), c[1], two);
+        n.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
       });
-      el.style.setProperty('--open', ease(span(q, 0.6, 0.8)));
+      el.style.setProperty('--list', 1 - ease(span(q, 0.2, 0.3)));
+      el.style.setProperty('--ask', Math.min(ease(span(q, 0.32, 0.42)), 1 - ease(span(q, 0.57, 0.62))));
+      el.style.setProperty('--menu', ease(span(q, 0.74, 0.84)));
     },
   });
+
+  const side = (title, list) => (
+    <div>
+      <b>{title}</b>
+      <ul>{list.map((m) => <li key={m.t}><i style={{ '--beat': `${m.beat}s` }} />{slot(m)}<em>{m.why}</em></li>)}</ul>
+    </div>
+  );
+
   return (
-    <section className="cpx-pin cpx-dark cpx-nav" ref={ref} style={{ '--len': 3 }}>
+    <section className="cpx-pin cpx-dark cpx-mods" ref={ref} style={{ '--len': 4.4 }}>
       <div className="cpx-stage">
-        <Lines step={step} items={[{ t: 'When everything is up front, nothing is.' }, { t: 'So the everyday things stay on top.' }, { t: 'The rest is one click away.' }]} />
+        <Lines step={step} items={[{ t: 'Twelve modules. One top bar.' }, { t: 'How often is it needed?' }, { t: 'The answers became the menu.' }]} />
         <div className="field" ref={field}>
-          <div className="bar" aria-hidden="true" />
-          <div className="nav-top">{top.map((t) => <span key={t} data-late={t === 'Settings' ? '' : undefined}>{t}</span>)}</div>
-          <div className="nav-rest">
-            {groups.map((g) => (
-              <div className="group" key={g.group}><b>{g.group}</b><ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul></div>
-            ))}
+          <div className="lay list" aria-hidden="true">{modules.map((m) => <div key={m.t}>{slot(m)}</div>)}</div>
+          <div className="lay ask">{side('Often', up)}{side('Now and then', down)}</div>
+          <div className="lay menu" aria-hidden="true">
+            <div className="bar">{up.map((m) => <span key={m.t}>{slot(m)}</span>)}<span className="set">Settings</span></div>
+            <div className="rest">
+              {groups.map((g) => <div key={g}><b>{g}</b><ul>{down.filter((m) => m.group === g).map((m) => <li key={m.t}>{slot(m)}</li>)}</ul></div>)}
+            </div>
           </div>
+          <div>{modules.map((m) => <span className="mod" key={m.t} data-m={m.t}>{m.t}</span>)}</div>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ import '../story/story.css';
 import '../story/customerportal.css';
 import { Split, Opening, Columns, Ledger, CaseNav, Chapter } from '../story/StoryKit';
 import ScreenTour from '../story/ScreenTour';
-import { ClosingGlobe, MapGap, NavLayers, NinetyDays, OnePath, OpeningGlobe, Signals, Sorting } from './customerportal/scenes';
+import { ClosingGlobe, MapGap, ModulesToMenu, NinetyDays, OnePath, OpeningGlobe, Signals, Sorting } from './customerportal/scenes';
 
 const Cord = lazy(() => import('./customerportal/Cord'));
 
@@ -366,16 +366,25 @@ const HOME_ANATOMY = [
     { box: { left: 54.9, top: 89.6, width: 15.4, height: 8.2 }, t: 'The map is a way in', p: 'Every marker is a Polarin location. The numbers group nearby sites, so coverage reads at a glance.' },
 ];
 
-/* the portal's real menu, from the Nav frames on the Changes page in Figma */
-const NAV_TOP = ['Dashboard', 'Our Products', 'Vista (Service Insights)', 'Alerts & Reports', 'Help', 'Settings'];
-const NAV_SETTINGS = [
-  { group: 'Organisation', items: ['Organisation Details', 'User Management', 'Activity Logs'] },
-  { group: 'Billing', items: ['Billing Profile', 'Invoices'] },
-  { group: 'Personal', items: ['Profile'] },
-  { group: 'Integration', items: ['Developer Portal'] },
+/* every module, and what brings somebody to it. Names come from the Nav frames
+   on the Changes page in Figma. beat is how quickly its dot blinks in the
+   scene, in seconds: an illustration of often and seldom, not a measurement */
+const PORTAL_MODULES = [
+  { t: 'Dashboard', why: 'Is everything up?', beat: 0.8, top: true },
+  { t: 'Our Products', why: 'What can I connect next?', beat: 1.5, top: true },
+  { t: 'Vista (Service Insights)', why: 'How is it performing?', beat: 1, top: true },
+  { t: 'Alerts & Reports', why: 'What needs me now?', beat: 0.9, top: true },
+  { t: 'Help', why: 'I’m stuck.', beat: 1.8, top: true },
+  { t: 'Organisation Details', why: 'Set up once', beat: 9, group: 'Organisation' },
+  { t: 'User Management', why: 'When the team changes', beat: 6, group: 'Organisation' },
+  { t: 'Activity Logs', why: 'When someone asks who did what', beat: 6, group: 'Organisation' },
+  { t: 'Billing Profile', why: 'Set up once', beat: 9, group: 'Billing' },
+  { t: 'Invoices', why: 'When a bill is due', beat: 5, group: 'Billing' },
+  { t: 'Profile', why: 'Hardly ever', beat: 9, group: 'Personal' },
+  { t: 'Developer Portal', why: 'When systems get connected', beat: 7, group: 'Integration' },
 ];
 
-const NAV_STEPS = [
+const CATALOGUE_STEPS = [
   {
     t: 'Our Products opens the whole catalogue',
     p: 'One entry in the top bar, and every product is a click away.',
@@ -387,6 +396,9 @@ const NAV_STEPS = [
       { box: { left: 1.5, top: 14, width: 11, height: 7 }, t: 'Easy to leave', p: 'The menu takes the full screen, so the way back is always in the same corner.' },
     ],
   },
+];
+
+const NAV_STEPS = [
   {
     t: 'Alerts & Reports moved up',
     p: 'It used to sit inside Settings. People running a live network need it often, so it earned a place in the top bar.',
@@ -535,15 +547,17 @@ const LEARNED = [
   { t: 'Systems are the product', p: 'Screens age; the system built in month one is what made four years of solo delivery possible.' },
 ];
 
-const ROUTE = ['The problem', 'Research', 'Structure', 'Ordering', 'Running it', 'The system', 'Impact'];
+const ROUTE = ['The problem', 'Research', 'Modules', 'Catalogue', 'Order flow', 'Detail page', 'Dashboard', 'The system', 'Impact'];
 
 
 const CHAPTERS = [
   { t: 'The problem', l: 'Ordering one connection used to take about 90 days.' },
   { t: 'Research', l: 'No template to copy, so the understanding had to be built first.' },
-  { t: 'Structure', l: 'Organised around what buyers want to connect, and shipped in order of need.' },
-  { t: 'Ordering', l: 'Six questions in, one guided path out.' },
-  { t: 'Running it', l: 'Once a connection is live, the questions change.' },
+  { t: 'The modules', l: 'Everything the portal has to do, before deciding where any of it goes.' },
+  { t: 'The catalogue', l: 'Somebody opens Our Products. What they see is organised around what they want to connect.' },
+  { t: 'The order flow', l: 'Six questions in, one guided path out.' },
+  { t: 'The detail page', l: 'Once a connection is live, the questions change.' },
+  { t: 'The dashboard', l: 'Every module, order and live service comes back to one screen.' },
   { t: 'The system', l: 'Built in month one, reused for every product since.' },
   { t: 'Impact', l: 'What moved, and what I took from it.' },
 ];
@@ -580,6 +594,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
       <CaseRoute refs={secs} labels={ROUTE} />
 
       <Opening
+        logo={false}
         name="Customer Portal"
         intro="Polarin was a name on a whiteboard in 2022. I was Lightstorm’s first designer, with no telecom background and no template to copy. Four years later it’s live, trusted, and I’ve gone from designing it to running it."
         title="Ordering connectivity, without picking up the phone."
@@ -620,32 +635,29 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Ledger label="Six gaps, six things built" rows={GAPS} />
       </Chapter>
 
-      {/* ---------- structure ---------- */}
+      {/* ---------- the modules, arranged into the navigation ---------- */}
       <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
+        <Split title="First the list, then the menu">
+          <p>The design started with a plain list of modules, not a screen. Then one question sorted it: how often does somebody need this? What’s needed often went up front, in the top bar. The rest went into Settings.</p>
+        </Split>
+        <ModulesToMenu modules={PORTAL_MODULES} />
+        <Split title="Two modules swapped places">
+          <p>The rule also settled the arguments. One module had been buried too deep, and one was taking a space it didn’t need.</p>
+        </Split>
+        <ScreenTour label="The navigation, on real screens" steps={NAV_STEPS} />
+      </Chapter>
+
+      {/* ---------- the catalogue ---------- */}
+      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
         <Split title="Grouped by intent, not by transport">
           <p>Engineering sees transport. A buyer sees a rack here and a cloud there. So the catalogue is organised around what people want to connect.</p>
         </Split>
         <Sorting groups={CATALOGUE} />
-
-        <Split title="Used every day, or set up once">
-          <p>The portal kept gaining places to go, and each one could argue for the top bar. The rule that settled it was how often people need it. Frequent work stays up front, and everything else lives in Settings.</p>
-        </Split>
-        <NavLayers top={NAV_TOP} groups={NAV_SETTINGS} />
-        <ScreenTour label="The navigation, on real screens" steps={NAV_STEPS} />
-
-        <Split title="The first screen is a map">
-          <p>Before anyone asks about speed or price, they ask “are you in my data centre?” So the dashboard answers that first, and a new account opens on a way in rather than an empty table.</p>
-        </Split>
-        <ScreenTour label="The dashboard" steps={[{ t: 'The dashboard', p: 'Where a customer lands, on day one and every day after.', src: '/cp/cp-home.webp', alt: 'The Polarin dashboard with a globe of locations, data centre search and quick setup', items: HOME_ANATOMY }]} />
-
-        <Split title="Seven modules, one designer">
-          <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
-        </Split>
-        <Ledger rows={MODULES} />
+        <ScreenTour label="The catalogue" steps={CATALOGUE_STEPS} />
       </Chapter>
 
-      {/* ---------- ordering ---------- */}
-      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
+      {/* ---------- the order flow ---------- */}
+      <Chapter innerRef={at(4)} n="05" title={CHAPTERS[4].t} lede={CHAPTERS[4].l}>
         <Split title="Connectivity is complex. The experience shouldn’t be." tag="The problem" tone="problem">
           <p>“I know what I need to connect. I shouldn’t need to understand the entire network behind it.” The goal: from intent to live network in minutes, in four guided steps.</p>
         </Split>
@@ -686,8 +698,8 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         </div>
       </Chapter>
 
-      {/* ---------- running it ---------- */}
-      <Chapter innerRef={at(4)} n="05" title={CHAPTERS[4].t} lede={CHAPTERS[4].l}>
+      {/* ---------- the detail page ---------- */}
+      <Chapter innerRef={at(5)} n="06" title={CHAPTERS[5].t} lede={CHAPTERS[5].l}>
         <Split title="Ordering happens once. Running it never stops." tag="The problem" tone="problem">
           <p>“The order was the easy part. Now I have seventeen of these, and no idea which one is down.” Before this, the answer lived in an email thread or a call to the NOC.</p>
         </Split>
@@ -709,12 +721,25 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <ScreenTour label="Switching to a long term" steps={LONG_TERM_STEPS} />
       </Chapter>
 
+      {/* ---------- the dashboard ---------- */}
+      <Chapter innerRef={at(6)} n="07" title={CHAPTERS[6].t} lede={CHAPTERS[6].l}>
+        <Split title="The first screen is a map">
+          <p>Before anyone asks about speed or price, they ask “are you in my data centre?” So the dashboard answers that first, and a new account opens on a way in rather than an empty table.</p>
+        </Split>
+        <ScreenTour label="The dashboard" steps={[{ t: 'The dashboard', p: 'Where a customer lands, on day one and every day after.', src: '/cp/cp-home.webp', alt: 'The Polarin dashboard with a globe of locations, data centre search and quick setup', items: HOME_ANATOMY }]} />
+      </Chapter>
+
       {/* ---------- the system ---------- */}
-      <Chapter innerRef={at(5)} n="06" title={CHAPTERS[5].t} lede={CHAPTERS[5].l}>
+      <Chapter innerRef={at(7)} n="08" title={CHAPTERS[7].t} lede={CHAPTERS[7].l}>
         <Split title="One system, every product">
           <p>A growing product line and one designer only works if a new product is an assembly job. A new product doesn’t get a new design; it gets one step’s worth of fields.</p>
         </Split>
         <DesignSystemLive />
+
+        <Split title="Built in order of need, by one designer">
+          <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
+        </Split>
+        <Ledger rows={MODULES} />
 
         <Split title="Scroll through the product">
           <p>The screens customers live in, moving.</p>
@@ -730,7 +755,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
       </Chapter>
 
       {/* ---------- impact ---------- */}
-      <Chapter innerRef={at(6)} n="07" title={CHAPTERS[6].t} lede={CHAPTERS[6].l}>
+      <Chapter innerRef={at(8)} n="09" title={CHAPTERS[8].t} lede={CHAPTERS[8].l}>
         <NinetyDays />
         <div className="dps-stats">
           {IMPACT.map((d) => (

@@ -69,10 +69,10 @@ export function Split({ title, tag, tone, children }) {
 
 /* the opening every story shares: logo, small name, intro, the huge title
    over a faint hand-drawn loop, chips and three facts */
-export function Opening({ name, intro, title, chips, facts }) {
+export function Opening({ name, intro, title, chips, facts, logo = true }) {
   return (
     <header className="dps-open">
-      <img className="cp-logo dps-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" />
+      {logo ? <img className="cp-logo dps-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" /> : null}
       <p className="dps-kicker">{name}</p>
       <p className="dps-intro">{intro}</p>
       <div className="dps-title-wrap">
