@@ -201,7 +201,7 @@ export default function Studio() {
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>A feature on Polarin</div>
             <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Alert Management</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>The network speaks up first. 20% increase in VISTA add‑on selection.</p>
+            <p className="st-sub" style={{ marginTop: 12 }}>For the hours nobody’s looking. 20% increase in VISTA add‑on selection.</p>
             <Pills used={['Design', 'Define']} />
             <a href={study('Alert Management')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
           </div>

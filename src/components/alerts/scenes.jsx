@@ -5,7 +5,8 @@ import { Lines } from '../customerportal/scenes';
 
 /* The drawn parts of the Alert Management story:
 
-     FirstToKnow  the same slow link twice: without a rule, then with one
+     WhileAway    a day on the network, and how little of it anyone sees
+     Shift        monitoring you visit, next to monitoring that reaches you
      RuleLab      write a rule and see which spikes it would tell you about
      Scenarios    one feature, and what each kind of customer meets
      Message      an alert and its recovery, taken apart
@@ -23,85 +24,119 @@ const prefersStill = typeof window !== 'undefined'
 
 /* ---------- the problem ---------- */
 
-const FIRST = [
-  { t: 'A link starts to slow down.', p: 'Right now, nobody knows.' },
-  { t: 'Their users notice first.', p: 'An application feels slow. Somebody asks the network team why.' },
-  { t: 'Then they call us.', p: 'By this point the customer is already affected.' },
-  { t: 'It clears. Nobody says so.', p: 'No message, no closure. They keep checking.' },
-  { t: 'The same link, with a rule on it.', p: 'Polarin speaks first, before anyone has to ask.' },
-  { t: 'And it says when it’s over.', p: 'Every alert that clears gets a second message.' },
+const AWAY = [
+  { t: 'A network runs all day.', p: 'A customer opens Polarin, sees that everything is fine, and gets back to work.' },
+  { t: 'Nobody sits and watches it.', p: 'They shouldn’t have to. But monitoring only helps while someone is looking.' },
+  { t: 'Trouble doesn’t wait for a visit.', p: 'It lands in the hours between. The customer finds out when their own users do.' },
+  { t: 'So they take a precaution.', p: 'One rule, set on a day when nothing is wrong. Then they close the tab.' },
+  { t: 'Now the network comes to them.', p: 'The alert goes out while Polarin is closed, early enough to act on.' },
+  { t: 'Covered, even when nobody’s looking.', p: 'That’s worth more than another chart. It became the case for VISTA Premium.' },
 ];
 
-/* the slow spell: 0 healthy, 1 at its worst */
-const spell = (u) => ease(span(u, 0.18, 0.34)) * (1 - ease(span(u, 0.68, 0.82)));
+/* one day, left to right. visits: when the customer has Polarin open */
+const VISITS = [[0.08, 0.17], [0.8, 0.88]];
 const LEVEL = 0.5;
+const spell = (u) => ease(span(u, 0.4, 0.47)) * (1 - ease(span(u, 0.6, 0.68)));
 
-export function FirstToKnow() {
+export function WhileAway() {
   const at = useRef(0);
-  const [ref, step] = useScene({ steps: FIRST.length, onFrame: (p) => { at.current = p; } });
+  const [ref, step] = useScene({ steps: AWAY.length, onFrame: (p) => { at.current = p; } });
   const draw = (g, w, h, t, dt, still) => {
     const p = still ? 1 : at.current;
-    const again = p >= 4 / 6;
-    const q = again ? span(p, 4 / 6, 0.95) : span(p, 0, 4 / 6);
-    const Y = (u) => h * mix(0.72, 0.3, spell(u) + wob(u * 34, 2) * 0.09);
+    /* the day plays over the first three steps, and trouble lands in the third */
+    const q = p < 1 / 3 ? p * 3 * 0.4 : 0.4 + span(p, 1 / 3, 0.48) * 0.6;
+    const rule = ease(span(p, 0.52, 0.6));
+    const alert = ease(span(p, 0.68, 0.76));
+    const clear = ease(span(p, 0.76, 0.82));
+    const all = ease(span(p, 0.85, 0.95));
     const X = (u) => u * (w - 12);
-    const line = h * mix(0.72, 0.3, LEVEL);
+    const Y = (u) => h * mix(0.68, 0.34, spell(u) + wob(u * 40, 2) * 0.08);
+    const line = h * mix(0.68, 0.34, LEVEL);
+    const top = h * 0.2;
+    const foot = h * 0.8;
+    const hand = '500 26px Caveat, cursive';
+    const text = (s, x, y, color, font) => {
+      g.font = font; g.fillStyle = color; g.textAlign = 'left';
+      const tw = g.measureText(s).width;
+      g.fillText(s, clamp(x - tw / 2, 0, w - tw), y);
+    };
 
-    if (again) {
-      g.setLineDash([6, 7]);
-      g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1.5;
-      g.beginPath(); g.moveTo(0, line); g.lineTo(w, line); g.stroke();
-      g.setLineDash([]);
-      g.fillStyle = '#A9A9B0'; g.textAlign = 'left'; g.font = "500 26px Caveat, cursive";
-      g.fillText('your level', 4, line - 12);
+    VISITS.forEach(([a, b]) => {
+      const on = span(q, a, b);
+      if (!on) return;
+      g.fillStyle = 'rgba(255,255,255,.13)';
+      g.fillRect(X(a), top, (X(b) - X(a)) * on, foot - top);
+      g.globalAlpha = on * (1 - (w < 560 ? alert : all)); /* narrow: make room for 'Back to normal' */
+      text('Polarin open', X((a + b) / 2), foot + 32, '#A9A9B0', hand);
+      g.globalAlpha = 1;
+    });
+    if (all) { g.fillStyle = `rgba(39,211,162,${0.13 * all})`; g.fillRect(0, top, w * all, foot - top); }
+
+    if (rule) {
+      g.setLineDash([6, 7]); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(X(0.12), line); g.lineTo(mix(X(0.12), w, rule), line); g.stroke(); g.setLineDash([]);
     }
     g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
-    const N = 260;
+    const N = 280;
     for (let i = 0; i < N * q; i += 1) {
       const a = i / N;
       const b = Math.min(q, (i + 1.4) / N);
-      g.strokeStyle = again && Y(a) < line ? RED : '#FFFFFF';
+      const seen = VISITS.some(([c, d]) => a >= c && a <= d);
+      const grey = Math.round(mix(98, 255, all));
+      g.strokeStyle = alert && Y(a) < line ? RED : seen ? '#FFFFFF' : `rgb(${grey},${grey},${grey})`;
       g.beginPath(); g.moveTo(X(a), Y(a)); g.lineTo(X(b), Y(b)); g.stroke();
     }
-    g.fillStyle = again && Y(q) < line ? RED : '#FFFFFF';
-    g.beginPath(); g.arc(X(q), Y(q), 6, 0, 7); g.fill();
 
-    const marks = again
-      ? [[0.37, 'Alert sent', RED, -1], [0.8, 'Back to normal', GREEN, 1]]
-      : [[0.4, 'users notice', '#FFFFFF', -1], [0.6, 'they call us', '#FFFFFF', -1], [0.86, 'silence', '#77777E', 1]];
-    marks.forEach(([u, label, color, side]) => {
-      const on = ease(span(q, u, u + 0.05));
+    const unseen = ease(span(q, 0.55, 0.65)) * (1 - alert);
+    if (unseen) { g.globalAlpha = unseen; text('nobody’s looking', X(0.535), h * 0.34 - 34, '#FFFFFF', '500 29px Caveat, cursive'); g.globalAlpha = 1; }
+
+    [[rule, 0.12, line, 'rule set', '#FFFFFF', -1], [alert, 0.49, Y(0.49), 'Alert sent', RED, -1], [clear, 0.68, Y(0.68), 'Back to normal', GREEN, 1]].forEach(([on, u, y, label, color, side]) => {
       if (!on) return;
       const x = X(u);
-      const y = Y(u);
-      /* a narrow screen has no room for two labels side by side */
-      const end = y + side * (w < 520 && label === 'they call us' ? 100 : 58) * on;
+      const end = y + side * 44 * on;
       g.globalAlpha = on;
       g.strokeStyle = color; g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(x, y); g.lineTo(x, end); g.stroke();
-      g.fillStyle = color;
-      g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
-      if (again && !still) {
+      g.fillStyle = color; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
+      text(label, x, side < 0 ? end - 12 : end + 24, color, color === '#FFFFFF' ? hand : "600 19px 'Inter Tight', sans-serif");
+      if (color !== '#FFFFFF' && !still) {
         const r = (t * 0.8 + u) % 1;
         g.globalAlpha = on * (1 - r) * 0.6;
         g.beginPath(); g.arc(x, y, 6 + r * 26, 0, 7); g.stroke();
-        g.globalAlpha = on;
       }
-      const big = again;
-      g.font = big ? "600 19px 'Inter Tight', sans-serif" : '500 29px Caveat, cursive';
-      const tw = g.measureText(label).width;
-      g.textAlign = 'left';
-      g.fillText(label, clamp(x - tw / 2, 0, w - tw), side < 0 ? end - 12 : end + 26);
       g.globalAlpha = 1;
     });
   };
   return (
     <section className="cpx-pin cpx-dark amx-first" ref={ref} style={{ '--len': 5 }}>
       <div className="cpx-stage">
-        <Canvas draw={draw} label="A line charting one network link. The first time it goes bad, users notice, then the customer calls, then it clears in silence. The second time a rule is watching: an alert is sent early, and a second message says it is back to normal." />
-        <Lines items={FIRST} step={step} />
+        <Canvas draw={draw} label="One day on a network. The customer has Polarin open twice, briefly, and trouble lands in between. Once a rule is set, an alert is sent at that moment, a second message says it is back to normal, and the whole day is covered." />
+        <Lines items={AWAY} step={step} />
       </div>
     </section>
+  );
+}
+
+/* what changes, for the customer and for the business */
+const SHIFT = [
+  { t: 'Monitoring you visit', rows: [['When it helps', 'While someone is looking'], ['Who moves first', 'The customer'], ['At checkout', 'Nice to have, easy to skip']] },
+  { t: 'Monitoring that reaches you', on: true, rows: [['When it helps', 'All day'], ['Who moves first', 'The network'], ['At checkout', 'Protection, a reason to pay']] },
+];
+
+export function Shift() {
+  const [ref] = useScene({ range: 'view' });
+  return (
+    <div className="amx-shift" ref={ref}>
+      {SHIFT.map((s) => (
+        <div key={s.t} className={s.on ? 'on' : undefined}>
+          <h4>{s.t}</h4>
+          <div className="day" aria-hidden="true">
+            {s.on ? <i style={{ left: 0, width: '100%' }} /> : VISITS.map(([a, b]) => <i key={a} style={{ left: `${a * 100}%`, width: `${(b - a) * 100}%` }} />)}
+          </div>
+          <dl>{s.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </div>
+      ))}
+    </div>
   );
 }
 

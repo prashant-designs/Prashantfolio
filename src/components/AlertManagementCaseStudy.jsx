@@ -6,7 +6,7 @@ import '../story/alerts.css';
 import { CaseNav, Chapter, Columns, Ledger, Opening, Split } from '../story/StoryKit';
 import ScreenTour from '../story/ScreenTour';
 import IMG_SIZES from '../img-sizes.json';
-import { FirstToKnow, Message, RuleLab, Scenarios, SixForFive } from './alerts/scenes';
+import { Message, RuleLab, Scenarios, Shift, SixForFive, WhileAway } from './alerts/scenes';
 
 /* ---- Alert Management, a feature on Polarin ------------------------------
    Defining to delivering: the problem, the rule, who it has to work for, the
@@ -48,15 +48,15 @@ const CREATE = [
       { box: { left: 3, top: 26.6, width: 94, height: 18.4 }, t: 'Pick a level, or type one', p: 'Presets for people who want a sensible start. Custom for people who know their number.' },
       { box: { left: 3, top: 46.7, width: 60, height: 7.3 }, t: 'Hold for', p: 'The one setting that keeps alerts quiet enough to trust.' },
       { box: { left: 3, top: 55.7, width: 94, height: 8 }, t: 'Many services, one rule', p: 'Write it once and point it at everything that matters.' },
-      { box: { left: 3, top: 68.3, width: 94, height: 23 }, t: 'In the app always, by email if you like', p: 'The in-app alert can’t be switched off. Email brings in people who aren’t logged in.' },
+      { box: { left: 3, top: 68.3, width: 94, height: 23 }, t: 'By email, for when they’re away', p: 'No Polarin login needed to get it. The in-app alert is always on as well.' },
     ],
   },
 ];
 
 const FIRES = [
   {
-    t: 'It starts at the bell',
-    p: 'The same alert also shows on the dashboard and the service page, and goes out by email.',
+    t: 'And when they are on Polarin',
+    p: 'The same alert waits at the bell, on the dashboard and on the service page.',
     src: '/cp/cp-home.webp',
     alt: 'The Polarin dashboard with a notification dot on the bell',
     items: [{ box: { left: 83.4, top: 1, width: 5, height: 7 }, t: 'A dot, on every page', p: 'Wherever they are in the portal, something new shows up here.' }],
@@ -112,7 +112,7 @@ const HANDED = [
 ];
 
 const WATCH = [
-  { t: 'Do they come back?', p: 'A portal people open when something breaks should become one that brings them in.' },
+  { t: 'Do they come back?', p: 'An alert should bring people in at the right moment, not leave them to check.' },
   { t: 'Did an alert bring them?', p: 'Every alert links into Polarin, so those visits can be counted.' },
   { t: 'Did they bring others?', p: 'New recipients become new users.' },
 ];
@@ -133,19 +133,23 @@ export default function AlertManagementCaseStudy({ onPrev, onNext, idx, total })
       <Opening
         logo={false}
         name="Alert Management"
-        intro="A feature on Polarin that watches a customer’s network and tells them when something needs attention. I took it from defining to delivering. It also gave customers a reason to choose VISTA Premium, our paid monitoring add-on."
-        title="The network speaks up first."
-        chips={['Product definition', 'Interaction design', 'Pricing tier', 'Delivery']}
+        intro="Customers aren’t on Polarin all day. With alerts, they set a rule once as a precaution, and the network tells them when it needs them. I took the feature from defining to delivering, inside VISTA Premium, our paid monitoring add-on."
+        title="For the hours nobody’s looking."
+        chips={['Proactive alerts', 'Product definition', 'Interaction design', 'Delivery']}
         facts={[['My role', 'Product and design, end to end'], ['Built into', 'VISTA Premium'], ['Result', '20% increase in VISTA add-on selection']]}
       />
 
-      <Chapter innerRef={at(0)} n="01" title="The problem" lede="We only heard about a problem once a customer was already living with it.">
-        <FirstToKnow />
+      <Chapter innerRef={at(0)} n="01" title="The problem" lede="We could show a customer their network. Only while they had Polarin open.">
+        <WhileAway />
+        <Split title="From something you check to something that covers you">
+          <p>Alerts are like a smoke alarm. Nobody buys one to look at it. The value is in all the time you don’t have to think about it, and that changes what Premium is worth.</p>
+        </Split>
+        <Shift />
       </Chapter>
 
-      <Chapter innerRef={at(1)} n="02" title="The rule" lede="The whole feature had to fit in one sentence a customer could say out loud.">
+      <Chapter innerRef={at(1)} n="02" title="The rule" lede="A precaution is only set if it’s easy. So the whole feature had to fit in one sentence.">
         <Split title="Quiet enough to trust">
-          <p>An alert for every small spike gets ignored by the end of the week. So a rule waits: the problem has to last before anyone hears about it. Try it on eight sample hours.</p>
+          <p>If alerts are going to follow someone out of the portal, each one has to be worth it. So a rule waits: the problem has to last before anyone hears about it. Try it on eight sample hours.</p>
         </Split>
         <RuleLab />
         <Split title="Five decisions that shaped it">
@@ -158,13 +162,13 @@ export default function AlertManagementCaseStudy({ onPrev, onNext, idx, total })
         <Scenarios />
       </Chapter>
 
-      <Chapter innerRef={at(3)} n="04" title="The screens" lede="Write a rule, get told, look back.">
+      <Chapter innerRef={at(3)} n="04" title="The screens" lede="Set it, leave, get told, look back.">
         <ScreenTour label="Writing a rule" steps={CREATE} />
-        <ScreenTour label="When an alert fires" steps={FIRES} />
-        <Split title="Three answers in every message">
-          <p>Whoever reads it may not be a network engineer. So every message, in the app or by email, answers the same three questions in the same order.</p>
+        <Split title="It has to make sense away from Polarin">
+          <p>It may be read on a phone, between two meetings, by someone who isn’t a network engineer. So every message answers the same three questions, and says when it’s over.</p>
         </Split>
         <Message />
+        <ScreenTour label="When they are on Polarin" steps={FIRES} />
         <ScreenTour label="Looking back" steps={HISTORY} />
       </Chapter>
 
@@ -176,9 +180,9 @@ export default function AlertManagementCaseStudy({ onPrev, onNext, idx, total })
         <ScreenTour label="Edge cases" steps={EDGES} />
       </Chapter>
 
-      <Chapter innerRef={at(5)} n="06" title="Premium" lede="Alerts only work on Premium services, so every customer who wants one meets the upgrade.">
+      <Chapter innerRef={at(5)} n="06" title="Premium" lede="A chart is easy to skip at checkout. Cover for the hours you’re away is easier to say yes to.">
         <Split title="While they’re ordering">
-          <p>New customers meet VISTA as a step in the order. The free plan stays a real option beside it.</p>
+          <p>New customers meet VISTA as a step in the order, when they’re already thinking about what could go wrong. The free plan stays a real option beside it.</p>
         </Split>
         <Door src="/am/am-vista.webp" alt="The VISTA add-on in the order flow, with Standard and Premium side by side" />
         <Split title="On a service they already run">
@@ -189,6 +193,9 @@ export default function AlertManagementCaseStudy({ onPrev, onNext, idx, total })
           <p>Picking services for a rule is where a customer says which links matter. The ones without Premium stay in the list with an upgrade beside them.</p>
         </Split>
         <SixForFive />
+        <Split title="Why I think it worked">
+          <p>Premium used to be worth something when a customer looked at it. Alerts made it worth something the rest of the day too. The customer gets time to act, and Polarin earns from a service they don’t have to remember to use.</p>
+        </Split>
         <Split title="What I’d watch next">
           <p>Selection is the first sign. These say whether alerts keep earning their place.</p>
         </Split>
