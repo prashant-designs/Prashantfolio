@@ -398,30 +398,6 @@ const CATALOGUE_STEPS = [
   },
 ];
 
-const NAV_STEPS = [
-  {
-    t: 'Alerts & Reports moved up',
-    p: 'It used to sit inside Settings. People running a live network need it often, so it earned a place in the top bar.',
-    src: '/cp/cp-alerts.webp',
-    alt: 'Alerts & Reports selected in the top bar, with a short side menu for alerts and reports beside the alert rules',
-    items: [
-      { box: { left: 53.8, top: 1.5, width: 11.4, height: 6.8 }, t: 'One click, from any page', p: 'When something is wrong, nobody should have to go looking through Settings.' },
-      { box: { left: 1, top: 10, width: 12.5, height: 31.5 }, t: 'A menu of its own', p: 'Alert rules first, then reports by service: ports, virtual connections and DCI Wave.' },
-    ],
-  },
-  {
-    t: 'Invoices moved into Settings',
-    p: 'Paying a bill isn’t everyday work. Invoices left the top bar, and now sit next to the billing profile they belong to.',
-    src: '/cp/cp-settings.webp',
-    alt: 'Settings open on Invoices, with a side menu grouped into Organisation, Billing, Personal and Integration. Invoice details are blanked out',
-    items: [
-      { box: { left: 1, top: 32.5, width: 12.5, height: 14 }, t: 'Billing, in one group', p: 'Who gets billed and what they were billed, side by side.' },
-      { box: { left: 1, top: 10, width: 12.5, height: 57.5 }, t: 'Set up once, checked now and then', p: 'The organisation, its people, its bills and its developer access, in four short groups.' },
-      { box: { left: 24, top: 1.5, width: 52.5, height: 6.8 }, t: 'The top bar stays put', p: 'Being deep in Settings doesn’t move anything else. The way back to daily work is always in view.' },
-    ],
-  },
-];
-
 const CLOUD_STEPS = [
   {
     step: 'Clouds',
@@ -641,10 +617,6 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <p>The design started with a plain list of modules, not a screen. Then one question sorted it: how often does somebody need this? What’s needed often went up front, in the top bar. The rest went into Settings.</p>
         </Split>
         <ModulesToMenu modules={PORTAL_MODULES} />
-        <Split title="Two modules swapped places">
-          <p>The rule also settled the arguments. One module had been buried too deep, and one was taking a space it didn’t need.</p>
-        </Split>
-        <ScreenTour label="The navigation, on real screens" steps={NAV_STEPS} />
       </Chapter>
 
       {/* ---------- the catalogue ---------- */}
