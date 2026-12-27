@@ -1,67 +1,71 @@
-/* The process row (Process.jsx). The portrait's hands reach 128px into the
-   first tile and a little of the second, so every stage starts below them. */
-.pr { --t: 0s; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none; background: var(--line); }
-.pr-step { display: flex; flex-direction: column; min-height: 540px; padding: 128px 40px 44px; box-sizing: border-box; background: #FFF; }
-.pr-define { background: var(--fill); }
-.pr-design { --t: 1.3s; }
-.pr-proto { --t: 2.5s; }
-.pr-build { --t: 3.9s; background: #000; color: #F5F5F7; }
-.pr-step.again { --t: 0s; }
+/* The process stack (Process.jsx, ProcessSheets.jsx). A tall section with a
+   pinned view: the scroll drives the stack. */
+.pr { grid-column: 1 / -1; position: relative; height: 420vh; background: var(--fill); color: var(--ink); transition: background .7s, color .7s; }
+.pr.done { background: #000; color: #F5F5F7; }
+.pr-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(300px, 31%) minmax(0, 1fr); overflow: hidden; }
 
-.pr-stage { flex: 1; display: flex; align-items: center; }
-.pr-name { margin: 0; font-size: clamp(28px, 2.6vw, 38px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: inherit; }
-.st .pr-note { margin: 12px 0 0; min-height: 3em; max-width: 17em; font-size: 15px; line-height: 1.5; color: var(--grey); }
-.pr-build .pr-note { color: #A1A1A6; }
+.pr-list { align-self: end; margin: 0; padding: 0 0 clamp(40px, 8vh, 80px) clamp(28px, 6vw, 88px); list-style: none; }
+.pr-name { display: block; padding: 5px 0; border: 0; background: none; font: inherit; font-size: clamp(32px, 3.5vw, 52px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.08; color: #8E8E93; text-align: left; transition: color .4s; }
+button.pr-name { cursor: pointer; }
+.pr-list li.on .pr-name, .pr button.pr-name:hover { color: inherit; }
+.pr-note { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1), opacity .4s; opacity: 0; visibility: hidden; }
+.pr-list li.on .pr-note { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+.st .pr-note p { overflow: hidden; margin: 0; max-width: 17em; font-size: 17px; line-height: 1.45; color: var(--grey); }
+.st .pr-note p::after { content: ''; display: block; height: 14px; }
+.st .pr.done .pr-note p { color: #A1A1A6; }
 
-/* one button, one size, all the way across */
-.pr-btn, .pr-said { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: min(100%, 232px); height: 68px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+.pr-space { display: grid; place-items: center; perspective: 2600px; cursor: grab; touch-action: pan-y; user-select: none; min-width: 0; }
+.pr-space:active { cursor: grabbing; }
+.pr-stack { position: relative; transform-style: preserve-3d; }
+.pr-sheet { position: absolute; inset: 0; border-radius: 1.25% / 2.3%; will-change: transform, opacity; }
+.pr-sheet svg, .pr-sheet img { display: block; width: 100%; height: 100%; border-radius: inherit; }
+/* each sheet throws a soft shadow on the one below */
+.pr-sheet { box-shadow: 0 0 0 1px rgba(0,0,0,.09), -30px 40px 70px -20px rgba(0,0,0,.20); }
+.pr-s-define { background: #FFF; }
+.pr-s-design { background: rgba(255,255,255,.80); }
+.pr-s-proto { background: rgba(240,240,243,.94); }
 
-/* define: only words, and a caret */
-.pr-said { justify-content: flex-start; font-weight: 500; }
-.pr-said span { display: block; padding-right: 3px; border-right: 2px solid var(--ink); line-height: 1.4; }
-
-/* design: an outline, held by its handles */
-.pr-drawn { border: 1.5px solid var(--ink); }
-.pr-frame { position: absolute; inset: -9px; border: 1px solid #0D99FF; }
-.pr-frame i { position: absolute; width: 7px; height: 7px; box-sizing: border-box; background: #FFF; border: 1px solid #0D99FF; }
-.pr-frame i:nth-child(1) { left: -4px; top: -4px; }
-.pr-frame i:nth-child(2) { right: -4px; top: -4px; }
-.pr-frame i:nth-child(3) { left: -4px; bottom: -4px; }
-.pr-frame i:nth-child(4) { right: -4px; bottom: -4px; }
-
-/* prototype: grey, but it gives when you press it */
-.pr-press { background: var(--bar); }
-.pr-cursor { position: absolute; right: 14px; bottom: -14px; }
-
-/* build: live */
-.pr-live { gap: 10px; background: #FFF; color: var(--ink); }
-.pr-dot { width: 8px; height: 8px; border-radius: 50%; background: #30B65A; }
+/* define */
+.need rect { fill: #F5F5F7; stroke: #AEAEB2; stroke-width: 1.5; stroke-dasharray: 7 6; }
+.need text { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; fill: #1D1D1F; }
+.need path { fill: none; stroke: #1D1D1F; stroke-width: 4; stroke-dasharray: 40; }
+/* design */
+.wire { fill: none; stroke: #1D1D1F; stroke-width: 2.6; }
+.wire.solid > rect { fill: #FFF; }
+.pick rect { fill: none; stroke: #0D99FF; stroke-width: 2.5; }
+.pick .grip { fill: #FFF; }
+.pick .tag { fill: #0D99FF; stroke: none; }
+.pick text { font-size: 18px; font-weight: 600; fill: #FFF; }
+/* prototype */
+.noodle { fill: none; stroke: #0D99FF; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.noodle circle { fill: #FFF; }
+.hand { fill: #1D1D1F; stroke: #FFF; stroke-width: 3; stroke-linejoin: round; transform: translate(268px, 492px); }
+.tapped { transform-box: fill-box; transform-origin: center; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pr:not(.on) .pr-stage { opacity: 0; }
-  .pr.on .pr-said span { overflow: hidden; animation: pr-type 1s var(--t) steps(13) both, pr-caret 1.1s calc(var(--t) + 1s) step-end 3; }
-  .pr.on .pr-drawn { animation: pr-draw .8s var(--t) cubic-bezier(.6,0,.2,1) both; }
-  .pr.on .pr-frame { animation: pr-in .2s var(--t) both; }
-  .pr.on .pr-press { animation: pr-in .3s var(--t) both, pr-give .36s calc(var(--t) + .85s) ease-in-out; }
-  .pr.on .pr-cursor { animation: pr-reach .8s var(--t) cubic-bezier(.3,0,.1,1) both; }
-  .pr.on .pr-live { animation: pr-fill .6s var(--t) cubic-bezier(.6,0,.2,1) both; }
-  .pr.on .pr-dot { animation: pr-pop .45s calc(var(--t) + .5s) cubic-bezier(.3,1.6,.5,1) both; }
+  .pr-s-define.on .need path { animation: pr-tick .5s calc(.3s + var(--i) * .22s) ease-out backwards; }
+  .pr-s-design.on .wire > *, .pr-s-design.on .wire g > * { animation: pr-line 1.3s cubic-bezier(.5,0,.2,1) backwards; }
+  .pr-s-design.on .pick { animation: pr-show .3s 1.1s backwards; }
+  .pr-s-proto.on .hand { animation: pr-reach .9s .1s cubic-bezier(.3,0,.1,1) backwards; }
+  .pr-s-proto.on .tapped { animation: pr-give .4s .95s ease-in-out; }
+  .pr-s-proto.on .noodle path, .pr-s-proto.on .noodle circle { animation: pr-line .8s 1.2s cubic-bezier(.5,0,.2,1) backwards, pr-show .1s 1.2s backwards; }
+  .pr-s-proto.on .noodle path:nth-child(2), .pr-s-proto.on .noodle .tip { animation-delay: 1.7s; }
 }
-@keyframes pr-type { from { max-width: 0; } to { max-width: 232px; } }
-@keyframes pr-caret { 50% { border-color: transparent; } }
-@keyframes pr-draw { from { clip-path: inset(-14px 100% 100% -14px); } to { clip-path: inset(-14px); } }
-@keyframes pr-in { from { opacity: 0; } }
-@keyframes pr-reach { from { opacity: 0; transform: translate(64px, 72px); } }
-@keyframes pr-give { 50% { transform: scale(.95); background: #D2D2D7; } }
-@keyframes pr-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes pr-pop { from { transform: scale(0); } }
+@keyframes pr-tick { from { stroke-dashoffset: 40; } }
+@keyframes pr-line { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes pr-show { from { opacity: 0; } }
+@keyframes pr-reach { from { transform: translate(620px, 660px); } }
+@keyframes pr-give { 50% { transform: scale(.94); } }
 
-@media (max-width: 1200px) { .st .pr-note { min-height: 4.5em; } }
-
-/* small screens: two by two, and the hands no longer overlap the row */
 @media (max-width: 900px) {
-  .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pr-step { min-height: 300px; padding: 24px 24px 28px; }
-  .pr-btn, .pr-said { height: 52px; font-size: 16px; }
-  .st .pr-note { font-size: 14px; }
+  .pr { height: 380vh; }
+  .pr-pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .pr-space { order: -1; }
+  .pr-list { padding: 0 24px 36px; }
+  .pr-name { font-size: 30px; }
+  .st .pr-note p { font-size: 15px; }
 }
+
+/* reduced motion: the open stack, with every step spelled out */
+.pr.still { height: auto; }
+.pr.still .pr-pin { position: relative; height: auto; min-height: 100svh; }
