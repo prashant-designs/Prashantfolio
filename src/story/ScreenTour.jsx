@@ -32,8 +32,9 @@ function shot(step, box, vw, vh) {
   const bw = (box.width / 100) * w;
   const bh = (box.height / 100) * h;
   const fill = Math.max(1, vh / h);
-  /* never enlarge a screen much past its own pixels, or it goes soft */
-  const most = Math.max(fill, clamp((1.12 * iw) / w, 1.25, 2.4));
+  /* the screens are saved at twice their design size. Zoom to about the design
+     size, so they stay sharp on high-density displays */
+  const most = Math.max(fill, clamp((1.12 * iw) / 2 / w, 1.25, 2.4));
   const z = step.panel ? 1 : clamp(Math.min((vw * 0.86) / bw, (vh * 0.78) / bh), fill, most);
   const cx = ((box.left + box.width / 2) / 100) * w * z;
   const cy = ((box.top + box.height / 2) / 100) * h * z;

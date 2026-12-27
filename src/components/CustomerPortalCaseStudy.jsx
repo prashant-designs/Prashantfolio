@@ -398,7 +398,7 @@ const CLOUD_STEPS = [
   {
     step: 'Configure',
     t: 'Speed, term and payment together',
-    p: 'They change each other’s price, so they share one screen. Shown here on a DCI Layer 2/3 order, which uses the same step.',
+    p: 'They change each other’s price, so they share one screen.',
     src: '/cp/cp-configure.webp',
     alt: 'The configure step with rate limit, subscription term, payment options and price summary',
     items: [
