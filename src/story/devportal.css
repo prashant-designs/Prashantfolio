@@ -168,13 +168,9 @@
 .dpx-stream canvas { height: clamp(380px, 44vw, 500px); } .dpx-stream .ctl { display: grid; grid-template-columns: auto minmax(160px, 300px) 1fr; gap: 28px; align-items: center; margin-top: 28px; } .dpx-stream label { font-size: 17px; font-weight: 600; } .dpx input[type="range"] { accent-color: #1D1D1F; height: 32px; margin: 0; cursor: pointer; } .dpx .dpx-stream .ctl p { min-height: 3em; display: flex; align-items: center; font-size: 17px; line-height: 1.4; color: #48484A; } .dpx .dpx-stream .ctl .wait { color: #B44A00; font-weight: 600; }
 
 /* ---------- between chapters ---------- */
-.dpx-stitch { padding-top: 150px; overflow-x: clip; } .dpx-stitch .run { position: relative; } .dpx-stitch .w { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); height: 440px; }
-.dpx .dpx-stitch p { max-width: 20ch; padding-top: 6px; font-size: clamp(27px, 3.1vw, 43px); font-weight: 600; line-height: 1.12; letter-spacing: -0.035em; }
-.dpx-stitch svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .dpx-stitch { --d: clamp(0, (var(--p, 0) - .2) * 4.4, 1); }
-.dpx-stitch path { fill: none; stroke-linecap: round; stroke-dasharray: 1000 1200; stroke-dashoffset: calc(1000 - var(--d) * 1000); } .dpx-stitch .sh { stroke: rgba(0, 0, 0, .09); stroke-width: 15; transform: translate(5px, 12px); } .dpx-stitch .c1 { stroke: #1A1A1C; stroke-width: 15; } .dpx-stitch .c2 { stroke: #2F2F34; stroke-width: 11; transform: translate(-.6px, -1px); } .dpx-stitch .c3 { stroke: #56565D; stroke-width: 4; transform: translate(-1.4px, -2.6px); }
-.dpx-stitch .go { stroke: var(--green); stroke-width: 6; stroke-dasharray: 46 2200; stroke-dashoffset: calc(46 - var(--d) * 1000); opacity: calc((1 - var(--d)) * 30); }
-.dpx-stitch .joint { position: absolute; right: 9%; top: 205px; padding: 15px 28px; border-radius: 15px; background: linear-gradient(#fff, #F0F0F3 60%, #DCDCE1); box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 16px 26px -10px rgba(0, 0, 0, .35), inset 0 1px 0 #fff; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; } .dpx-stitch .joint::before, .dpx-stitch .joint::after { content: ''; position: absolute; top: 50%; width: 15px; height: 26px; margin-top: -13px; background: repeating-linear-gradient(90deg, #1D1D1F 0 3px, #3A3A3F 3px 5px); } .dpx-stitch .joint::before { right: 100%; border-radius: 5px 0 0 5px; } .dpx-stitch .joint::after { left: 100%; border-radius: 0 5px 5px 0; }
-.dpx-stitch .port { position: absolute; left: 0; bottom: 0; width: 62px; height: 26px; border-radius: 9px; background: linear-gradient(#3A3A3F, #1D1D1F); box-shadow: 0 10px 18px -8px rgba(0, 0, 0, .45); } .dpx-stitch .port::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 20px; height: 4px; margin-left: -10px; border-radius: 2px; background: color-mix(in srgb, var(--green) calc((var(--d) - .97) * 3400%), #6E6E73); }
+/* the pipe sits behind everything; the canvas is only as tall as the view */
+.dps.dpx { position: relative; isolation: isolate; } .dpx-pipe { position: absolute; inset: 0; z-index: -1; pointer-events: none; } .dpx-pipe canvas { position: sticky; top: 0; }
+.dpx-stitch { padding: 190px 0 130px; } .dpx .dpx-stitch p { margin: 0; max-width: 24ch; font-size: clamp(27px, 3.1vw, 43px); font-weight: 600; line-height: 1.12; letter-spacing: -0.035em; } .dpx-stitch .made { display: block; width: fit-content; margin: 56px 0 0 auto; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
 .dpx-head.linked.dps-ch { padding-top: 44px; }
 
 /* ---------- frontend ---------- */
@@ -204,7 +200,7 @@
 
 
 /* ---------- ending ---------- */
-.dpx-end { margin-top: 200px !important; padding-top: 160px; border-top: 1px solid var(--line); } .dpx-end h2 { max-width: 14ch; font-size: clamp(44px, 6.4vw, 90px); font-weight: 700; line-height: .97; letter-spacing: -0.045em; } .dpx .dpx-end > p { margin-top: 28px; max-width: 54ch; font-size: 19px; line-height: 1.55; color: #48484A; }
+.dpx-end { margin-top: 200px !important; padding-top: 160px; } .dpx-end h2 { max-width: 14ch; font-size: clamp(44px, 6.4vw, 90px); font-weight: 700; line-height: .97; letter-spacing: -0.045em; } .dpx .dpx-end > p { margin-top: 28px; max-width: 54ch; font-size: 19px; line-height: 1.55; color: #48484A; }
 .dpx-mosaic { margin: 96px 0 0; } .dpx-mosaic img { transform: translateY(calc(var(--c) * (var(--p, 0) - .5) * 190px)); }
 .dpx-scene:not(.live) * { animation-play-state: paused; }
 
@@ -220,7 +216,7 @@
 }
 @media (max-width: 760px) {
   .dpx-field { grid-template-columns: 1fr; } .dpx-field .grp { grid-column: 1 !important; } .dpx-field .b { margin-top: 48px; } .dpx-field article { padding: 26px 0 0; } .dpx-field .a + .b { order: 1; } .dpx-field article:nth-of-type(n+2) { order: 2; } .dpx-field .us { order: 3; margin-top: 44px; } .dpx-field .drop { display: none; } .dpx-field .us ul { grid-template-columns: 1fr; row-gap: 22px; padding-top: 30px; } .dpx-field .us li { padding: 0 22px 0 48px; } .dpx-field .us li::before { left: 22px; top: 5px; height: 14px; border-radius: 50%; }
-  .dpx-stitch { padding-top: 96px; } .dpx-stitch .w { display: block; height: 430px; } .dpx-stitch .joint { right: 14%; top: 250px; padding: 12px 20px; font-size: 16px; } .dpx-head.linked.dps-ch { padding-top: 32px; }
+  .dpx-stitch { padding: 130px 0 84px; } .dpx-stitch .made { margin-top: 40px; font-size: 16px; } .dpx-head.linked.dps-ch { padding-top: 32px; }
   .dpx-head.dps-ch, .dpx-head:not(:has(.dps-ch-n)) { padding: 112px 0 40px; } .dpx-index { padding-top: 48px; } .dpx-index button { grid-template-columns: 40px 1fr; padding: 14px 0; } .dpx-index span { grid-column: 2; }
   .dpx .dpx-beats p { margin-top: 12px; font-size: 17px; } .dpx .dpx-beats .hint { font-size: 23px; } .dpx-gl .tag { padding: 5px 9px; font-size: 12px; } .dpx-choice button { padding: 0 12px; font-size: 14px; }
   .dpx-wall { padding: 9px; transform: none; } .dpx-wall .grid { grid-template: 1fr 1.6fr 1fr / 1fr 1fr; height: 300px; } .dpx-wall .chrome span:not(.ok) { display: none; } .dpx-wall .a { grid-area: 1 / 1; } .dpx-wall .c { grid-area: 1 / 2; } .dpx-wall .b { display: none; } .dpx-wall .polarin { grid-area: 2 / 1 / 3 / 3; } .dpx-wall .d { grid-area: 3 / 1; } .dpx-wall .e { grid-area: 3 / 2; }

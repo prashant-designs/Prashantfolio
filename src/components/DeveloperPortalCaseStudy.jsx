@@ -11,6 +11,7 @@ import { Echo } from './devportal/Echo';
 import { Channels } from './devportal/Channels';
 import { Draft, EnvSwitch, ReleaseScene, ScreenTour, ScreenWall } from './devportal/Build';
 import { CycleScene } from './devportal/Cycle';
+import Pipe from './devportal/Pipe';
 import Stitch from './devportal/Stitch';
 import useSteps from './devportal/useSteps';
 
@@ -18,7 +19,8 @@ import useSteps from './devportal/useSteps';
    The end-to-end story, in the order the work happened: the ask, the market
    and price, the product, the frontend, then the release with the dev team,
    UAT, production, demos and sales training. A Stitch closes each chapter:
-   it says what was finished and why the next step followed.
+   it says what was finished and why the next step followed. One thin Pipe
+   runs behind the whole page and joins them.
 
    Black, white and grey like the other case studies. Colour appears only
    inside the graphics, to point at what is moving or what matters. The
@@ -92,6 +94,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
 
   return (
     <div className="dps dpx" ref={page}>
+      <Pipe />
       <CaseRoute refs={secs} labels={ROUTE} />
 
       <header className="dpx-hero">
