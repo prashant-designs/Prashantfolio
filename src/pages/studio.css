@@ -65,28 +65,7 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-in { animation: st-up 1s cubic-bezier(.2,.7,.2,1) both; }
 
 /* skills */
-.st-design { min-height: 440px; padding: 44px 48px; display: flex; gap: 36px; }
-.st-design .shadow { position: absolute; left: 24px; top: -18px; width: 450px; height: 96px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(0,0,0,.30), rgba(0,0,0,0) 70%); filter: blur(6px); z-index: 1; }
-.st-design .sheet { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; padding-top: 28px; align-content: end; }
-.st-design .label { display: flex; flex-direction: column; justify-content: flex-end; flex: 0 0 240px; }
-.st-skill { padding: 32px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-.st-skill .name { font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
-.st-skill .note { font-size: 14px; line-height: 1.4; color: var(--grey); }
-.st-t.k.st-skill .note { color: #A1A1A6; }
-.st-k10 { font-size: 10px; font-weight: 600; color: var(--grey); }
 
-.st-sel { position: absolute; left: -4px; right: -4px; top: -4px; height: 44px; border: 1.5px solid #1D1D1F; border-radius: 10px; animation: st-sel 6s cubic-bezier(.6,0,.2,1) infinite; }
-.st-sel i { position: absolute; width: 6px; height: 6px; background: #FFF; border: 1.5px solid #1D1D1F; }
-.st-tog { width: 34px; height: 20px; border-radius: 10px; background: #D2D2D7; position: relative; animation: st-tg 4s ease infinite; }
-.st-tog b { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFF; animation: st-tk 4s ease infinite; }
-.st-fill b { display: block; height: 100%; background: var(--ink); animation: st-fb 4s ease infinite; }
-.st-ck { display: flex; align-items: center; gap: 8px; }
-.st-ck b { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid #C7C7CC; font-size: 9px; line-height: 11px; text-align: center; color: transparent; animation: st-ck 6s ease infinite; }
-.st-pbtn { margin-top: auto; height: 28px; border-radius: 8px; background: var(--ink); color: #FFF; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; animation: st-pb 5s ease infinite; }
-.st-pok { position: absolute; inset: 0; background: #FFF; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; animation: st-ok 5s ease infinite; }
-.st-tap { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: rgba(0,0,0,.25); border: 2px solid #FFF; box-shadow: 0 2px 6px rgba(0,0,0,.3); animation: st-tap 5s cubic-bezier(.4,0,.2,1) infinite; }
-.st-ty { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; max-width: 0; animation: st-ty 7s steps(14) infinite; }
-.st-dep { margin: 0 12px 12px; padding: 6px 10px; border-radius: 6px; background: #F5F5F7; color: var(--ink); font-size: 11px; font-weight: 600; display: inline-block; opacity: 0; animation: st-dp 7s ease infinite; }
 .st-float { animation: st-fl 5s ease-in-out infinite; }
 
 /* work */
@@ -179,21 +158,9 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 
 @keyframes st-up { from { opacity: 0; transform: translateY(28px); } }
 @keyframes st-rise { from { opacity: 0; translate: 0 48px; } }
-@keyframes st-sel { 0%, 25% { transform: translateY(0); } 33%, 58% { transform: translateY(46px); } 66%, 91% { transform: translateY(92px); } 100% { transform: translateY(0); } }
-@keyframes st-tg { 40%, 90% { background: #1D1D1F; } }
-@keyframes st-tk { 40%, 90% { transform: translateX(14px); } }
-@keyframes st-fb { 0%, 40% { width: 0; } 70%, 90% { width: 100%; } 100% { width: 0; } }
-@keyframes st-ck { 0%, 8% { background: #FFF; color: transparent; border-color: #C7C7CC; } 14%, 88% { background: #1D1D1F; color: #FFF; border-color: #1D1D1F; } 96%, 100% { background: #FFF; color: transparent; } }
-@keyframes st-pb { 40% { transform: scale(1); } 44% { transform: scale(.94); } 48% { transform: scale(1); } }
-@keyframes st-ok { 0%, 48% { opacity: 0; transform: scale(.96); } 56%, 88% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; } }
-@keyframes st-tap { 0% { left: 80%; top: 30%; opacity: 0; } 12% { opacity: 1; } 38% { left: 50%; top: 91%; transform: scale(1); } 44% { transform: scale(.7); } 50% { transform: scale(1); opacity: 1; } 58%, 100% { left: 50%; top: 91%; opacity: 0; } }
-@keyframes st-ty { 0% { max-width: 0; } 10%, 88% { max-width: 14ch; } 96%, 100% { max-width: 0; } }
-@keyframes st-dp { 0%, 50% { opacity: 0; transform: translateY(4px); } 56%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
 @keyframes st-fl { 50% { translate: 0 -8px; } }
 
 @media (max-width: 1100px) {
-  .st-design { flex-direction: column-reverse; }
-  .st-design .label { flex-basis: auto; }
 }
 @media (max-width: 900px) {
   .st-g { grid-template-columns: minmax(0, 1fr); }
@@ -206,7 +173,6 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
   .st-hide-m { display: none !important; }
   .st-hero-photo { overflow: hidden; min-height: 520px; }
   .st-hero-photo img { bottom: 0; }
-  .st-design .shadow { display: none; }
   .st-proj { padding: 32px 24px; min-height: 560px; }
   .st-trio .copy { padding: 32px 24px 24px; }
   .st-hero-photo { display: flex; flex-direction: column; align-items: center; min-height: 0; padding-top: 48px; }
@@ -216,8 +182,6 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 }
 @media (prefers-reduced-motion: reduce) {
   .st *, .st *::before { animation: none !important; transition: none !important; }
-  .st .st-pok, .st .st-dep, .st .st-tap { opacity: 0; }
-  .st .st-ty { max-width: none; }
 }
 
 html.st-on, html.st-on body { overflow-x: clip; }
