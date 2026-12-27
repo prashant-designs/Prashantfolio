@@ -366,22 +366,21 @@ const HOME_ANATOMY = [
     { box: { left: 54.9, top: 89.6, width: 15.4, height: 8.2 }, t: 'The map is a way in', p: 'Every marker is a Polarin location. The numbers group nearby sites, so coverage reads at a glance.' },
 ];
 
-/* the portal's real menu, from the Top Navigation and Settings pages */
-const NAV_TOP = ['Dashboard', 'Services', 'Settings', 'Help'];
+/* the portal's real menu, from the Nav frames on the Changes page in Figma */
+const NAV_TOP = ['Dashboard', 'Our Products', 'Vista (Service Insights)', 'Alerts & Reports', 'Help', 'Settings'];
 const NAV_SETTINGS = [
-  { group: 'Organisation', items: ['Organisation Details', 'User Management', 'Billing Profile', 'Activity Logs'] },
-  { group: 'Reports', items: ['Ports', 'Virtual Connection', 'DCI Wave'] },
-  { group: 'Alerts', items: ['Manage Alerts'] },
-  { group: 'Integration', items: ['API Key'] },
+  { group: 'Organisation', items: ['Organisation Details', 'User Management', 'Activity Logs'] },
+  { group: 'Billing', items: ['Billing Profile', 'Invoices'] },
   { group: 'Personal', items: ['Profile'] },
+  { group: 'Integration', items: ['Developer Portal'] },
 ];
 
 const NAV_STEPS = [
   {
-    t: 'Services opens the whole catalogue',
-    p: 'One word in the top bar, and every product is a click away.',
+    t: 'Our Products opens the whole catalogue',
+    p: 'One entry in the top bar, and every product is a click away.',
     src: '/cp/cp-services-menu.webp',
-    alt: 'The Services menu open full screen, with products grouped by use case and a short list of groups on the left',
+    alt: 'The products menu open full screen, with products grouped by use case and a short list of groups on the left',
     items: [
       { box: { left: 26, top: 16, width: 71.5, height: 62 }, t: 'Chosen by use case', p: 'Cloud to cloud, data centre to cloud. Each card says what it connects before it says what it is.' },
       { box: { left: 1.5, top: 37.5, width: 17, height: 24 }, t: 'Jump to a group', p: 'The same groups sit on the left, for people who already know which one they came for.' },
@@ -389,14 +388,24 @@ const NAV_STEPS = [
     ],
   },
   {
-    t: 'Settings holds the rest',
-    p: 'Set up once, checked now and then. All of it behind one word in the same top bar.',
-    src: '/cp/cp-settings.webp',
-    alt: 'Settings open on Manage Alerts, with the top bar above and a side menu grouped into Organisation, Alerts, Reports and Personal',
+    t: 'Alerts & Reports moved up',
+    p: 'It used to sit inside Settings. People running a live network need it often, so it earned a place in the top bar.',
+    src: '/cp/cp-alerts.webp',
+    alt: 'Alerts & Reports selected in the top bar, with a short side menu for alerts and reports beside the alert rules',
     items: [
-      { box: { left: 36, top: 1.5, width: 28, height: 6.8 }, t: 'The top bar never changes', p: 'Four words, on every page. Being deep in Settings doesn’t move Dashboard or Services.' },
-      { box: { left: 1, top: 10, width: 12.5, height: 69 }, t: 'A side menu, only here', p: 'The longer list appears when it’s needed, in named groups: organisation, alerts, reports, personal.' },
-      { box: { left: 83.5, top: 1.2, width: 15.5, height: 6.6 }, t: 'Two shortcuts stay out', p: 'Notifications can’t wait inside a menu. And the name in the corner opens your profile in Settings directly.' },
+      { box: { left: 53.8, top: 1.5, width: 11.4, height: 6.8 }, t: 'One click, from any page', p: 'When something is wrong, nobody should have to go looking through Settings.' },
+      { box: { left: 1, top: 10, width: 12.5, height: 31.5 }, t: 'A menu of its own', p: 'Alert rules first, then reports by service: ports, virtual connections and DCI Wave.' },
+    ],
+  },
+  {
+    t: 'Invoices moved into Settings',
+    p: 'Paying a bill isn’t everyday work. Invoices left the top bar, and now sit next to the billing profile they belong to.',
+    src: '/cp/cp-settings.webp',
+    alt: 'Settings open on Invoices, with a side menu grouped into Organisation, Billing, Personal and Integration. Invoice details are blanked out',
+    items: [
+      { box: { left: 1, top: 32.5, width: 12.5, height: 14 }, t: 'Billing, in one group', p: 'Who gets billed and what they were billed, side by side.' },
+      { box: { left: 1, top: 10, width: 12.5, height: 57.5 }, t: 'Set up once, checked now and then', p: 'The organisation, its people, its bills and its developer access, in four short groups.' },
+      { box: { left: 24, top: 1.5, width: 52.5, height: 6.8 }, t: 'The top bar stays put', p: 'Being deep in Settings doesn’t move anything else. The way back to daily work is always in view.' },
     ],
   },
 ];

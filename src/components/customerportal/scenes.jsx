@@ -185,12 +185,12 @@ export function NavLayers({ top, groups }) {
       const line = narrow ? 34 : 62;
       const items = [...el.querySelectorAll('.nav-top span, .nav-rest li')].filter((n) => !('late' in n.dataset));
       const rows = Math.ceil(items.length / cols);
-      const slim = ease(span(q, 0.3, 0.62));
-      el.style.setProperty('--bar', `${mix(rows * line + 40, narrow ? 56 : 72, slim)}px`);
+      const slim = ease(span(q, 0.44, 0.62));
+      el.style.setProperty('--bar', `${mix(rows * line + 40, el.querySelector('.nav-top').offsetHeight, slim)}px`);
       /* everything starts packed in the bar, in an order nobody chose */
       items.forEach((n, i) => {
         const seat = (i * 5) % items.length;
-        const go = ease(n.closest('.nav-top') ? span(q, 0.42, 0.62) : span(q, 0.24 + (i % 5) * 0.03, 0.52 + (i % 5) * 0.04));
+        const go = ease(n.closest('.nav-top') ? span(q, 0.34, 0.54) : span(q, 0.18 + (i % 5) * 0.03, 0.4 + (i % 5) * 0.03));
         const x = ((seat % cols) + 0.5) * (w / cols) - n.offsetWidth / 2;
         const y = 20 + (Math.floor(seat / cols) + 0.5) * line - n.offsetHeight / 2;
         n.style.transform = `translate(${(x - n.offsetLeft) * (1 - go)}px, ${(y - n.offsetTop) * (1 - go)}px)`;
