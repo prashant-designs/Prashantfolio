@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import LineIcon from './LineIcon';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy, Walkthrough, Chapter } from '../story/StoryKit';
+import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy, Chapter } from '../story/StoryKit';
+import ScreenTour, { RisingShot } from '../story/ScreenTour';
 
 /* ---- Polarin Customer Portal ---------------------------------------------
    Told as one continuous story, like the Developer Portal. The one part
@@ -442,6 +443,17 @@ const LONG_TERM_ANATOMY = [
     { box: { left: 2.5, top: 74.7, width: 95.2, height: 16.6 }, t: 'The price, then the button', p: 'What it costs and what it saves sit right above the action.' },
 ];
 
+const LONG_TERM_STEPS = [
+  {
+    t: 'A pay-as-you-go service',
+    p: 'Live and working, with no commitment yet.',
+    src: '/cp/cp-service.webp',
+    alt: 'A live pay-as-you-go service with a Switch to Long Term button',
+    items: [{ box: { left: 53.9, top: 14.5, width: 15.7, height: 5.6 }, t: 'The offer sits on the service', p: 'Pay as you go shows a “Better savings” label on the button, next to Raise a Ticket. It’s there when you want it.' }],
+  },
+  { panel: true, t: 'Switch to Long Term', p: 'The service stays in view behind the panel.', src: '/cp/cp-longterm.webp', alt: 'The Switch to Long Term panel with current subscription, new term, payment options, add-ons and price', items: LONG_TERM_ANATOMY },
+];
+
 const TESTED = ['Lead with “connect two places”, not network terminology.', 'Show availability, location and speed at the decision point.', 'Keep price and commitment visible through the whole flow.', 'Explain exceptions inside the product, not through support.', 'Make every state actionable: what happened, what’s next, who owns it.'];
 
 const RUN_QUESTIONS = ['Is it up right now?', 'Was it up all week?', 'Can I prove that to my boss?', 'What am I locked into?', 'What will I be billed?', 'Can I get more bandwidth today?'];
@@ -533,9 +545,9 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         facts={[['My role', 'First designer, now Product Manager'], ['Team', '1 designer, 3 PMs, 12 devs'], ['Devices', 'Desktop and mobile']]}
       />
 
-      <div className="dps-hero-shot">
-        <Screen src="/journey/jr-portal.jpg" alt="The Polarin services page with a DCI Layer 2 connection, its rate limit and 24-hour performance" tilt />
-      </div>
+      <RisingShot>
+        <Screen src="/journey/jr-portal.jpg" alt="The Polarin services page with a DCI Layer 2 connection, its rate limit and 24-hour performance" />
+      </RisingShot>
 
       {/* ---------- the problem: the one scroll scene ---------- */}
       <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l} className="dps-scenes">
@@ -586,7 +598,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="The first screen is a map">
           <p>Before anyone asks about speed or price, they ask “are you in my data centre?” So the dashboard answers that first, and a new account opens on a way in rather than an empty table.</p>
         </Split>
-        <Anatomy src="/cp/cp-home.webp" alt="The Polarin dashboard with a globe of locations, data centre search and quick setup" items={HOME_ANATOMY} />
+        <ScreenTour label="The dashboard" steps={[{ t: 'The dashboard', p: 'Where a customer lands, on day one and every day after.', src: '/cp/cp-home.webp', alt: 'The Polarin dashboard with a globe of locations, data centre search and quick setup', items: HOME_ANATOMY }]} />
 
         <Split title="Seven modules, one designer">
           <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
@@ -633,9 +645,9 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Anatomy src="/dci-form-steps.png" alt="The Configure Connection step with the running price summary" items={ORDER_ANATOMY} />
 
         <Split title="The hardest order, step by step">
-          <p>Connecting one cloud to another is really three purchases: a router and two connections. The buyer sees one order: the usual four steps, plus one for the router. Open each step to see what it asks, and why.</p>
+          <p>Connecting one cloud to another is really three purchases: a router and two connections. The buyer sees one order: the usual four steps, plus one for the router. Keep scrolling to place the order.</p>
         </Split>
-        <Walkthrough label="Cloud to cloud order steps" steps={CLOUD_STEPS} />
+        <ScreenTour tabs label="Cloud to cloud order, step by step" steps={CLOUD_STEPS} />
 
         <div className="dps-page dps-error">
           <div className="dps-page-text">
@@ -674,7 +686,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="One list, one service, four tabs" tag="The solution" tone="win">
           <p>The list never goes away. Whichever tab is open, the next service is one click sideways, because troubleshooting is rarely about one circuit.</p>
         </Split>
-        <Anatomy src="/cp/cp-service.webp" alt="The Services page Overview tab with the connection list, status, rate limit, 24-hour performance and both ports" items={SERVICES_ANATOMY} />
+        <ScreenTour label="A live service" steps={[{ t: 'One live service', p: 'The list on the left, everything about one connection on the right.', src: '/cp/cp-service.webp', alt: 'The Services page Overview tab with the connection list, status, rate limit, 24-hour performance and both ports', items: SERVICES_ANATOMY }]} />
 
         <div className="dps-tabs">
           {TABS.map((t) => (
@@ -692,7 +704,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="Changing your mind is part of the product">
           <p>Pay as you go lets a customer try a connection before committing to it. When it has proved itself, “Switch to Long Term” sits on the service itself, and opens a panel beside it. No new order, no call.</p>
         </Split>
-        <Anatomy narrow src="/cp/cp-longterm.webp" alt="The Switch to Long Term panel with current subscription, new term, payment options, add-ons and price" items={LONG_TERM_ANATOMY} />
+        <ScreenTour label="Switching to a long term" steps={LONG_TERM_STEPS} />
       </Chapter>
 
       {/* ---------- the system ---------- */}
