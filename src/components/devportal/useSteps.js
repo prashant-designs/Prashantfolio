@@ -18,7 +18,6 @@ function stops(root, panel) {
       const n = el.querySelectorAll('.beat').length;
       for (let i = 0; i < n; i++) out.push(top + ((i + 0.52) / n) * (h - view));
     } else if (el.matches('.dpx-head')) out.push(top + parseFloat(getComputedStyle(el).paddingTop) - view * 0.2);
-    else if (el.matches('.dpx-stitch')) out.push(top + h - view * 0.97);
     else if (el.matches('.dpx-hero, .dpx-end')) out.push(top);
     else if (h <= view) out.push(top - (view - h) / 2);
     else for (let y = 0; y < h - view * 0.35; y += view * 0.7) out.push(top - 40 + Math.min(y, h - view + 80));
