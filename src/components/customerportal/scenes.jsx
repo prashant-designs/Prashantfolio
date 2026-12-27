@@ -24,7 +24,7 @@ const INK_GREEN = '#0FB57E';
 /* repeatable scatter */
 const noise = (i, k = 1) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
 
-function Lines({ items, step }) {
+export function Lines({ items, step }) {
   return (
     <div className="cpx-lines">
       {items.map((b, i) => (

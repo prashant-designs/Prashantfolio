@@ -1,0 +1,90 @@
+/* Alert Management: the drawn scenes (components/alerts/scenes.jsx). The pinned
+   dark stages and their words come from customerportal.css. */
+
+.amx-first { margin-top: 120px !important; }
+.amx-first canvas, .amx-six canvas { position: absolute; top: 0; left: max(44vw, var(--edge) + 460px); width: calc(100vw - max(44vw, var(--edge) + 460px) - clamp(24px, 5vw, 96px)); height: 100%; }
+
+/* write a rule */
+.amx-lab .rule { max-width: 24ch; font-size: clamp(34px, 4.4vw, 62px); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; color: var(--faint); font-variant-numeric: tabular-nums; }
+.amx-lab .rule b { font-weight: inherit; color: var(--ink); }
+.amx-lab .knobs { display: flex; flex-wrap: wrap; gap: 20px 44px; margin-top: 44px; }
+.amx-lab .knobs > * { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.amx-lab .knobs span { width: 100%; font-size: 13px; color: var(--mute); }
+.amx-lab button, .amx-msg .tabs button { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; transition: background-color .2s, color .2s; }
+.amx-lab button[aria-pressed='true'], .amx-msg .tabs button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.amx-lab :is(button, input):focus-visible, .amx-msg button:focus-visible, .amx-cases button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.amx-lab input { width: 220px; height: 40px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.amx-lab canvas { display: block; width: 100%; height: clamp(240px, 42vh, 380px); margin-top: 40px; }
+.amx-lab .out { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--mute); font-variant-numeric: tabular-nums; }
+.amx-lab .red { color: #D92D20; }
+.amx-lab .green { color: #0B8F63; }
+
+/* every kind of customer */
+.amx-cases { height: calc(100dvh + var(--n) * 42vh); }
+.amx-cases .stage { position: sticky; top: 0; height: calc(100dvh - 64px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
+.amx-cases ol { list-style: none; margin: 0; padding: 0; }
+.amx-cases li button { width: 100%; padding: 9px 0; border: 0; background: none; font: inherit; font-size: clamp(20px, 1.9vw, 26px); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; text-align: left; color: var(--faint); cursor: pointer; transition: color .25s; }
+.amx-cases li.on button { color: var(--ink); }
+@media (hover: hover) { .amx-cases li button:hover { color: var(--ink); } }
+.amx-cases li > div { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.23, 1, .32, 1), opacity .25s; }
+.amx-cases li.on > div { grid-template-rows: 1fr; opacity: 1; }
+.amx-cases li p { overflow: hidden; font-size: 16px; line-height: 1.55; color: var(--mute); }
+.amx-cases li.on p { padding-bottom: 14px; }
+.amx-cases .svc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; padding: 22px 0; border-top: 1px solid var(--line); transition: opacity .4s; }
+.amx-cases .svc b { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+.amx-cases .svc span { align-self: center; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--soft); color: var(--mute); transition: background-color .35s, color .35s; }
+.amx-cases .svc svg { order: 1; grid-column: 1 / -1; width: 100%; height: 44px; overflow: visible; }
+.amx-cases .svc path { fill: none; stroke: #C7C7CC; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; transition: stroke .35s; }
+.amx-cases .on.svc path { stroke: #0FB57E; }
+.amx-cases .on.svc span { background: #E3F7EF; color: #0A7A55; }
+.amx-cases .paused.svc path { stroke-dasharray: 4 7; }
+.amx-cases .paused.svc span { background: var(--ink); color: #fff; }
+.amx-cases .none.svc { opacity: .16; }
+.amx-cases .none.svc :is(svg, span) { visibility: hidden; }
+.amx-cases .board > p { padding-top: 26px; border-top: 1px solid var(--line); min-height: 4.2em; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; letter-spacing: -0.02em; text-wrap: balance; }
+.amx-cases.still { height: auto; display: grid; gap: 88px; }
+.amx-cases.still h4 { font-size: 26px; }
+.amx-cases.still > div > p { margin: 10px 0 24px; color: var(--mute); }
+
+/* the message */
+.amx-msg .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.amx-msg .note { margin-top: 36px; min-height: 430px; }
+.amx-msg .tag { font-size: 17px; font-weight: 600; color: #D92D20; }
+.amx-msg .tag::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: currentColor; }
+.amx-msg .ok .tag { color: #0B8F63; }
+.amx-msg dl { margin: 20px 0 0; }
+.amx-msg dl > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px; padding: 22px 0; border-top: 1px solid var(--line); animation: amx-up .5s calc(var(--k) * 80ms) both cubic-bezier(.23, 1, .32, 1); }
+@keyframes amx-up { from { opacity: 0; transform: translateY(14px); } }
+.amx-msg dt { padding-top: 6px; font-size: 15px; color: var(--mute); }
+.amx-msg dd { margin: 0; max-width: 26ch; font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.amx-msg ul { list-style: none; display: flex; gap: 48px; margin: 0; padding: 22px 0 0 212px; border-top: 1px solid var(--line); }
+.amx-msg li span { display: block; font-size: 14px; color: var(--mute); }
+.amx-msg li b { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* the ways in to Premium */
+.amx-door img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08), 0 24px 60px -36px rgba(0, 0, 0, .28); }
+
+@media (max-width: 900px) {
+  .amx-first canvas, .amx-six canvas { left: var(--edge); width: calc(100vw - var(--edge) * 2); top: 40%; height: 54%; }
+  .amx-lab input { width: 100%; }
+  .amx-lab label { width: 100%; }
+  .amx-cases .stage { grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: center; }
+  .amx-cases li:not(.on) { display: none; }
+  .amx-cases .stage li button { font-size: 30px; pointer-events: none; }
+  .amx-cases .stage li.on { min-height: 150px; }
+  .amx-cases .svc { padding: 14px 0; gap: 8px 12px; }
+  .amx-cases .svc b { font-size: 17px; }
+  .amx-cases .svc svg { height: 32px; }
+  .amx-cases .board > p { padding-top: 18px; }
+  .amx-msg dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .amx-msg ul { gap: 28px; padding-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amx-first .cpx-lines, .amx-six .cpx-lines { align-content: center; gap: 22px; }
+  .amx-first .cpx-lines .line, .amx-six .cpx-lines .line { grid-area: auto; opacity: 1; }
+  .amx-first .cpx-lines h3, .amx-six .cpx-lines h3 { font-size: 24px; line-height: 1.15; }
+  .amx-first .cpx-lines p, .amx-six .cpx-lines p { margin-top: 6px; }
+  .amx-first .cpx-stage { min-height: 760px; }
+  .amx-msg dl > div { animation: none; }
+}

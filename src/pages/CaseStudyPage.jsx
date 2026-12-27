@@ -3,6 +3,7 @@ import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
 import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
+import AlertManagementCaseStudy from '../components/AlertManagementCaseStudy';
 import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
 import { CASES, requestAccess } from '../cases';
 import IMG_SIZES from '../img-sizes.json';
@@ -15,19 +16,20 @@ import IMG_SIZES from '../img-sizes.json';
    fixed, full-viewport .ovl-panel under a slim bar. Every interaction inside
    the case studies works exactly as before; only the frame around them changed.
 
-   Prev/next stay within each group: the customer and developer portals cycle
-   together, and the three after them together. */
+   Prev/next stay within each group: the two portals and the alerts feature
+   cycle together, and the three after them together. */
 
 const COMPONENTS = {
   'customer-portal': CustomerPortalCaseStudy,
   invoice: InvoiceCaseStudy,
   'developer-portal': DeveloperPortalCaseStudy,
+  'alert-management': AlertManagementCaseStudy,
   'knowledge-base': KnowledgeBaseCaseStudy,
 };
 
-const PORTALS = 2;
-const groupStart = (i) => (i < PORTALS ? 0 : PORTALS);
-const groupLen = (i) => (i < PORTALS ? PORTALS : CASES.length - PORTALS);
+const FIRST = 3;
+const groupStart = (i) => (i < FIRST ? 0 : FIRST);
+const groupLen = (i) => (i < FIRST ? FIRST : CASES.length - FIRST);
 
 export default function CaseStudyPage() {
   const { slug } = useParams();

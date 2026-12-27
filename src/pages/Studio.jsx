@@ -196,6 +196,18 @@ export default function Studio() {
           <Scene wide shape="arcs" src="/thumbs/devportal.webp" alt="Polarin API developer portal" />
         </div>
 
+        {/* Alert Management */}
+        <div className="st-t f c12 st-proj st-hov st-mwd" onClick={go(study('Alert Management'))}>
+          <div className="copy">
+            <div className="st-eyebrow" style={{ fontSize: 14 }}>A feature on Polarin</div>
+            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Alert Management</h3>
+            <p className="st-sub" style={{ marginTop: 12 }}>The network speaks up first. 20% increase in VISTA add‑on selection.</p>
+            <Pills used={['Design', 'Define']} />
+            <a href={study('Alert Management')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
+          </div>
+          <Scene wide shape="sun" src="/thumbs/alerts.webp" alt="Polarin alert rules and the create alert panel" />
+        </div>
+
         {/* Invoice */}
         <div className="st-t c4 st-trio st-hov" onClick={go(study('Invoice Design'))}>
           <div className="copy">
