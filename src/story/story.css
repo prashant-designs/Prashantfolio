@@ -409,13 +409,15 @@
 /* the scene keeps the story's left edge and borrows the empty right margin,
    so the page itself can't clip; the opening's loop is clipped on its own */
 .dps.cp-story { overflow-x: visible; }
+.cp-story .dps-screen > img, .cp-story .dps-screen > video { border-radius: 14px; }
 .cp-story .dps-open { margin-inline: calc(clamp(24px, 5vw, 64px) * -1); padding-inline: clamp(24px, 5vw, 64px); overflow-x: clip; }
 .dps-tour { position: relative; height: calc(100dvh + var(--beats) * 38vh); width: calc(100% + clamp(0px, 50vw - 536px, 320px)); }
 .dps-tour-stage { position: sticky; top: 0; height: calc(100dvh - 64px); display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; gap: 28px 48px; }
 .dps-tour-tabs { grid-column: 1 / -1; margin: 0; }
 .dps-tour-tabs button[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .dps-tour-tabs button[aria-current] i { background: #fff; }
-.dps-tour-view { position: relative; align-self: center; justify-self: start; width: min(100%, (100dvh - 220px) * 1.6); aspect-ratio: 1.6; overflow: hidden; border-radius: 14px; background: var(--soft); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 0, 0, .08); }
+.dps-tour-slot { align-self: center; justify-self: start; display: flex; align-items: center; width: min(100%, (100dvh - 220px) * 1.6); aspect-ratio: 1.6; }
+.dps-tour-view { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 14px; box-shadow: 0 24px 60px -36px rgba(0, 0, 0, .28), 0 0 0 1px rgba(0, 0, 0, .08); }
 .dps-tour-layer { position: absolute; left: 0; top: 0; width: 100%; transform-origin: 0 0; overflow: hidden; visibility: hidden; will-change: transform; box-shadow: 0 0 40px rgba(0, 0, 0, .14); }
 .dps-tour-layer:first-child { visibility: visible; }
 .dps-tour-layer img { display: block; width: 100%; height: auto; }
@@ -446,7 +448,7 @@
 @media (max-width: 1000px) {
   .dps-tour { width: 100%; }
   .dps-tour-stage { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .dps-tour-view { order: 1; width: min(100%, 100dvh - 420px); aspect-ratio: 1; }
+  .dps-tour-slot { order: 1; width: min(100%, 100dvh - 420px); aspect-ratio: 1; align-items: flex-end; }
   .dps-tour-text { order: 2; align-self: start; min-height: 220px; }
   .dps-tour-step { align-self: start; }
   /* one explanation at a time under the screen */

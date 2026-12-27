@@ -681,7 +681,6 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <h3 className="dps-h-center">A guided path from port to live</h3>
           <p>Each screen answers one decision, while a step indicator and a live price summary keep the user oriented.</p>
           <figure className="dps-screen dps-video">
-            <div className="dps-browser"><i /><i /><i /></div>
             <video src="/dci-l2-order-flow.mp4" poster="/dci-l2-order-flow-poster.png" width="1600" height="881" autoPlay muted loop playsInline preload="metadata" />
           </figure>
         </div>
@@ -723,7 +722,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <div className="dps-gifs">
           {SHOTS.map((s) => (
             <figure key={s.t}>
-              <div className="dps-screen"><div className="dps-browser"><i /><i /><i /></div><img src={s.src} alt={`Polarin ${s.t}`} loading="lazy" /></div>
+              <div className="dps-screen"><img src={s.src} alt={`Polarin ${s.t}`} loading="lazy" /></div>
               <figcaption><b>{s.t}</b> {s.p}</figcaption>
             </figure>
           ))}

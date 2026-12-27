@@ -23,6 +23,13 @@ const mix = (a, b, t) => a + (b - a) * t;
 const WHOLE = { left: 0, top: 0, width: 100, height: 100 };
 const sizeOf = (src) => IMG_SIZES[src] || [1600, 1000];
 
+/* how tall the view is: the screen itself, never a taller frame around it.
+   On a phone it grows to a square for the close-ups, which need the room */
+function tall(step, box, vw, slot) {
+  const [iw, ih] = sizeOf(step.src);
+  return box !== WHOLE && vw < slot * 1.3 ? slot : Math.min(slot, (vw * ih) / iw);
+}
+
 /* how a layer sits in the view so that box is comfortably framed */
 function shot(step, box, vw, vh) {
   const [iw, ih] = sizeOf(step.src);
@@ -62,8 +69,8 @@ function Tour({ label, steps, tabs }) {
     onFrame: (p) => {
       const el = view.current;
       if (!el) return;
-      const vw = el.clientWidth;
-      const vh = el.clientHeight;
+      const vw = el.parentNode.clientWidth;
+      const slot = el.parentNode.clientHeight;
       const at = clamp(p * beats.length - 0.5, 0, beats.length - 1);
       const i = Math.floor(at);
       const a = beats[i];
@@ -71,6 +78,12 @@ function Tour({ label, steps, tabs }) {
       /* rest on each beat, travel in the middle */
       const f = smooth(clamp((at - i - 0.25) / 0.5));
       const swap = a.si !== b.si;
+      /* a side panel opens over the screen before it, at that screen's height */
+      const base = (beat) => tall(steps[beat.si].panel ? steps[beat.si - 1] : steps[beat.si], beat.box, vw, slot);
+      const ha = base(a);
+      const hb = base(b);
+      const vh = mix(ha, hb, f);
+      el.style.height = `${vh.toFixed(2)}px`;
 
       steps.forEach((s, si) => {
         const layer = layers.current[si];
@@ -82,8 +95,8 @@ function Tour({ label, steps, tabs }) {
 
         const from = a.si === si ? a.box : b.si === si ? b.box : s.items.at(-1).box;
         const to = b.si === si ? b.box : from;
-        const A = shot(s, from, vw, vh);
-        const B = shot(s, to, vw, vh);
+        const A = shot(s, from, vw, si === a.si || under ? ha : hb);
+        const B = shot(s, to, vw, si === b.si || under ? hb : ha);
         let x = mix(A.x, B.x, f);
         let y = mix(A.y, B.y, f);
         let light = mix(from === WHOLE ? 0 : 1, to === WHOLE ? 0 : 1, f);
@@ -160,16 +173,18 @@ function Tour({ label, steps, tabs }) {
             </div>
           ))}
         </div>
-        <div className="dps-tour-view" ref={view}>
-          {steps.map((s, si) => {
-            const [w, h] = sizeOf(s.src);
-            return (
-              <div className="dps-tour-layer" key={s.src} ref={(el) => { layers.current[si] = el; }}>
-                <img src={s.src} alt={s.alt} width={w} height={h} loading={near ? 'eager' : 'lazy'} />
-                <span className="spot" ref={(el) => { spots.current[si] = el; }} />
-              </div>
-            );
-          })}
+        <div className="dps-tour-slot">
+          <div className="dps-tour-view" ref={view}>
+            {steps.map((s, si) => {
+              const [w, h] = sizeOf(s.src);
+              return (
+                <div className="dps-tour-layer" key={s.src} ref={(el) => { layers.current[si] = el; }}>
+                  <img src={s.src} alt={s.alt} width={w} height={h} loading={near ? 'eager' : 'lazy'} />
+                  <span className="spot" ref={(el) => { spots.current[si] = el; }} />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
