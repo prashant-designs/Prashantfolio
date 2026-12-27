@@ -11,7 +11,6 @@ import { Echo } from './devportal/Echo';
 import { Channels } from './devportal/Channels';
 import { Draft, EnvSwitch, ReleaseScene, ScreenTour, ScreenWall } from './devportal/Build';
 import { CycleScene } from './devportal/Cycle';
-import Pipe from './devportal/Pipe';
 import Stitch from './devportal/Stitch';
 import useSteps from './devportal/useSteps';
 
@@ -19,8 +18,7 @@ import useSteps from './devportal/useSteps';
    The end-to-end story, in the order the work happened: the ask, the market
    and price, the product, the frontend, then the release with the dev team,
    UAT, production, demos and sales training. A Stitch closes each chapter:
-   it says what was finished and why the next step followed. One thin Pipe
-   runs behind the whole page and joins them.
+   it says what was finished and why the next step followed.
 
    Black, white and grey like the other case studies. Colour appears only
    inside the graphics, to point at what is moving or what matters. The
@@ -94,7 +92,6 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
 
   return (
     <div className="dps dpx" ref={page}>
-      <Pipe />
       <CaseRoute refs={secs} labels={ROUTE} />
 
       <header className="dpx-hero">
@@ -120,7 +117,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <WallScene beats={WALL_BEATS} />
         <Head title="Three sources, one document">A request isn’t a requirement yet. I marked up everything we’d heard, and wrote the document everyone could build from.</Head>
         <div className="w"><Requirements /></div>
-        <Stitch made="Requirements">Now I knew what customers needed. Before deciding how to offer it, I looked at how others already did.</Stitch>
+        <Stitch>Now I knew what customers needed. Before deciding how to offer it, I looked at how others already did.</Stitch>
       </section>
 
       <section ref={at(1)}>
@@ -128,7 +125,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <div className="w"><Market /></div>
         <Head title="Charge for the network, not for asking">That settled what to offer. Next was what to charge for. We earn from the service, so calling us is free. Only round-the-clock monitoring is paced.</Head>
         <div className="w"><Stream /></div>
-        <Stitch made="Market and pricing">I had the need, the benchmark and the price. What I didn’t have yet was a product.</Stitch>
+        <Stitch>I had the need, the benchmark and the price. What I didn’t have yet was a product.</Stitch>
       </section>
 
       <section ref={at(2)}>
@@ -139,7 +136,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <div className="w"><Echo /></div>
         <Head title="Every step has a channel">I also defined how we talk to the customer: what they hear at each step, and where they hear it.</Head>
         <div className="w"><Channels /></div>
-        <Stitch made="The product">The flow, the modules and the messages were defined. Now they needed screens, so I built them.</Stitch>
+        <Stitch>The flow, the modules and the messages were defined. Now they needed screens, so I built them.</Stitch>
       </section>
 
       <section ref={at(3)}>
@@ -148,7 +145,7 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <ScreenTour shots={SHOTS} />
         <Head title="One switch, every address">Flip it. The badge, the addresses and every example change together, so a test can’t hit production by accident.</Head>
         <div className="w"><EnvSwitch /></div>
-        <Stitch made="The frontend">The screens were ready, but a portal is only as real as the network behind it. That part I built with the dev team.</Stitch>
+        <Stitch>The screens were ready, but a portal is only as real as the network behind it. That part I built with the dev team.</Stitch>
       </section>
 
       <section ref={at(4)}>

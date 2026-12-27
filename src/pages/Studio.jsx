@@ -289,28 +289,28 @@ export default function Studio() {
           <Scene wide shape="rings" src="/thumbs/portal.webp" alt="Polarin customer portal, connection details" />
         </div>
 
-        {/* Invoice */}
-        <div className="st-t c5 st-proj st-hov" onClick={go(study('Invoice Design'))}>
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>Live</div>
-            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Invoice Design</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>Complex billing, made readable.</p>
-            <Pills used={['Design']} />
-            <a href={study('Invoice Design')} className="st-btn" style={{ marginTop: 32 }}>View case study</a>
-          </div>
-          <Scene wide shape="sun" paper src="/thumbs/invoice.webp" alt="Polarin tax invoice" />
-        </div>
-
         {/* Developer Portal */}
-        <div className="st-t c4 st-trio st-hov" onClick={go(study('Developer Portal'))}>
+        <div className="st-t c5 st-proj st-hov" onClick={go(study('Developer Portal'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Live with customers</div>
-            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Developer Portal</h3>
+            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Developer Portal</h3>
             <p className="st-sub" style={{ marginTop: 12 }}>Our API, turned into a product.</p>
             <Pills used={['Design', 'Define', 'Build']} />
-            <div className="cta"><a href={study('Developer Portal')} className="st-btn">View case study</a></div>
+            <a href={study('Developer Portal')} className="st-btn" style={{ marginTop: 32 }}>View case study</a>
           </div>
-          <Scene shape="arcs" src="/thumbs/devportal.webp" alt="Polarin API developer portal" />
+          <Scene wide shape="arcs" src="/thumbs/devportal.webp" alt="Polarin API developer portal" />
+        </div>
+
+        {/* Invoice */}
+        <div className="st-t c4 st-trio st-hov" onClick={go(study('Invoice Design'))}>
+          <div className="copy">
+            <div className="st-eyebrow" style={{ fontSize: 14 }}>Live</div>
+            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Invoice Design</h3>
+            <p className="st-sub" style={{ marginTop: 12 }}>Complex billing, made readable.</p>
+            <Pills used={['Design']} />
+            <div className="cta"><a href={study('Invoice Design')} className="st-btn">View case study</a></div>
+          </div>
+          <Scene shape="sun" paper src="/thumbs/invoice.webp" alt="Polarin tax invoice" />
         </div>
 
         {/* Knowledge Base */}

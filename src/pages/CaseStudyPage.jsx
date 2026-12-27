@@ -15,8 +15,8 @@ import IMG_SIZES from '../img-sizes.json';
    fixed, full-viewport .ovl-panel under a slim bar. Every interaction inside
    the case studies works exactly as before; only the frame around them changed.
 
-   Prev/next stay within each group, as they did in the overlay: the two
-   zero-to-one surfaces cycle together, and the three later ones together. */
+   Prev/next stay within each group: the customer and developer portals cycle
+   together, and the three after them together. */
 
 const COMPONENTS = {
   'customer-portal': CustomerPortalCaseStudy,
@@ -25,9 +25,9 @@ const COMPONENTS = {
   'knowledge-base': KnowledgeBaseCaseStudy,
 };
 
-const ZERO_TO_ONE = 2;
-const groupStart = (i) => (i < ZERO_TO_ONE ? 0 : ZERO_TO_ONE);
-const groupLen = (i) => (i < ZERO_TO_ONE ? ZERO_TO_ONE : CASES.length - ZERO_TO_ONE);
+const PORTALS = 2;
+const groupStart = (i) => (i < PORTALS ? 0 : PORTALS);
+const groupLen = (i) => (i < PORTALS ? PORTALS : CASES.length - PORTALS);
 
 export default function CaseStudyPage() {
   const { slug } = useParams();

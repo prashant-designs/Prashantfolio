@@ -1,14 +1,6 @@
-/* What joins one chapter to the next: a sentence on why the next step
-   followed, and the name of what was just finished, riding on the pipe
-   (Pipe.jsx) as it crosses into the next chapter. */
+/* What joins one chapter to the next: a sentence, alone on the page, on why
+   the next step followed. */
 
-export default function Stitch({ made, children }) {
-  return (
-    <div className="dpx-stitch">
-      <div className="w">
-        <p>{children}</p>
-        <span className="made">{made}</span>
-      </div>
-    </div>
-  );
+export default function Stitch({ children }) {
+  return <div className="dpx-stitch w"><p>{children}</p></div>;
 }
