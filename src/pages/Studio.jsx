@@ -1,3 +1,4 @@
+import Process from './Process';
 import RoleCycler from './RoleCycler';
 import { useEffect, useId } from 'react';
 import './studio.css';
@@ -21,10 +22,6 @@ function Pills({ used }) {
     </div>
   );
 }
-
-const Check = ({ size = 14, color = '#FFF' }) => (
-  <svg width={size} height={size} viewBox="0 0 14 14" fill="none" stroke={color} strokeWidth="2" aria-hidden="true"><path d="M2 7l3.5 3.5L12 4" /></svg>
-);
 
 function scrollToId(id) {
   const el = document.getElementById(id);
@@ -159,110 +156,8 @@ export default function Studio() {
           </div>
         </section>
 
-        {/* ---------- skills ---------- */}
-        <div id="skills" className="st-t f c6 st-design">
-          <div className="shadow" aria-hidden="true"></div>
-          <div className="sheet" aria-hidden="true">
-            <div className="st-sk" style={{ padding: 16 }}>
-              <div className="st-k10">Button</div>
-              <div style={{ position: 'relative', marginTop: 10, display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <span style={{ height: 36, borderRadius: 8, background: '#1D1D1F', color: '#FFF', fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Place order</span>
-                <span style={{ height: 36, borderRadius: 8, border: '1.5px solid #1D1D1F', fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box' }}>Save draft</span>
-                <span style={{ height: 36, borderRadius: 8, color: '#6E6E73', fontSize: 12, fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Cancel</span>
-                <span className="st-sel"><i style={{ left: -3, top: -3 }}></i><i style={{ right: -3, top: -3 }}></i><i style={{ left: -3, bottom: -3 }}></i><i style={{ right: -3, bottom: -3 }}></i></span>
-              </div>
-            </div>
-            <div className="st-sk" style={{ padding: 16, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div className="st-k10">Type</div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-                <span style={{ fontSize: 54, fontWeight: 600, letterSpacing: '-0.045em', lineHeight: 1 }}>Aa</span>
-                <span style={{ fontSize: 22, fontWeight: 500, letterSpacing: '-0.02em' }}>Aa</span>
-                <span style={{ fontSize: 13 }}>Aa</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#6E6E73' }}><span>Display 56</span><span>Title 24</span><span>Body 16</span></div>
-            </div>
-            <div className="st-sk" style={{ padding: 16 }}>
-              <div className="st-k10">Tokens</div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0,1fr))', gap: 6, marginTop: 12 }}>
-                {['#1D1D1F', '#6E6E73', '#D2D2D7', '#F5F5F7'].map((c) => (
-                  <span key={c} style={{ aspectRatio: '1', borderRadius: 8, background: c, boxShadow: 'inset 0 0 0 1px #E5E5EA' }}></span>
-                ))}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 9, color: '#6E6E73' }}><span>ink</span><span>grey</span><span>line</span><span>fill</span></div>
-            </div>
-            <div className="st-sk" style={{ padding: 16 }}>
-              <div className="st-k10">Port card</div>
-              <div style={{ marginTop: 10, border: '1px solid #E5E5EA', borderRadius: 10, padding: '10px 12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span><span style={{ display: 'block', fontSize: 12, fontWeight: 600 }}>DEL-01</span><span style={{ display: 'block', fontSize: 10, color: '#6E6E73' }}>10 Gbps</span></span>
-                <span className="st-tog"><b></b></span>
-              </div>
-              <div style={{ marginTop: 8, display: 'flex', gap: 6 }}>
-                <span style={{ flex: 1, height: 5, borderRadius: 3, background: '#1D1D1F' }}></span>
-                <span style={{ flex: 1, height: 5, borderRadius: 3, background: '#1D1D1F' }}></span>
-                <span className="st-fill" style={{ flex: 1, height: 5, borderRadius: 3, background: '#D2D2D7', overflow: 'hidden' }}><b></b></span>
-              </div>
-            </div>
-          </div>
-          <div className="label">
-            <div className="st-eyebrow">Mostly</div>
-            <div style={{ marginTop: 6, fontSize: 72, fontWeight: 600, letterSpacing: '-0.05em', lineHeight: 0.95 }}>Design</div>
-            <div style={{ marginTop: 16, fontSize: 15, lineHeight: 1.5, color: '#6E6E73' }}>Systems, flows and interfaces.</div>
-          </div>
-        </div>
-
-        <div className="st-t c2 st-skill">
-          <div className="name">Define</div>
-          <div className="st-sk" style={{ padding: 16 }} aria-hidden="true">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 11, fontWeight: 700 }}>PRD</span>
-              <span style={{ fontSize: 9, fontWeight: 600, padding: '2px 7px', borderRadius: 999, background: '#F5F5F7', color: '#6E6E73' }}>v2</span>
-            </div>
-            <div style={{ fontSize: 12, fontWeight: 600, marginTop: 8 }}>Live order status</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 14, fontSize: 11 }}>
-              {['Problem', 'Users', 'Success metric', 'Acceptance'].map((t, i) => (
-                <span key={t} className="st-ck"><b style={{ animationDelay: `${0.2 + i * 0.6}s` }}>✓</b>{t}</span>
-              ))}
-            </div>
-          </div>
-          <div className="note">Specs engineers build from.</div>
-        </div>
-
-        <div className="st-t f c2 st-skill">
-          <div className="name">Prototype</div>
-          <div aria-hidden="true" style={{ alignSelf: 'center', position: 'relative', width: 132, height: 236, borderRadius: 26, background: '#1D1D1F', padding: 6, boxSizing: 'border-box', boxShadow: '0 24px 40px -22px rgba(0,0,0,.5)' }}>
-            <div style={{ position: 'relative', height: '100%', borderRadius: 20, background: '#FFF', overflow: 'hidden', padding: '22px 10px 10px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: 7 }}>
-              <span style={{ position: 'absolute', top: 6, left: '50%', marginLeft: -18, width: 36, height: 9, borderRadius: 5, background: '#1D1D1F' }}></span>
-              <span style={{ fontSize: 10, fontWeight: 700 }}>New port</span>
-              <span style={{ height: 26, borderRadius: 7, border: '1px solid #E5E5EA' }}></span>
-              <span style={{ height: 26, borderRadius: 7, border: '1px solid #E5E5EA' }}></span>
-              <span style={{ height: 26, borderRadius: 7, border: '1.5px solid #1D1D1F', fontSize: 9, display: 'flex', alignItems: 'center', padding: '0 8px' }}>10 Gbps</span>
-              <span className="st-pbtn">Order port</span>
-              <span className="st-pok">
-                <span style={{ width: 34, height: 34, borderRadius: '50%', background: '#1D1D1F', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Check size={16} /></span>
-                <span style={{ fontSize: 10, fontWeight: 700, marginTop: 8 }}>Port is live</span>
-              </span>
-              <span className="st-tap"></span>
-            </div>
-          </div>
-          <div className="note">Working software, week one.</div>
-        </div>
-
-        <div className="st-t k c2 st-skill">
-          <div className="name">Build</div>
-          <div aria-hidden="true" style={{ background: '#1D1D1F', boxShadow: '0 0 0 1px #333', borderRadius: 12, overflow: 'hidden' }}>
-            <div style={{ display: 'flex', gap: 5, padding: '10px 12px', borderBottom: '1px solid #333' }}>
-              {[0, 1, 2].map((i) => <span key={i} style={{ width: 7, height: 7, borderRadius: '50%', background: '#424245' }}></span>)}
-            </div>
-            <div className="st-mono" style={{ padding: '14px 12px', fontSize: 11, lineHeight: 1.8 }}>
-              <span className="st-ty" style={{ animationDelay: '.2s' }}>&lt;Timeline</span><br />
-              <span className="st-ty" style={{ animationDelay: '1s' }}>{'  order={o}'}</span><br />
-              <span className="st-ty" style={{ animationDelay: '1.8s' }}>{'  live />'}</span><br />
-              <span className="st-ty" style={{ animationDelay: '2.6s', color: '#86868B' }}>$ git push</span>
-            </div>
-            <div className="st-dep">✓ Deployed</div>
-          </div>
-          <div className="note">Frontend, shipped myself.</div>
-        </div>
+        {/* ---------- how I work ---------- */}
+        <Process />
 
         {/* ---------- Polarin ---------- */}
         <div id="work" className="st-t c12" style={{ padding: '88px clamp(28px, 6vw, 104px)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '40px 64px' }}>
