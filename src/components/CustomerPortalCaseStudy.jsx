@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import LineIcon from './LineIcon';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy , Chapter } from '../story/StoryKit';
+import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy, Walkthrough, Chapter } from '../story/StoryKit';
 
 /* ---- Polarin Customer Portal ---------------------------------------------
    Told as one continuous story, like the Developer Portal. The one part
@@ -358,16 +358,101 @@ const ORDER_ANATOMY = [
   { box: { left: 1, top: 55.8, width: 28.6, height: 37.6 }, t: 'Price never arrives as a surprise', p: 'On screen the whole time, recalculating as term and payment split change.' },
 ];
 
+/* screens from the Figma file. Marker boxes are percentages of the image. */
+const HOME_ANATOMY = [
+    { box: { left: 66.1, top: 11.5, width: 33.0, height: 72.7 }, t: 'Search the way people describe places', p: 'Data centre, city, state, country or provider. Nobody has to know a site code to find out whether we’re there.' },
+    { box: { left: 3.5, top: 30.3, width: 22.2, height: 30.6 }, t: 'Three steps to a first service', p: 'Pick a data centre, choose a service, go live. Close the card once you know the way.' },
+    { box: { left: 4.6, top: 63.1, width: 21.2, height: 12.9 }, t: 'One main action', p: 'Adding a service is the strongest thing on the page, whatever else is on it.' },
+    { box: { left: 4.6, top: 75.4, width: 21.2, height: 12.9 }, t: 'Bring the team', p: 'Networks are bought and run by several people, so inviting them sits beside ordering, not deep in settings.' },
+    { box: { left: 54.9, top: 89.6, width: 15.4, height: 8.2 }, t: 'The map is a way in', p: 'Every marker is a Polarin location. The numbers group nearby sites, so coverage reads at a glance.' },
+];
+
+const CLOUD_STEPS = [
+  {
+    step: 'Clouds',
+    t: 'Say which two clouds',
+    p: 'Two clouds, and where each one is picked up. The router and the connections come later.',
+    src: '/cp/cp-clouds.webp',
+    alt: 'The cloud selection step with Google Cloud chosen at both ends, an interconnect location and a pairing key',
+    items: [
+      { box: { left: 31.5, top: 10.4, width: 43.2, height: 16.1 }, t: 'Choose by logo', p: 'Google Cloud, AWS, Azure or Oracle: the names buyers already use.' },
+      { box: { left: 31.5, top: 25.6, width: 66.9, height: 22.3 }, t: 'Only what that cloud needs', p: 'Choose Google and its location and pairing key open right below. Another cloud asks for its own details.' },
+      { box: { left: 31.5, top: 49.8, width: 66.9, height: 37.5 }, t: 'The far end works the same way', p: 'A-End and Z-End are the same question asked twice, so the second takes no learning.' },
+      { box: { left: 1.6, top: 36.1, width: 26.4, height: 21.3 }, t: 'The order draws itself', p: 'Each choice lands in the diagram, so a mistake looks wrong before it’s ordered.' },
+    ],
+  },
+  {
+    step: 'Router',
+    t: 'Something has to sit in the middle',
+    p: 'On Polarin, two clouds meet at a virtual router. The step explains that by drawing it between them.',
+    src: '/cp/cp-router.webp',
+    alt: 'The virtual router step with a searchable list of live routers',
+    items: [
+      { box: { left: 31.6, top: 18.1, width: 66.8, height: 12.2 }, t: 'Use what you already run', p: 'A router you own is one click. Name, state and data centre are enough to recognise it.' },
+      { box: { left: 32.8, top: 30.8, width: 64.5, height: 8.3 }, t: 'Search by name', p: 'The list can get long, so search comes before scrolling.' },
+      { box: { left: 83.4, top: 13.0, width: 15.2, height: 5.1 }, t: 'Or make one here', p: 'Creating a router doesn’t mean leaving the order and starting again.' },
+      { box: { left: 2.8, top: 37.0, width: 24.0, height: 35.4 }, t: 'The missing piece, filled in', p: 'The router drops between the clouds and the line connects.' },
+    ],
+  },
+  {
+    step: 'Configure',
+    t: 'Speed, term and payment together',
+    p: 'They change each other’s price, so they share one screen. Shown here on a DCI Layer 2/3 order, which uses the same step.',
+    src: '/cp/cp-configure.webp',
+    alt: 'The configure step with rate limit, subscription term, payment options and price summary',
+    items: [
+      { box: { left: 33.5, top: 26.0, width: 63.1, height: 15.7 }, t: 'The limit is stated up front', p: 'What’s available on this route is shown before you choose, not as an error after.' },
+      { box: { left: 33.5, top: 44.8, width: 60.5, height: 24.4 }, t: 'Every term, side by side', p: 'From pay as you go to 60 months, with the rate and the saving on each option.' },
+      { box: { left: 33.5, top: 70.4, width: 52.3, height: 14.9 }, t: 'How you pay is a choice too', p: 'Paying more upfront saves more. The form shows the trade and leaves the decision to finance.' },
+      { box: { left: 1.5, top: 48.7, width: 26.8, height: 29.0 }, t: 'The total keeps up', p: 'The summary splits what’s due with the first invoice from what repeats monthly.' },
+    ],
+  },
+  {
+    step: 'Add-ons',
+    t: 'One extra, explained',
+    p: 'VISTA is Polarin’s network monitoring. It’s offered once, here, with a free option.',
+    src: '/cp/cp-addons.webp',
+    alt: 'The add-ons step offering VISTA Basic and Premium',
+    items: [
+      { box: { left: 33.5, top: 22.5, width: 28.1, height: 11.8 }, t: 'Free is a real option', p: 'Basic sits beside Premium at the same size, and it costs nothing.' },
+      { box: { left: 33.5, top: 33.5, width: 59.9, height: 5.5 }, t: 'What you get, in four phrases', p: 'Short enough to read, and it folds away for people who already know.' },
+      { box: { left: 1.5, top: 58.4, width: 26.8, height: 34.3 }, t: 'Price stays in view', p: 'The summary is in the same place on every step after the connection is set.' },
+    ],
+  },
+  {
+    step: 'Checkout',
+    t: 'Built for the person who pays',
+    p: 'The engineer picked the connection. This last screen is for finance.',
+    src: '/cp/cp-checkout.webp',
+    alt: 'The checkout step with billing type, cycle, purchase order and an order summary',
+    items: [
+      { box: { left: 31.6, top: 7.7, width: 31.1, height: 24.5 }, t: 'Billing in plain words', p: 'Arrear is “pay after usage”. Advance is “pay before usage”. The accounting term and its meaning sit together.' },
+      { box: { left: 31.6, top: 32.9, width: 66.4, height: 7.7 }, t: 'Purchase order, only if you need one', p: 'It’s off by default, and the page says whether your organisation requires it.' },
+      { box: { left: 33.5, top: 49.0, width: 31.1, height: 30.3 }, t: 'Everything in the order, listed', p: 'A multi-cloud order is really a router and two connections. Here they appear as separate lines.' },
+      { box: { left: 65.4, top: 49.0, width: 31.1, height: 37.4 }, t: 'A billing profile for each line', p: 'Different parts can be billed to different offices. That’s the GST gap from the research, closed.' },
+    ],
+  },
+];
+
+const LONG_TERM_ANATOMY = [
+    { box: { left: 2.5, top: 11.3, width: 95.2, height: 11.3 }, t: 'Start from what you have', p: 'The current term stays at the top, so the change is always read against it.' },
+    { box: { left: 2.5, top: 22.8, width: 95.2, height: 20.0 }, t: 'New dates, before you agree', p: 'Pick a term and the new start and end dates appear underneath.' },
+    { box: { left: 2.5, top: 42.9, width: 95.2, height: 16.0 }, t: 'The same payment choice as ordering', p: 'No upfront, partial or all, with the saving marked on the option. Nothing new to learn.' },
+    { box: { left: 2.5, top: 58.9, width: 95.2, height: 14.0 }, t: 'Add-ons come along', p: 'Active extras renew on the same term, and the panel says so.' },
+    { box: { left: 2.5, top: 74.7, width: 95.2, height: 16.6 }, t: 'The price, then the button', p: 'What it costs and what it saves sit right above the action.' },
+];
+
 const TESTED = ['Lead with “connect two places”, not network terminology.', 'Show availability, location and speed at the decision point.', 'Keep price and commitment visible through the whole flow.', 'Explain exceptions inside the product, not through support.', 'Make every state actionable: what happened, what’s next, who owns it.'];
 
 const RUN_QUESTIONS = ['Is it up right now?', 'Was it up all week?', 'Can I prove that to my boss?', 'What am I locked into?', 'What will I be billed?', 'Can I get more bandwidth today?'];
 
 const SERVICES_ANATOMY = [
-  { box: { left: 12.9, top: 9.7, width: 22.7, height: 88.5 }, t: 'Every service, and which ones need you', p: 'Seventeen connections, counted by state first. The filter leads because “which one is broken” is the first question.' },
-  { box: { left: 36.8, top: 11.5, width: 30, height: 16.5 }, t: 'Identity, status, and the two ways out', p: 'Name, service ID and live state stay pinned; raise a ticket or upgrade sit beside them, not behind a menu.' },
-  { box: { left: 36.8, top: 29.2, width: 30.5, height: 5 }, t: 'Four questions, four tabs', p: 'Is it up, was it healthy, what am I committed to, what will I pay.' },
-  { box: { left: 37, top: 36.6, width: 60.3, height: 19.6 }, t: 'Capacity, and the way to more of it', p: 'The effective rate limit is the number customers ring up about, so it leads the tab.' },
-  { box: { left: 37, top: 60.5, width: 60.3, height: 16 }, t: 'Health, with a timestamp', p: 'A health figure without a timestamp isn’t evidence of anything.' },
+    { box: { left: 13.1, top: 8.5, width: 28.3, height: 17.0 }, t: 'Every service, and which ones need you', p: 'Connections are counted by state before they’re listed. The filter leads because “which one is broken” is the first question.' },
+    { box: { left: 41.7, top: 8.3, width: 37.0, height: 12.8 }, t: 'Identity, status, and the ways out', p: 'Name, service ID and live state stay pinned. Raising a ticket or changing the term sits beside them, not behind a menu.' },
+    { box: { left: 41.7, top: 21.0, width: 37.5, height: 6.1 }, t: 'Four questions, four tabs', p: 'Is it up, was it healthy, what am I committed to, what will I pay.' },
+    { box: { left: 41.7, top: 27.2, width: 56.4, height: 18.3 }, t: 'Capacity, and the way to more of it', p: 'The effective rate limit is the number customers ring up about, so it leads the tab, with Upgrade next to it.' },
+    { box: { left: 41.7, top: 45.6, width: 56.4, height: 15.5 }, t: 'Health, with a timestamp', p: 'Flaps, latency and availability for the last 24 hours. Without a time beside it, a health figure isn’t evidence of anything.' },
+    { box: { left: 41.7, top: 61.1, width: 56.6, height: 12.8 }, t: 'Both ends, always', p: 'A connection is two places. The port at either end opens from here, without leaving the service.' },
 ];
 
 const SHOTS = [
@@ -497,6 +582,12 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             ))}
           </div>
         </div>
+
+        <Split title="The first screen is a map">
+          <p>Before anyone asks about speed or price, they ask “are you in my data centre?” So the dashboard answers that first, and a new account opens on a way in rather than an empty table.</p>
+        </Split>
+        <Anatomy src="/cp/cp-home.webp" alt="The Polarin dashboard with a globe of locations, data centre search and quick setup" items={HOME_ANATOMY} />
+
         <Split title="Seven modules, one designer">
           <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
         </Split>
@@ -541,6 +632,20 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         </Split>
         <Anatomy src="/dci-form-steps.png" alt="The Configure Connection step with the running price summary" items={ORDER_ANATOMY} />
 
+        <Split title="The hardest order, step by step">
+          <p>Connecting one cloud to another is really three purchases: a router and two connections. The buyer sees one order: the usual four steps, plus one for the router. Open each step to see what it asks, and why.</p>
+        </Split>
+        <Walkthrough label="Cloud to cloud order steps" steps={CLOUD_STEPS} />
+
+        <div className="dps-page dps-error">
+          <div className="dps-page-text">
+            <span className="dps-page-tag">When something’s missing</span>
+            <h4>Say what’s wrong, and show where.</h4>
+            <p>Continue too early and a message explains what to do, while every field that still needs an answer is outlined in red. The message sits at the top; the fix is right where you’re already looking.</p>
+          </div>
+          <Screen src="/cp/cp-error.webp" alt="The cloud selection step with an error message and the required fields outlined in red" chrome={false} />
+        </div>
+
         <div className="dps-questions dps-taught">
           <p className="dps-label">What testing taught us</p>
           <ol>{TESTED.map((q) => <li key={q}>{q}</li>)}</ol>
@@ -569,7 +674,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="One list, one service, four tabs" tag="The solution" tone="win">
           <p>The list never goes away. Whichever tab is open, the next service is one click sideways, because troubleshooting is rarely about one circuit.</p>
         </Split>
-        <Anatomy src="/services-overview.png" alt="The Services page Overview tab with the connection list, status, rate limit and 24-hour performance" items={SERVICES_ANATOMY} />
+        <Anatomy src="/cp/cp-service.webp" alt="The Services page Overview tab with the connection list, status, rate limit, 24-hour performance and both ports" items={SERVICES_ANATOMY} />
 
         <div className="dps-tabs">
           {TABS.map((t) => (
@@ -583,6 +688,11 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
             </div>
           ))}
         </div>
+
+        <Split title="Changing your mind is part of the product">
+          <p>Pay as you go lets a customer try a connection before committing to it. When it has proved itself, “Switch to Long Term” sits on the service itself, and opens a panel beside it. No new order, no call.</p>
+        </Split>
+        <Anatomy narrow src="/cp/cp-longterm.webp" alt="The Switch to Long Term panel with current subscription, new term, payment options, add-ons and price" items={LONG_TERM_ANATOMY} />
       </Chapter>
 
       {/* ---------- the system ---------- */}
@@ -625,7 +735,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Ending
           line="Still building."
           result="New modules ship every quarter, and the system built in month one is what lets one designer keep pace with them."
-          screens={['/journey/jr-portal.jpg', '/dci-form-steps.png', '/services-performance.png', '/dci-form-simple.png', '/services-overview.png', '/services-subscription.png', '/services-invoices.png', '/journey/jr-portal.jpg', '/dci-form-steps.png']}
+          screens={['/journey/jr-portal.jpg', '/dci-form-steps.png', '/cp/cp-home.webp', '/cp/cp-router.webp', '/cp/cp-service.webp', '/cp/cp-configure.webp', '/services-invoices.png', '/cp/cp-addons.webp', '/services-performance.png']}
         />
       </section>
 

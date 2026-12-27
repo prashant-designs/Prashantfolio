@@ -373,3 +373,47 @@
 .cp-story .cp-legacy .cjx-name,
 .cp-story .cp-legacy .cjx-hook { text-align: left; }
 .cp-story .cp-legacy .bet-pipe { margin-left: 0; margin-right: 0; }
+
+/* pointing at an explanation picks out its part of the screen */
+.dps-pin { transition: opacity .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.dps-pin { background: transparent; }
+/* the number hangs outside the frame, so it never covers a label */
+.dps-pin i { top: -1.5px; left: -27px; }
+.dps-pin.hot { box-shadow: 0 0 0 3px rgba(29, 29, 31, .16); }
+.dps-pin.dim { opacity: .15; }
+.dps-anatomy-list li { transition: opacity .2s ease; }
+.dps-anatomy-list li.dim { opacity: .35; }
+.dps-anatomy.narrow { grid-template-columns: minmax(0, 416px) minmax(0, 420px); gap: 72px; }
+
+/* a flow, one screen at a time */
+.dps-walk-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 56px; }
+.dps-walk-tabs button { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mute); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .16s ease-out; }
+.dps-walk-tabs button:active { transform: scale(.97); }
+.dps-walk-tabs i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--soft); color: var(--ink); font-style: normal; font-size: 12px; font-weight: 600; }
+.dps-walk-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dps-walk-tabs button[aria-selected="true"] i { background: #fff; }
+.dps-walk-tabs button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .dps-walk-tabs button[aria-selected="false"]:hover { border-color: var(--ink); color: var(--ink); } }
+.dps-walk-stage { display: grid; }
+.dps-walk-panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; transform: translateY(8px); }
+.dps-walk-panel.on { visibility: visible; opacity: 1; transform: none; transition: opacity .28s ease-out, transform .28s cubic-bezier(.23, 1, .32, 1); }
+.dps-walk-head { margin-bottom: 40px; }
+.dps-walk-head h4 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; }
+.dps-walk-head p { margin-top: 12px; max-width: 60ch; font-size: 16px; line-height: 1.6; color: #424245; }
+.dps-walk .dps-anatomy { margin-bottom: 0; }
+.dps-error { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+@media (max-width: 1100px) {
+  .dps-anatomy.narrow { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .dps-anatomy.narrow .dps-screen { max-width: 416px; }
+}
+@media (max-width: 760px) {
+  /* stacked steps vary too much in height to share a cell on a phone */
+  .dps-walk-panel { display: none; }
+  .dps-walk-panel.on { display: block; }
+  .dps-walk-tabs { margin-bottom: 36px; }
+  .dps-error { grid-template-columns: 1fr; }
+  .dps-pin i { width: 18px; height: 18px; left: -20px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dps-walk-panel, .dps-walk-panel.on, .dps-pin, .dps-anatomy-list li, .dps-walk-tabs button { transition: none; transform: none; }
+}
