@@ -181,9 +181,3 @@ export default function ScreenTour({ label, steps, tabs = false }) {
   if (tabs) return <Walkthrough label={label} steps={steps} />;
   return steps.map((s) => <Anatomy key={s.src} src={s.src} alt={s.alt} items={s.items} narrow={s.panel} />);
 }
-
-/* the opening screen: leans back as it enters, stands up as you scroll */
-export function RisingShot({ children }) {
-  const [ref] = useScene({ range: 'view' });
-  return <div className="dps-hero-shot dps-rise" ref={ref}>{children}</div>;
-}

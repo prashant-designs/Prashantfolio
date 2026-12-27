@@ -1,9 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import LineIcon from './LineIcon';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy, Chapter } from '../story/StoryKit';
-import ScreenTour, { RisingShot } from '../story/ScreenTour';
+import '../story/customerportal.css';
+import { Split, Opening, Columns, Ledger, CaseNav, Chapter } from '../story/StoryKit';
+import ScreenTour from '../story/ScreenTour';
+import { ClosingGlobe, MapGap, NavLayers, NinetyDays, OnePath, OpeningGlobe, Signals, Sorting } from './customerportal/scenes';
+
+const Cord = lazy(() => import('./customerportal/Cord'));
 
 /* ---- Polarin Customer Portal ---------------------------------------------
    Told as one continuous story, like the Developer Portal. The one part
@@ -351,13 +355,7 @@ const TEAMS = [
   { who: 'Sales', q: 'Is this organisation allowed to order?', got: ['KYC on the organisation', 'The legal entity being billed', 'Credit terms before checkout'] },
 ];
 
-const ORDER_ANATOMY = [
-  { box: { left: 31.8, top: 1, width: 39.6, height: 5.2 }, t: 'You always know how much is left', p: 'The same four steps for every product, always visible, so nobody commits to step one without seeing what step four asks for.' },
-  { box: { left: 32.1, top: 25.9, width: 65.7, height: 19.5 }, t: 'The answer sits beside the question', p: 'Available rate limit is live inventory for the exact pair of ports already chosen.' },
-  { box: { left: 32.5, top: 50.3, width: 36.8, height: 15.3 }, t: 'Commitment, shown as value', p: 'Pay as you go, short term or 24 months, with the saving marked on the option itself.' },
-  { box: { left: 32.5, top: 69, width: 38.9, height: 15.6 }, t: 'Finance decides this, not the form', p: 'Some buyers pay upfront for the discount, some need it monthly. The form asks how they already pay.' },
-  { box: { left: 1, top: 55.8, width: 28.6, height: 37.6 }, t: 'Price never arrives as a surprise', p: 'On screen the whole time, recalculating as term and payment split change.' },
-];
+const ORDER_PATH = ['Data centres', 'Configure', 'Add-ons', 'Checkout', 'Live'];
 
 /* screens from the Figma file. Marker boxes are percentages of the image. */
 const HOME_ANATOMY = [
@@ -366,6 +364,41 @@ const HOME_ANATOMY = [
     { box: { left: 4.6, top: 63.1, width: 21.2, height: 12.9 }, t: 'One main action', p: 'Adding a service is the strongest thing on the page, whatever else is on it.' },
     { box: { left: 4.6, top: 75.4, width: 21.2, height: 12.9 }, t: 'Bring the team', p: 'Networks are bought and run by several people, so inviting them sits beside ordering, not deep in settings.' },
     { box: { left: 54.9, top: 89.6, width: 15.4, height: 8.2 }, t: 'The map is a way in', p: 'Every marker is a Polarin location. The numbers group nearby sites, so coverage reads at a glance.' },
+];
+
+/* the portal's real menu, from the Top Navigation and Settings pages */
+const NAV_TOP = ['Dashboard', 'Services', 'Settings', 'Help'];
+const NAV_SETTINGS = [
+  { group: 'Organisation', items: ['Organisation Details', 'User Management', 'Billing Profile', 'Activity Logs'] },
+  { group: 'Reports', items: ['Ports', 'Virtual Connection', 'DCI Wave'] },
+  { group: 'Alerts', items: ['Manage Alerts'] },
+  { group: 'Integration', items: ['API Key'] },
+  { group: 'Personal', items: ['Profile'] },
+];
+
+const NAV_STEPS = [
+  {
+    t: 'Services opens the whole catalogue',
+    p: 'One word in the top bar, and every product is a click away.',
+    src: '/cp/cp-services-menu.webp',
+    alt: 'The Services menu open full screen, with products grouped by use case and a short list of groups on the left',
+    items: [
+      { box: { left: 26, top: 16, width: 71.5, height: 62 }, t: 'Chosen by use case', p: 'Cloud to cloud, data centre to cloud. Each card says what it connects before it says what it is.' },
+      { box: { left: 1.5, top: 37.5, width: 17, height: 24 }, t: 'Jump to a group', p: 'The same groups sit on the left, for people who already know which one they came for.' },
+      { box: { left: 1.5, top: 14, width: 11, height: 7 }, t: 'Easy to leave', p: 'The menu takes the full screen, so the way back is always in the same corner.' },
+    ],
+  },
+  {
+    t: 'Settings holds the rest',
+    p: 'Set up once, checked now and then. All of it behind one word in the same top bar.',
+    src: '/cp/cp-settings.webp',
+    alt: 'Settings open on Manage Alerts, with the top bar above and a side menu grouped into Organisation, Alerts, Reports and Personal',
+    items: [
+      { box: { left: 36, top: 1.5, width: 28, height: 6.8 }, t: 'The top bar never changes', p: 'Four words, on every page. Being deep in Settings doesn’t move Dashboard or Services.' },
+      { box: { left: 1, top: 10, width: 12.5, height: 69 }, t: 'A side menu, only here', p: 'The longer list appears when it’s needed, in named groups: organisation, alerts, reports, personal.' },
+      { box: { left: 83.5, top: 1.2, width: 15.5, height: 6.6 }, t: 'Two shortcuts stay out', p: 'Notifications can’t wait inside a menu. And the name in the corner opens your profile in Settings directly.' },
+    ],
+  },
 ];
 
 const CLOUD_STEPS = [
@@ -474,10 +507,10 @@ const SHOTS = [
   { src: 'https://framerusercontent.com/images/qOOUZKo67cDJ1Gv7BzoImGUWtkU.gif', t: 'All services', p: 'The full portfolio, with use cases, to choose the right service.' },
 ];
 
-const TABS = [
-  { src: '/services-performance.png', tag: 'Performance', t: 'Proof, not reassurance.', p: 'Traffic in and out over whatever window the question needs, as a chart or a table, and exportable. An IT manager asked about last Tuesday answers with a chart, not with what support said.', alt: 'The Performance tab, traffic in and out over a selectable range' },
-  { src: '/services-subscription.png', tag: 'Subscription', t: 'What was agreed, still visible.', p: 'Term, dates, billing profile and add-ons: the ordering decisions, now as live state. The billing profile chosen for GST at order time is the one shown here.', alt: 'The Subscription tab with term, dates, billing profile and add-ons' },
-  { src: '/services-invoices.png', tag: 'Invoices & payments', t: 'The bill, before the bill.', p: 'Total monthly charge up top, base and add-ons split, and the date the next invoice generates. Nothing arrives as a surprise.', alt: 'The Invoices tab with total monthly charge and the next invoice date' },
+const RUN_ANSWERS = [
+  { tag: 'Performance', t: 'Proof, not reassurance.', p: 'Traffic in and out over whatever window the question needs. An IT manager asked about last Tuesday answers with a chart, not with what support said.' },
+  { tag: 'Subscription', t: 'What was agreed, still visible.', p: 'Term, dates, billing profile and add-ons: the ordering decisions, now as live state.' },
+  { tag: 'Invoices & payments', t: 'The bill, before the bill.', p: 'Base and add-ons split, and the date the next invoice generates. Nothing arrives as a surprise.' },
 ];
 
 const IMPACT = [
@@ -534,7 +567,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
   const at = (i) => (el) => { secs.current[i] = el; };
 
   return (
-    <div className="dps cp-story">
+    <div className="cp-wrap"><div className="dps cp-story">
       <CaseRoute refs={secs} labels={ROUTE} />
 
       <Opening
@@ -545,13 +578,12 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         facts={[['My role', 'First designer, now Product Manager'], ['Team', '1 designer, 3 PMs, 12 devs'], ['Devices', 'Desktop and mobile']]}
       />
 
-      <RisingShot>
-        <Screen src="/journey/jr-portal.jpg" alt="The Polarin services page with a DCI Layer 2 connection, its rate limit and 24-hour performance" />
-      </RisingShot>
+      <OpeningGlobe />
 
       {/* ---------- the problem: the one scroll scene ---------- */}
       <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l} className="dps-scenes">
-        <div className="cp-legacy">
+        <div className="cp-legacy cpx-call">
+          <Suspense fallback={null}><Cord /></Suspense>
           <AlexJourney />
           <TheBetScene />
         </div>
@@ -562,6 +594,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="No template to copy" tag="The gap" tone="problem">
           <p>The brief: make ordering connectivity self-serve, where nobody had. None of the global platforms ran end to end in India, so the understanding had to come from somewhere else.</p>
         </Split>
+        <MapGap />
         <Columns items={INPUTS} />
         <p className="dps-pull">The first thing I made wasn’t a screen. It was the document.</p>
 
@@ -583,17 +616,13 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="Grouped by intent, not by transport">
           <p>Engineering sees transport. A buyer sees a rack here and a cloud there. So the catalogue is organised around what people want to connect.</p>
         </Split>
-        <div className="dps-ia">
-          <div className="dps-ia-shell">{['Dashboard', 'Services', 'Settings', 'Invoices', 'Help'].map((n) => <span key={n}>{n}</span>)}</div>
-          <div className="dps-ia-groups">
-            {CATALOGUE.map((g) => (
-              <div key={g.group}>
-                <b>{g.group}</b>
-                <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Sorting groups={CATALOGUE} />
+
+        <Split title="Used every day, or set up once">
+          <p>The portal kept gaining places to go, and each one could argue for the top bar. The rule that settled it was how often people need it. Frequent work stays up front, and everything else lives in Settings.</p>
+        </Split>
+        <NavLayers top={NAV_TOP} groups={NAV_SETTINGS} />
+        <ScreenTour label="The navigation, on real screens" steps={NAV_STEPS} />
 
         <Split title="The first screen is a map">
           <p>Before anyone asks about speed or price, they ask “are you in my data centre?” So the dashboard answers that first, and a new account opens on a way in rather than an empty table.</p>
@@ -611,13 +640,10 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="Connectivity is complex. The experience shouldn’t be." tag="The problem" tone="problem">
           <p>“I know what I need to connect. I shouldn’t need to understand the entire network behind it.” The goal: from intent to live network in minutes, in four guided steps.</p>
         </Split>
-        <div className="dps-questions">
-          <p className="dps-label">They arrive with six questions</p>
-          <ul>{ORDER_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
-        </div>
+        <OnePath questions={ORDER_QUESTIONS} steps={ORDER_PATH} />
 
         <Split title="Three teams answered back">
-          <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job.</p>
+          <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job. So it asks in the plainest words: a real vendor, a real location and a live availability count, not a port ID.</p>
         </Split>
         <div className="dps-teams">
           {TEAMS.map((t) => (
@@ -629,34 +655,13 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           ))}
         </div>
 
-        <Split title="Then said in the plainest words">
-          <p>A real vendor, a real location and a live availability count, not a port ID. It still collects everything the API needs, without asking the buyer to speak network first.</p>
-        </Split>
-        <div className="dps-showcase">
-          <Screen src="/dci-form-simple.png" alt="Port selection showing a real vendor, location and live availability for both ends">
-            <Note x="101%" y="14%" point="left" w={160}>pick an existing port, or create a new one right here</Note>
-            <Note x="101%" y="50%" point="left" w={160}>one decision at a time</Note>
-          </Screen>
-        </div>
-
         <Split title="One shape, reused" tag="The solution" tone="win">
           <p>The same four steps and the same live price panel, whichever product is being ordered. A new product needs one step’s fields, not a new form.</p>
         </Split>
-        <Anatomy src="/dci-form-steps.png" alt="The Configure Connection step with the running price summary" items={ORDER_ANATOMY} />
-
         <Split title="The hardest order, step by step">
           <p>Connecting one cloud to another is really three purchases: a router and two connections. The buyer sees one order: the usual four steps, plus one for the router. Keep scrolling to place the order.</p>
         </Split>
         <ScreenTour tabs label="Cloud to cloud order, step by step" steps={CLOUD_STEPS} />
-
-        <div className="dps-page dps-error">
-          <div className="dps-page-text">
-            <span className="dps-page-tag">When something’s missing</span>
-            <h4>Say what’s wrong, and show where.</h4>
-            <p>Continue too early and a message explains what to do, while every field that still needs an answer is outlined in red. The message sits at the top; the fix is right where you’re already looking.</p>
-          </div>
-          <Screen src="/cp/cp-error.webp" alt="The cloud selection step with an error message and the required fields outlined in red" chrome={false} />
-        </div>
 
         <div className="dps-questions dps-taught">
           <p className="dps-label">What testing taught us</p>
@@ -688,18 +693,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         </Split>
         <ScreenTour label="A live service" steps={[{ t: 'One live service', p: 'The list on the left, everything about one connection on the right.', src: '/cp/cp-service.webp', alt: 'The Services page Overview tab with the connection list, status, rate limit, 24-hour performance and both ports', items: SERVICES_ANATOMY }]} />
 
-        <div className="dps-tabs">
-          {TABS.map((t) => (
-            <div className="dps-page" key={t.src}>
-              <div className="dps-page-text">
-                <span className="dps-page-tag">{t.tag}</span>
-                <h4>{t.t}</h4>
-                <p>{t.p}</p>
-              </div>
-              <Screen src={t.src} alt={t.alt} />
-            </div>
-          ))}
-        </div>
+        <Signals items={RUN_ANSWERS} />
 
         <Split title="Changing your mind is part of the product">
           <p>Pay as you go lets a customer try a connection before committing to it. When it has proved itself, “Switch to Long Term” sits on the service itself, and opens a panel beside it. No new order, no call.</p>
@@ -729,9 +723,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
 
       {/* ---------- impact ---------- */}
       <Chapter innerRef={at(6)} n="07" title={CHAPTERS[6].t} lede={CHAPTERS[6].l}>
-        <Split title="What moved" tag="Impact" tone="win">
-          <p>India’s first self-serve NaaS platform. Ordering that took around 90 days now takes 10 minutes.</p>
-        </Split>
+        <NinetyDays />
         <div className="dps-stats">
           {IMPACT.map((d) => (
             <div key={d.k}><b>{d.b}</b><span>{d.k}</span><small>{d.s}</small></div>
@@ -743,15 +735,9 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Columns items={LEARNED} />
       </Chapter>
 
-      <section className="dps-sec dps-end">
-        <Ending
-          line="Still building."
-          result="New modules ship every quarter, and the system built in month one is what lets one designer keep pace with them."
-          screens={['/journey/jr-portal.jpg', '/dci-form-steps.png', '/cp/cp-home.webp', '/cp/cp-router.webp', '/cp/cp-service.webp', '/cp/cp-configure.webp', '/services-invoices.png', '/cp/cp-addons.webp', '/services-performance.png']}
-        />
-      </section>
+      <ClosingGlobe line="Still building." result="New modules ship every quarter, and the system built in month one is what lets one designer keep pace with them." />
 
       <CaseNav onPrev={onPrev} onNext={onNext} idx={idx} total={total} />
-    </div>
+    </div></div>
   );
 }

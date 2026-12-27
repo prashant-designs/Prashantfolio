@@ -1,0 +1,131 @@
+/* Customer Portal: the drawn scenes (components/customerportal/scenes.jsx).
+   Black or white stages with dots and lines; one green means "connected". */
+
+.cp-wrap { overflow-x: clip; }
+.cpx-pin, .cpx-close { position: relative; width: 100vw; margin-inline: calc(50% - 50vw) !important; }
+.cpx-pin { height: calc(var(--len) * 100vh); }
+.cpx-stage { position: sticky; top: 0; height: calc(100dvh - 64px); overflow: hidden; }
+.cpx-dark { background: #08090B; color: #fff; }
+.cpx-gl { position: absolute; inset: 0; }
+.cpx-gl canvas { display: block; width: 100%; height: 100%; animation: cpx-in 1s both; }
+@keyframes cpx-in { from { opacity: 0; } }
+.cpx-pin { --edge: max(clamp(24px, 5vw, 64px), 50vw - 496px); }
+
+/* the words of a scene: one line at a time, always on the left edge */
+.cpx-lines { position: absolute; z-index: 2; left: var(--edge); top: 0; bottom: 0; width: min(420px, 36vw); display: grid; align-items: center; pointer-events: none; }
+.cpx-lines .line { grid-area: 1 / 1; opacity: 0; transform: translateY(28px); transition: opacity .3s ease, transform .3s ease; }
+.cpx-lines .past { transform: translateY(-28px); }
+.cpx-lines .on { opacity: 1; transform: none; transition: opacity .55s .12s ease, transform .7s .12s cubic-bezier(.22, 1, .36, 1); }
+.cpx-lines h3 { margin: 0; font-size: clamp(32px, 3.5vw, 52px); font-weight: 700; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+.cpx-lines p { margin-top: 18px; max-width: 38ch; font-size: 17px; line-height: 1.55; color: #48484A; }
+.cpx-dark .cpx-lines p { color: #A9A9B0; }
+.cpx-lines .tag { display: block; margin-bottom: 14px; font-family: var(--hand); font-size: 26px; line-height: 1; color: #A9A9B0; }
+
+.cpx-open { margin-top: 120px !important; }
+.cpx-open .cpx-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #08090B 12%, rgba(8, 9, 11, 0) 48%); }
+
+/* the phone cord behind Ananya's 90 days */
+.cpx-call { position: relative; }
+.cpx-call > :not(.cpx-cord) { position: relative; z-index: 1; }
+.cpx-cord { position: absolute; z-index: 0; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; pointer-events: none; }
+.cpx-cord .cpx-gl { position: sticky; inset: auto; top: 0; height: calc(100dvh - 64px); }
+@media (min-width: 901px) { .cp-story .cpx-call .cjx-step, .cp-story .cpx-call .cjx-hook { max-width: 560px; } }
+
+/* research */
+.cpx-map { width: min(100vw - 48px, 1320px); margin: 0 0 0 50% !important; transform: translateX(-50%); }
+.cpx-map canvas { display: block; width: 100%; aspect-ratio: 172 / 71; }
+.cpx-map figcaption { margin: 28px auto 0; max-width: 992px; font-family: var(--serif); font-size: clamp(30px, 3.2vw, 46px); line-height: 1.12; color: var(--mute); }
+.cpx-map figcaption b { font-weight: 400; color: var(--ink); }
+
+/* structure */
+.cpx-sort .cpx-lines { top: 11vh; bottom: auto; width: min(620px, 80vw); }
+.cpx-sort .field { position: absolute; left: var(--edge); right: var(--edge); top: 24vh; bottom: 6vh; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-content: center; }
+.cpx-sort .group { padding: 22px; border-radius: 20px; background: rgba(245, 245, 247, var(--sorted, 0)); }
+.cpx-sort .group b { font-size: 14px; font-weight: 600; color: var(--mute); opacity: var(--sorted, 0); }
+.cpx-sort ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; min-height: 126px; align-content: start; }
+.cpx-sort .chip { z-index: 1; justify-self: start; padding: 16px 20px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 18px 40px -18px rgba(0, 0, 0, .34), 0 0 0 1px rgba(0, 0, 0, .05); font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; will-change: transform; }
+.cpx-sort .noise { position: absolute; inset: 0; }
+.cpx-sort .noise span { position: absolute; left: 0; top: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: clamp(16px, 2vw, 30px); color: #C2C2C8; white-space: nowrap; will-change: transform; }
+
+/* the navigation */
+.cpx-nav .cpx-lines { top: 11vh; bottom: auto; width: min(760px, 80vw); }
+.cpx-nav .field { position: absolute; left: var(--edge); right: var(--edge); top: 31vh; }
+.cpx-nav .bar { position: absolute; inset: 0 0 auto; height: var(--bar, 72px); border-radius: 18px; background: #17181B; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.cpx-nav .nav-top { height: 72px; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 84px); }
+.cpx-nav .nav-top span, .cpx-nav li { font-size: clamp(17px, 1.5vw, 22px); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; will-change: transform; }
+.cpx-nav .nav-top span { z-index: 1; }
+.cpx-nav [data-late] { color: #27D3A2; opacity: var(--open, 0); box-shadow: 0 14px 0 -11px #27D3A2; }
+.cpx-nav .nav-rest { margin-top: 40px; display: grid; grid-template-columns: 1.25fr 1.15fr 1fr .8fr .7fr; gap: 24px; }
+.cpx-nav .group b { font-family: var(--hand); font-size: 28px; font-weight: 400; line-height: 1; color: #27D3A2; opacity: var(--open, 0); }
+.cpx-nav ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 16px; justify-items: start; }
+
+/* ordering */
+.cpx-path .cpx-lines { top: 11vh; bottom: auto; width: min(720px, 80vw); }
+.cpx-path .field { position: absolute; left: var(--edge); right: var(--edge); top: 26vh; bottom: 8vh; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; }
+.cpx-path .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cpx-path ul, .cpx-path ol { position: relative; list-style: none; margin: 0; padding: 0; }
+.cpx-path .asks { display: grid; gap: clamp(14px, 3vh, 30px); }
+.cpx-path .ask { font-family: var(--hand); font-size: clamp(24px, 2.2vw, 32px); line-height: 1; opacity: 0; transition: opacity .5s; }
+.cpx-path .ask.on { opacity: 1; }
+.cpx-path .stops { display: flex; justify-content: space-between; margin-left: 24%; }
+.cpx-path .stop { position: relative; width: 14px; height: 14px; }
+.cpx-path .stop i { display: block; width: 14px; height: 14px; border-radius: 50%; background: #2C2D31; box-shadow: 0 0 0 5px #08090B; transition: background-color .3s, box-shadow .4s; }
+.cpx-path .stop.on i { background: #fff; }
+.cpx-path .stop:last-child.on i { background: #27D3A2; box-shadow: 0 0 0 7px rgba(39, 211, 162, .22), 0 0 40px 6px rgba(39, 211, 162, .5); }
+.cpx-path .stop span { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); font-size: 15px; font-weight: 600; white-space: nowrap; color: #6E6E73; transition: color .3s; }
+.cpx-path .stop.on span { color: #fff; }
+
+/* running it */
+.cpx-signals canvas { position: absolute; top: 12%; bottom: 12%; height: 76%; left: max(44vw, var(--edge) + 460px); width: calc(100vw - max(44vw, var(--edge) + 460px) - clamp(24px, 5vw, 96px)); }
+
+/* impact */
+.cpx-days canvas { position: absolute; top: 0; left: calc(var(--edge) + 400px); right: var(--edge); width: calc(100vw - var(--edge) * 2 - 400px); height: 100%; }
+.cpx-days .cpx-lines { width: 360px; }
+.cpx-days h3 { font-size: clamp(48px, 5.4vw, 78px); }
+
+/* the end */
+.cpx-close { height: min(100dvh, 900px); margin-top: var(--chapter); overflow: hidden; }
+.cpx-close .words { position: absolute; z-index: 1; left: max(clamp(24px, 5vw, 64px), 50vw - 496px); top: 50%; transform: translateY(-50%); width: min(420px, 38vw); }
+.cp-story .cpx-close .dps-result { color: #A9A9B0; }
+
+@media (max-width: 900px) {
+  .cpx-lines { top: 7vh; bottom: auto; width: auto; right: var(--edge); align-items: start; }
+  .cpx-signals canvas { left: var(--edge); width: calc(100vw - var(--edge) * 2); top: 44%; bottom: auto; height: 44%; }
+  .cpx-days canvas { left: var(--edge); width: calc(100vw - var(--edge) * 2); }
+  .cpx-days .cpx-lines { width: auto; }
+  .cpx-open .cpx-stage::after { background: linear-gradient(#08090B 12%, rgba(8, 9, 11, 0) 42%); }
+  .cpx-map { width: 100vw; }
+  .cpx-map canvas { aspect-ratio: 92 / 71; }
+  .cpx-map figcaption { padding-inline: clamp(24px, 5vw, 64px); }
+  .cpx-sort .cpx-lines, .cpx-path .cpx-lines { top: 6vh; }
+  .cpx-sort .field { top: 20vh; bottom: 3vh; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cpx-sort .group { padding: 14px; }
+  .cpx-sort ul { min-height: 0; }
+  .cpx-sort .chip { padding: 12px 13px; font-size: 14px; }
+  .cpx-nav .cpx-lines { top: 6vh; }
+  .cpx-nav .field { top: 21vh; }
+  .cpx-nav .nav-top { height: 56px; gap: 22px; }
+  .cpx-nav .nav-top span, .cpx-nav li { font-size: 15px; }
+  .cpx-nav .nav-rest { margin-top: 28px; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .cpx-nav ul { margin-top: 12px; gap: 10px; }
+  .cpx-path .field { top: 19vh; bottom: 4vh; grid-template-columns: 1fr; align-content: space-between; }
+  .cpx-path .asks { gap: 14px; }
+  .cpx-path .stops { flex-direction: column; justify-content: flex-start; gap: 24px; margin: 0; }
+  .cpx-path .stop { margin-left: auto; margin-right: 24%; }
+  .cpx-path .stop span { top: 50%; left: auto; right: 34px; transform: translateY(-50%); }
+  .cpx-close { height: 88dvh; }
+  .cpx-close .words { top: 9%; transform: none; width: auto; right: clamp(24px, 5vw, 64px); }
+}
+
+/* without motion every scene is one still picture, and all its words show */
+@media (prefers-reduced-motion: reduce) {
+  .cpx-pin { height: auto; }
+  .cpx-stage { position: relative; }
+  .cpx-lines .line { transition: none; transform: none; opacity: 0; }
+  .cpx-lines .line:last-child { opacity: 1; }
+  .cpx-open .cpx-lines, .cpx-signals .cpx-lines { align-content: center; gap: 32px; }
+  .cpx-open .cpx-lines .line, .cpx-signals .cpx-lines .line { grid-area: auto; opacity: 1; }
+  .cpx-open .cpx-lines h3, .cpx-signals .cpx-lines h3 { font-size: 28px; line-height: 1.15; }
+  .cpx-gl canvas { animation: none; }
+  .cpx-cord { display: none; }
+}
