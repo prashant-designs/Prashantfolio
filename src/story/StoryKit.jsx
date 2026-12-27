@@ -1,3 +1,4 @@
+import { useId, useRef, useState } from 'react';
 import IMG_SIZES from '../img-sizes.json';
 
 /* Shared pieces for the case studies written as one continuous story
@@ -68,10 +69,10 @@ export function Split({ title, tag, tone, children }) {
 
 /* the opening every story shares: logo, small name, intro, the huge title
    over a faint hand-drawn loop, chips and three facts */
-export function Opening({ name, intro, title, chips, facts }) {
+export function Opening({ name, intro, title, chips, facts, logo = true }) {
   return (
     <header className="dps-open">
-      <img className="cp-logo dps-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" />
+      {logo ? <img className="cp-logo dps-logo" src="/polarin-logo.png" alt="Polarin, by Lightstorm" /> : null}
       <p className="dps-kicker">{name}</p>
       <p className="dps-intro">{intro}</p>
       <div className="dps-title-wrap">
@@ -177,20 +178,23 @@ export function Steps({ items }) {
 
 /* a screen with numbered markers on the parts that matter, and the same
    numbers explained beside it. box values are percentages of the image. */
-export function Anatomy({ src, alt, items }) {
+export function Anatomy({ src, alt, items, narrow }) {
   const size = IMG_SIZES[src] || [1600, 1000];
+  const [hot, setHot] = useState(null);
+  const point = (i) => ({ onPointerEnter: () => setHot(i), onPointerLeave: () => setHot(null) });
+  const state = (i) => (hot === null ? '' : hot === i ? ' hot' : ' dim');
   return (
-    <div className="dps-anatomy">
+    <div className={`dps-anatomy${narrow ? ' narrow' : ''}`}>
       <figure className="dps-screen bare">
         <img src={src} alt={alt} width={size[0]} height={size[1]} loading="lazy" />
         {items.map((it, i) => (
-          <span className="dps-pin" key={it.t} style={{ left: `${it.box.left}%`, top: `${it.box.top}%`, width: `${it.box.width}%`, height: `${it.box.height}%` }}>
+          <span className={`dps-pin${state(i)}`} key={it.t} {...point(i)} style={{ left: `${it.box.left}%`, top: `${it.box.top}%`, width: `${it.box.width}%`, height: `${it.box.height}%` }}>
             <i>{i + 1}</i>
           </span>
         ))}
       </figure>
       <ol className="dps-anatomy-list">
-        {items.map((it) => <li key={it.t}><b>{it.t}</b><p>{it.p}</p></li>)}
+        {items.map((it, i) => <li key={it.t} className={state(i).trim() || undefined} {...point(i)}><b>{it.t}</b><p>{it.p}</p></li>)}
       </ol>
     </div>
   );
@@ -210,5 +214,64 @@ export function Chapter({ innerRef, n, title, lede, className = '', children }) 
       </header>
       <div className="dps-body">{children}</div>
     </section>
+  );
+}
+
+/* one flow, a screen at a time: step buttons on top, then the same numbered
+   markers and explanations as Anatomy for the step that is open. Pointing at
+   an explanation (or a marker) picks out that part of the screen. All steps
+   share one grid cell, so the page below never jumps when the step changes. */
+export function Walkthrough({ label, steps }) {
+  const [open, setOpen] = useState(0);
+  const tabs = useRef([]);
+  const id = useId();
+  const onKey = (e) => {
+    const to = { ArrowRight: open + 1, ArrowLeft: open - 1, Home: 0, End: steps.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const i = (to + steps.length) % steps.length;
+    setOpen(i);
+    tabs.current[i]?.focus();
+  };
+  return (
+    <div className="dps-walk">
+      <div className="dps-walk-tabs" role="tablist" aria-label={label}>
+        {steps.map((s, i) => (
+          <button
+            type="button"
+            role="tab"
+            key={s.step}
+            id={`${id}-t${i}`}
+            ref={(el) => { tabs.current[i] = el; }}
+            aria-selected={i === open}
+            aria-controls={`${id}-p${i}`}
+            tabIndex={i === open ? 0 : -1}
+            onClick={() => setOpen(i)}
+            onKeyDown={onKey}
+          >
+            <i>{i + 1}</i>{s.step}
+          </button>
+        ))}
+      </div>
+      <div className="dps-walk-stage">
+        {steps.map((s, i) => (
+          <div
+            className={`dps-walk-panel${i === open ? ' on' : ''}`}
+            role="tabpanel"
+            key={s.step}
+            id={`${id}-p${i}`}
+            aria-labelledby={`${id}-t${i}`}
+            inert={i !== open}
+          >
+            <div className="dps-walk-head">
+              <h4>{s.t}</h4>
+              <p>{s.p}</p>
+            </div>
+            <Anatomy src={s.src} alt={s.alt} items={s.items} />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

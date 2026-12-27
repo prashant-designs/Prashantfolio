@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import LineIcon from './LineIcon';
 import CaseRoute from '../CaseRoute';
 import '../story/story.css';
-import { Note, Screen, Split, Opening, Columns, Ledger, Ending, CaseNav, Anatomy , Chapter } from '../story/StoryKit';
+import '../story/customerportal.css';
+import { Split, Opening, Columns, Ledger, CaseNav, Chapter } from '../story/StoryKit';
+import ScreenTour from '../story/ScreenTour';
+import { ClosingGlobe, MapGap, ModulesToMenu, NinetyDays, OnePath, OpeningGlobe, Signals, Sorting } from './customerportal/scenes';
+
+const Cord = lazy(() => import('./customerportal/Cord'));
 
 /* ---- Polarin Customer Portal ---------------------------------------------
    Told as one continuous story, like the Developer Portal. The one part
@@ -350,12 +355,133 @@ const TEAMS = [
   { who: 'Sales', q: 'Is this organisation allowed to order?', got: ['KYC on the organisation', 'The legal entity being billed', 'Credit terms before checkout'] },
 ];
 
-const ORDER_ANATOMY = [
-  { box: { left: 31.8, top: 1, width: 39.6, height: 5.2 }, t: 'You always know how much is left', p: 'The same four steps for every product, always visible, so nobody commits to step one without seeing what step four asks for.' },
-  { box: { left: 32.1, top: 25.9, width: 65.7, height: 19.5 }, t: 'The answer sits beside the question', p: 'Available rate limit is live inventory for the exact pair of ports already chosen.' },
-  { box: { left: 32.5, top: 50.3, width: 36.8, height: 15.3 }, t: 'Commitment, shown as value', p: 'Pay as you go, short term or 24 months, with the saving marked on the option itself.' },
-  { box: { left: 32.5, top: 69, width: 38.9, height: 15.6 }, t: 'Finance decides this, not the form', p: 'Some buyers pay upfront for the discount, some need it monthly. The form asks how they already pay.' },
-  { box: { left: 1, top: 55.8, width: 28.6, height: 37.6 }, t: 'Price never arrives as a surprise', p: 'On screen the whole time, recalculating as term and payment split change.' },
+const ORDER_PATH = ['Data centres', 'Configure', 'Add-ons', 'Checkout', 'Live'];
+
+/* screens from the Figma file. Marker boxes are percentages of the image. */
+const HOME_ANATOMY = [
+    { box: { left: 66.1, top: 11.5, width: 33.0, height: 72.7 }, t: 'Search the way people describe places', p: 'Data centre, city, state, country or provider. Nobody has to know a site code to find out whether we’re there.' },
+    { box: { left: 3.5, top: 30.3, width: 22.2, height: 30.6 }, t: 'Three steps to a first service', p: 'Pick a data centre, choose a service, go live. Close the card once you know the way.' },
+    { box: { left: 4.6, top: 63.1, width: 21.2, height: 12.9 }, t: 'One main action', p: 'Adding a service is the strongest thing on the page, whatever else is on it.' },
+    { box: { left: 4.6, top: 75.4, width: 21.2, height: 12.9 }, t: 'Bring the team', p: 'Networks are bought and run by several people, so inviting them sits beside ordering, not deep in settings.' },
+    { box: { left: 54.9, top: 89.6, width: 15.4, height: 8.2 }, t: 'The map is a way in', p: 'Every marker is a Polarin location. The numbers group nearby sites, so coverage reads at a glance.' },
+];
+
+/* every module, and what brings somebody to it. Names come from the Nav frames
+   on the Changes page in Figma. beat is how quickly its dot blinks in the
+   scene, in seconds: an illustration of often and seldom, not a measurement */
+const PORTAL_MODULES = [
+  { t: 'Dashboard', why: 'Is everything up?', beat: 0.8, top: true },
+  { t: 'Our Products', why: 'What can I connect next?', beat: 1.5, top: true },
+  { t: 'Vista (Service Insights)', why: 'How is it performing?', beat: 1, top: true },
+  { t: 'Alerts & Reports', why: 'What needs me now?', beat: 0.9, top: true },
+  { t: 'Help', why: 'I’m stuck.', beat: 1.8, top: true },
+  { t: 'Organisation Details', why: 'Set up once', beat: 9, group: 'Organisation' },
+  { t: 'User Management', why: 'When the team changes', beat: 6, group: 'Organisation' },
+  { t: 'Activity Logs', why: 'When someone asks who did what', beat: 6, group: 'Organisation' },
+  { t: 'Billing Profile', why: 'Set up once', beat: 9, group: 'Billing' },
+  { t: 'Invoices', why: 'When a bill is due', beat: 5, group: 'Billing' },
+  { t: 'Profile', why: 'Hardly ever', beat: 9, group: 'Personal' },
+  { t: 'Developer Portal', why: 'When systems get connected', beat: 7, group: 'Integration' },
+];
+
+const CATALOGUE_STEPS = [
+  {
+    t: 'Our Products opens the whole catalogue',
+    p: 'One entry in the top bar, and every product is a click away.',
+    src: '/cp/cp-services-menu.webp',
+    alt: 'The products menu open full screen, with products grouped by use case and a short list of groups on the left',
+    items: [
+      { box: { left: 26, top: 16, width: 71.5, height: 62 }, t: 'Chosen by use case', p: 'Cloud to cloud, data centre to cloud. Each card says what it connects before it says what it is.' },
+      { box: { left: 1.5, top: 37.5, width: 17, height: 24 }, t: 'Jump to a group', p: 'The same groups sit on the left, for people who already know which one they came for.' },
+      { box: { left: 1.5, top: 14, width: 11, height: 7 }, t: 'Easy to leave', p: 'The menu takes the full screen, so the way back is always in the same corner.' },
+    ],
+  },
+];
+
+const CLOUD_STEPS = [
+  {
+    step: 'Clouds',
+    t: 'Say which two clouds',
+    p: 'Two clouds, and where each one is picked up. The router and the connections come later.',
+    src: '/cp/cp-clouds.webp',
+    alt: 'The cloud selection step with Google Cloud chosen at both ends, an interconnect location and a pairing key',
+    items: [
+      { box: { left: 31.5, top: 10.4, width: 43.2, height: 16.1 }, t: 'Choose by logo', p: 'Google Cloud, AWS, Azure or Oracle: the names buyers already use.' },
+      { box: { left: 31.5, top: 25.6, width: 66.9, height: 22.3 }, t: 'Only what that cloud needs', p: 'Choose Google and its location and pairing key open right below. Another cloud asks for its own details.' },
+      { box: { left: 31.5, top: 49.8, width: 66.9, height: 37.5 }, t: 'The far end works the same way', p: 'A-End and Z-End are the same question asked twice, so the second takes no learning.' },
+      { box: { left: 1.6, top: 36.1, width: 26.4, height: 21.3 }, t: 'The order draws itself', p: 'Each choice lands in the diagram, so a mistake looks wrong before it’s ordered.' },
+    ],
+  },
+  {
+    step: 'Router',
+    t: 'Something has to sit in the middle',
+    p: 'On Polarin, two clouds meet at a virtual router. The step explains that by drawing it between them.',
+    src: '/cp/cp-router.webp',
+    alt: 'The virtual router step with a searchable list of live routers',
+    items: [
+      { box: { left: 31.6, top: 18.1, width: 66.8, height: 12.2 }, t: 'Use what you already run', p: 'A router you own is one click. Name, state and data centre are enough to recognise it.' },
+      { box: { left: 32.8, top: 30.8, width: 64.5, height: 8.3 }, t: 'Search by name', p: 'The list can get long, so search comes before scrolling.' },
+      { box: { left: 83.4, top: 13.0, width: 15.2, height: 5.1 }, t: 'Or make one here', p: 'Creating a router doesn’t mean leaving the order and starting again.' },
+      { box: { left: 2.8, top: 37.0, width: 24.0, height: 35.4 }, t: 'The missing piece, filled in', p: 'The router drops between the clouds and the line connects.' },
+    ],
+  },
+  {
+    step: 'Configure',
+    t: 'Speed, term and payment together',
+    p: 'They change each other’s price, so they share one screen.',
+    src: '/cp/cp-configure.webp',
+    alt: 'The configure step with rate limit, subscription term, payment options and price summary',
+    items: [
+      { box: { left: 33.5, top: 26.0, width: 63.1, height: 15.7 }, t: 'The limit is stated up front', p: 'What’s available on this route is shown before you choose, not as an error after.' },
+      { box: { left: 33.5, top: 44.8, width: 60.5, height: 24.4 }, t: 'Every term, side by side', p: 'From pay as you go to 60 months, with the rate and the saving on each option.' },
+      { box: { left: 33.5, top: 70.4, width: 52.3, height: 14.9 }, t: 'How you pay is a choice too', p: 'Paying more upfront saves more. The form shows the trade and leaves the decision to finance.' },
+      { box: { left: 1.5, top: 48.7, width: 26.8, height: 29.0 }, t: 'The total keeps up', p: 'The summary splits what’s due with the first invoice from what repeats monthly.' },
+    ],
+  },
+  {
+    step: 'Add-ons',
+    t: 'One extra, explained',
+    p: 'VISTA is Polarin’s network monitoring. It’s offered once, here, with a free option.',
+    src: '/cp/cp-addons.webp',
+    alt: 'The add-ons step offering VISTA Basic and Premium',
+    items: [
+      { box: { left: 33.5, top: 22.5, width: 28.1, height: 11.8 }, t: 'Free is a real option', p: 'Basic sits beside Premium at the same size, and it costs nothing.' },
+      { box: { left: 33.5, top: 33.5, width: 59.9, height: 5.5 }, t: 'What you get, in four phrases', p: 'Short enough to read, and it folds away for people who already know.' },
+      { box: { left: 1.5, top: 58.4, width: 26.8, height: 34.3 }, t: 'Price stays in view', p: 'The summary is in the same place on every step after the connection is set.' },
+    ],
+  },
+  {
+    step: 'Checkout',
+    t: 'Built for the person who pays',
+    p: 'The engineer picked the connection. This last screen is for finance.',
+    src: '/cp/cp-checkout.webp',
+    alt: 'The checkout step with billing type, cycle, purchase order and an order summary',
+    items: [
+      { box: { left: 31.6, top: 7.7, width: 31.1, height: 24.5 }, t: 'Billing in plain words', p: 'Arrear is “pay after usage”. Advance is “pay before usage”. The accounting term and its meaning sit together.' },
+      { box: { left: 31.6, top: 32.9, width: 66.4, height: 7.7 }, t: 'Purchase order, only if you need one', p: 'It’s off by default, and the page says whether your organisation requires it.' },
+      { box: { left: 33.5, top: 49.0, width: 31.1, height: 30.3 }, t: 'Everything in the order, listed', p: 'A multi-cloud order is really a router and two connections. Here they appear as separate lines.' },
+      { box: { left: 65.4, top: 49.0, width: 31.1, height: 37.4 }, t: 'A billing profile for each line', p: 'Different parts can be billed to different offices. That’s the GST gap from the research, closed.' },
+    ],
+  },
+];
+
+const LONG_TERM_ANATOMY = [
+    { box: { left: 2.5, top: 11.3, width: 95.2, height: 11.3 }, t: 'Start from what you have', p: 'The current term stays at the top, so the change is always read against it.' },
+    { box: { left: 2.5, top: 22.8, width: 95.2, height: 20.0 }, t: 'New dates, before you agree', p: 'Pick a term and the new start and end dates appear underneath.' },
+    { box: { left: 2.5, top: 42.9, width: 95.2, height: 16.0 }, t: 'The same payment choice as ordering', p: 'No upfront, partial or all, with the saving marked on the option. Nothing new to learn.' },
+    { box: { left: 2.5, top: 58.9, width: 95.2, height: 14.0 }, t: 'Add-ons come along', p: 'Active extras renew on the same term, and the panel says so.' },
+    { box: { left: 2.5, top: 74.7, width: 95.2, height: 16.6 }, t: 'The price, then the button', p: 'What it costs and what it saves sit right above the action.' },
+];
+
+const LONG_TERM_STEPS = [
+  {
+    t: 'A pay-as-you-go service',
+    p: 'Live and working, with no commitment yet.',
+    src: '/cp/cp-service.webp',
+    alt: 'A live pay-as-you-go service with a Switch to Long Term button',
+    items: [{ box: { left: 53.9, top: 14.5, width: 15.7, height: 5.6 }, t: 'The offer sits on the service', p: 'Pay as you go shows a “Better savings” label on the button, next to Raise a Ticket. It’s there when you want it.' }],
+  },
+  { panel: true, t: 'Switch to Long Term', p: 'The service stays in view behind the panel.', src: '/cp/cp-longterm.webp', alt: 'The Switch to Long Term panel with current subscription, new term, payment options, add-ons and price', items: LONG_TERM_ANATOMY },
 ];
 
 const TESTED = ['Lead with “connect two places”, not network terminology.', 'Show availability, location and speed at the decision point.', 'Keep price and commitment visible through the whole flow.', 'Explain exceptions inside the product, not through support.', 'Make every state actionable: what happened, what’s next, who owns it.'];
@@ -363,11 +489,12 @@ const TESTED = ['Lead with “connect two places”, not network terminology.', 
 const RUN_QUESTIONS = ['Is it up right now?', 'Was it up all week?', 'Can I prove that to my boss?', 'What am I locked into?', 'What will I be billed?', 'Can I get more bandwidth today?'];
 
 const SERVICES_ANATOMY = [
-  { box: { left: 12.9, top: 9.7, width: 22.7, height: 88.5 }, t: 'Every service, and which ones need you', p: 'Seventeen connections, counted by state first. The filter leads because “which one is broken” is the first question.' },
-  { box: { left: 36.8, top: 11.5, width: 30, height: 16.5 }, t: 'Identity, status, and the two ways out', p: 'Name, service ID and live state stay pinned; raise a ticket or upgrade sit beside them, not behind a menu.' },
-  { box: { left: 36.8, top: 29.2, width: 30.5, height: 5 }, t: 'Four questions, four tabs', p: 'Is it up, was it healthy, what am I committed to, what will I pay.' },
-  { box: { left: 37, top: 36.6, width: 60.3, height: 19.6 }, t: 'Capacity, and the way to more of it', p: 'The effective rate limit is the number customers ring up about, so it leads the tab.' },
-  { box: { left: 37, top: 60.5, width: 60.3, height: 16 }, t: 'Health, with a timestamp', p: 'A health figure without a timestamp isn’t evidence of anything.' },
+    { box: { left: 13.1, top: 8.5, width: 28.3, height: 17.0 }, t: 'Every service, and which ones need you', p: 'Connections are counted by state before they’re listed. The filter leads because “which one is broken” is the first question.' },
+    { box: { left: 41.7, top: 8.3, width: 37.0, height: 12.8 }, t: 'Identity, status, and the ways out', p: 'Name, service ID and live state stay pinned. Raising a ticket or changing the term sits beside them, not behind a menu.' },
+    { box: { left: 41.7, top: 21.0, width: 37.5, height: 6.1 }, t: 'Four questions, four tabs', p: 'Is it up, was it healthy, what am I committed to, what will I pay.' },
+    { box: { left: 41.7, top: 27.2, width: 56.4, height: 18.3 }, t: 'Capacity, and the way to more of it', p: 'The effective rate limit is the number customers ring up about, so it leads the tab, with Upgrade next to it.' },
+    { box: { left: 41.7, top: 45.6, width: 56.4, height: 15.5 }, t: 'Health, with a timestamp', p: 'Flaps, latency and availability for the last 24 hours. Without a time beside it, a health figure isn’t evidence of anything.' },
+    { box: { left: 41.7, top: 61.1, width: 56.6, height: 12.8 }, t: 'Both ends, always', p: 'A connection is two places. The port at either end opens from here, without leaving the service.' },
 ];
 
 const SHOTS = [
@@ -377,10 +504,10 @@ const SHOTS = [
   { src: 'https://framerusercontent.com/images/qOOUZKo67cDJ1Gv7BzoImGUWtkU.gif', t: 'All services', p: 'The full portfolio, with use cases, to choose the right service.' },
 ];
 
-const TABS = [
-  { src: '/services-performance.png', tag: 'Performance', t: 'Proof, not reassurance.', p: 'Traffic in and out over whatever window the question needs, as a chart or a table, and exportable. An IT manager asked about last Tuesday answers with a chart, not with what support said.', alt: 'The Performance tab, traffic in and out over a selectable range' },
-  { src: '/services-subscription.png', tag: 'Subscription', t: 'What was agreed, still visible.', p: 'Term, dates, billing profile and add-ons: the ordering decisions, now as live state. The billing profile chosen for GST at order time is the one shown here.', alt: 'The Subscription tab with term, dates, billing profile and add-ons' },
-  { src: '/services-invoices.png', tag: 'Invoices & payments', t: 'The bill, before the bill.', p: 'Total monthly charge up top, base and add-ons split, and the date the next invoice generates. Nothing arrives as a surprise.', alt: 'The Invoices tab with total monthly charge and the next invoice date' },
+const RUN_ANSWERS = [
+  { tag: 'Performance', t: 'Proof, not reassurance.', p: 'Traffic in and out over whatever window the question needs. An IT manager asked about last Tuesday answers with a chart, not with what support said.' },
+  { tag: 'Subscription', t: 'What was agreed, still visible.', p: 'Term, dates, billing profile and add-ons: the ordering decisions, now as live state.' },
+  { tag: 'Invoices & payments', t: 'The bill, before the bill.', p: 'Base and add-ons split, and the date the next invoice generates. Nothing arrives as a surprise.' },
 ];
 
 const IMPACT = [
@@ -396,15 +523,17 @@ const LEARNED = [
   { t: 'Systems are the product', p: 'Screens age; the system built in month one is what made four years of solo delivery possible.' },
 ];
 
-const ROUTE = ['The problem', 'Research', 'Structure', 'Ordering', 'Running it', 'The system', 'Impact'];
+const ROUTE = ['The problem', 'Research', 'Modules', 'Catalogue', 'Order flow', 'Detail page', 'Dashboard', 'The system', 'Impact'];
 
 
 const CHAPTERS = [
   { t: 'The problem', l: 'Ordering one connection used to take about 90 days.' },
   { t: 'Research', l: 'No template to copy, so the understanding had to be built first.' },
-  { t: 'Structure', l: 'Organised around what buyers want to connect, and shipped in order of need.' },
-  { t: 'Ordering', l: 'Six questions in, one guided path out.' },
-  { t: 'Running it', l: 'Once a connection is live, the questions change.' },
+  { t: 'The modules', l: 'Everything the portal has to do, before deciding where any of it goes.' },
+  { t: 'The catalogue', l: 'Somebody opens Our Products. What they see is organised around what they want to connect.' },
+  { t: 'The order flow', l: 'Six questions in, one guided path out.' },
+  { t: 'The detail page', l: 'Once a connection is live, the questions change.' },
+  { t: 'The dashboard', l: 'Every module, order and live service comes back to one screen.' },
   { t: 'The system', l: 'Built in month one, reused for every product since.' },
   { t: 'Impact', l: 'What moved, and what I took from it.' },
 ];
@@ -437,10 +566,11 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
   const at = (i) => (el) => { secs.current[i] = el; };
 
   return (
-    <div className="dps cp-story">
+    <div className="cp-wrap"><div className="dps cp-story">
       <CaseRoute refs={secs} labels={ROUTE} />
 
       <Opening
+        logo={false}
         name="Customer Portal"
         intro="Polarin was a name on a whiteboard in 2022. I was Lightstorm’s first designer, with no telecom background and no template to copy. Four years later it’s live, trusted, and I’ve gone from designing it to running it."
         title="Ordering connectivity, without picking up the phone."
@@ -448,13 +578,12 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         facts={[['My role', 'First designer, now Product Manager'], ['Team', '1 designer, 3 PMs, 12 devs'], ['Devices', 'Desktop and mobile']]}
       />
 
-      <div className="dps-hero-shot">
-        <Screen src="/journey/jr-portal.jpg" alt="The Polarin services page with a DCI Layer 2 connection, its rate limit and 24-hour performance" tilt />
-      </div>
+      <OpeningGlobe />
 
       {/* ---------- the problem: the one scroll scene ---------- */}
       <Chapter innerRef={at(0)} n="01" title={CHAPTERS[0].t} lede={CHAPTERS[0].l} className="dps-scenes">
-        <div className="cp-legacy">
+        <div className="cp-legacy cpx-call">
+          <Suspense fallback={null}><Cord /></Suspense>
           <AlexJourney />
           <TheBetScene />
         </div>
@@ -465,6 +594,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="No template to copy" tag="The gap" tone="problem">
           <p>The brief: make ordering connectivity self-serve, where nobody had. None of the global platforms ran end to end in India, so the understanding had to come from somewhere else.</p>
         </Split>
+        <MapGap />
         <Columns items={INPUTS} />
         <p className="dps-pull">The first thing I made wasn’t a screen. It was the document.</p>
 
@@ -481,40 +611,32 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Ledger label="Six gaps, six things built" rows={GAPS} />
       </Chapter>
 
-      {/* ---------- structure ---------- */}
+      {/* ---------- the modules, arranged into the navigation ---------- */}
       <Chapter innerRef={at(2)} n="03" title={CHAPTERS[2].t} lede={CHAPTERS[2].l}>
+        <Split title="First the list, then the menu">
+          <p>The design started with a plain list of modules, not a screen. Then one question sorted it: how often does somebody need this? What’s needed often went up front, in the top bar. The rest went into Settings.</p>
+        </Split>
+        <ModulesToMenu modules={PORTAL_MODULES} />
+      </Chapter>
+
+      {/* ---------- the catalogue ---------- */}
+      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
         <Split title="Grouped by intent, not by transport">
           <p>Engineering sees transport. A buyer sees a rack here and a cloud there. So the catalogue is organised around what people want to connect.</p>
         </Split>
-        <div className="dps-ia">
-          <div className="dps-ia-shell">{['Dashboard', 'Services', 'Settings', 'Invoices', 'Help'].map((n) => <span key={n}>{n}</span>)}</div>
-          <div className="dps-ia-groups">
-            {CATALOGUE.map((g) => (
-              <div key={g.group}>
-                <b>{g.group}</b>
-                <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <Split title="Seven modules, one designer">
-          <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
-        </Split>
-        <Ledger rows={MODULES} />
+        <Sorting groups={CATALOGUE} />
+        <ScreenTour label="The catalogue" steps={CATALOGUE_STEPS} />
       </Chapter>
 
-      {/* ---------- ordering ---------- */}
-      <Chapter innerRef={at(3)} n="04" title={CHAPTERS[3].t} lede={CHAPTERS[3].l}>
+      {/* ---------- the order flow ---------- */}
+      <Chapter innerRef={at(4)} n="05" title={CHAPTERS[4].t} lede={CHAPTERS[4].l}>
         <Split title="Connectivity is complex. The experience shouldn’t be." tag="The problem" tone="problem">
           <p>“I know what I need to connect. I shouldn’t need to understand the entire network behind it.” The goal: from intent to live network in minutes, in four guided steps.</p>
         </Split>
-        <div className="dps-questions">
-          <p className="dps-label">They arrive with six questions</p>
-          <ul>{ORDER_QUESTIONS.map((q) => <li key={q}>{q}</li>)}</ul>
-        </div>
+        <OnePath questions={ORDER_QUESTIONS} steps={ORDER_PATH} />
 
         <Split title="Three teams answered back">
-          <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job.</p>
+          <p>The customer never mentions KYC, a lead time or a rate limit. Every one of them still has to be on the form, or somebody downstream can’t do their job. So it asks in the plainest words: a real vendor, a real location and a live availability count, not a port ID.</p>
         </Split>
         <div className="dps-teams">
           {TEAMS.map((t) => (
@@ -526,20 +648,13 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           ))}
         </div>
 
-        <Split title="Then said in the plainest words">
-          <p>A real vendor, a real location and a live availability count, not a port ID. It still collects everything the API needs, without asking the buyer to speak network first.</p>
-        </Split>
-        <div className="dps-showcase">
-          <Screen src="/dci-form-simple.png" alt="Port selection showing a real vendor, location and live availability for both ends">
-            <Note x="101%" y="14%" point="left" w={160}>pick an existing port, or create a new one right here</Note>
-            <Note x="101%" y="50%" point="left" w={160}>one decision at a time</Note>
-          </Screen>
-        </div>
-
         <Split title="One shape, reused" tag="The solution" tone="win">
           <p>The same four steps and the same live price panel, whichever product is being ordered. A new product needs one step’s fields, not a new form.</p>
         </Split>
-        <Anatomy src="/dci-form-steps.png" alt="The Configure Connection step with the running price summary" items={ORDER_ANATOMY} />
+        <Split title="The hardest order, step by step">
+          <p>Connecting one cloud to another is really three purchases: a router and two connections. The buyer sees one order: the usual four steps, plus one for the router. Keep scrolling to place the order.</p>
+        </Split>
+        <ScreenTour tabs label="Cloud to cloud order, step by step" steps={CLOUD_STEPS} />
 
         <div className="dps-questions dps-taught">
           <p className="dps-label">What testing taught us</p>
@@ -550,14 +665,13 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
           <h3 className="dps-h-center">A guided path from port to live</h3>
           <p>Each screen answers one decision, while a step indicator and a live price summary keep the user oriented.</p>
           <figure className="dps-screen dps-video">
-            <div className="dps-browser"><i /><i /><i /></div>
             <video src="/dci-l2-order-flow.mp4" poster="/dci-l2-order-flow-poster.png" width="1600" height="881" autoPlay muted loop playsInline preload="metadata" />
           </figure>
         </div>
       </Chapter>
 
-      {/* ---------- running it ---------- */}
-      <Chapter innerRef={at(4)} n="05" title={CHAPTERS[4].t} lede={CHAPTERS[4].l}>
+      {/* ---------- the detail page ---------- */}
+      <Chapter innerRef={at(5)} n="06" title={CHAPTERS[5].t} lede={CHAPTERS[5].l}>
         <Split title="Ordering happens once. Running it never stops." tag="The problem" tone="problem">
           <p>“The order was the easy part. Now I have seventeen of these, and no idea which one is down.” Before this, the answer lived in an email thread or a call to the NOC.</p>
         </Split>
@@ -569,28 +683,35 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Split title="One list, one service, four tabs" tag="The solution" tone="win">
           <p>The list never goes away. Whichever tab is open, the next service is one click sideways, because troubleshooting is rarely about one circuit.</p>
         </Split>
-        <Anatomy src="/services-overview.png" alt="The Services page Overview tab with the connection list, status, rate limit and 24-hour performance" items={SERVICES_ANATOMY} />
+        <ScreenTour label="A live service" steps={[{ t: 'One live service', p: 'The list on the left, everything about one connection on the right.', src: '/cp/cp-service.webp', alt: 'The Services page Overview tab with the connection list, status, rate limit, 24-hour performance and both ports', items: SERVICES_ANATOMY }]} />
 
-        <div className="dps-tabs">
-          {TABS.map((t) => (
-            <div className="dps-page" key={t.src}>
-              <div className="dps-page-text">
-                <span className="dps-page-tag">{t.tag}</span>
-                <h4>{t.t}</h4>
-                <p>{t.p}</p>
-              </div>
-              <Screen src={t.src} alt={t.alt} />
-            </div>
-          ))}
-        </div>
+        <Signals items={RUN_ANSWERS} />
+
+        <Split title="Changing your mind is part of the product">
+          <p>Pay as you go lets a customer try a connection before committing to it. When it has proved itself, “Switch to Long Term” sits on the service itself, and opens a panel beside it. No new order, no call.</p>
+        </Split>
+        <ScreenTour label="Switching to a long term" steps={LONG_TERM_STEPS} />
+      </Chapter>
+
+      {/* ---------- the dashboard ---------- */}
+      <Chapter innerRef={at(6)} n="07" title={CHAPTERS[6].t} lede={CHAPTERS[6].l}>
+        <Split title="The first screen is a map">
+          <p>Before anyone asks about speed or price, they ask “are you in my data centre?” So the dashboard answers that first, and a new account opens on a way in rather than an empty table.</p>
+        </Split>
+        <ScreenTour label="The dashboard" steps={[{ t: 'The dashboard', p: 'Where a customer lands, on day one and every day after.', src: '/cp/cp-home.webp', alt: 'The Polarin dashboard with a globe of locations, data centre search and quick setup', items: HOME_ANATOMY }]} />
       </Chapter>
 
       {/* ---------- the system ---------- */}
-      <Chapter innerRef={at(5)} n="06" title={CHAPTERS[5].t} lede={CHAPTERS[5].l}>
+      <Chapter innerRef={at(7)} n="08" title={CHAPTERS[7].t} lede={CHAPTERS[7].l}>
         <Split title="One system, every product">
           <p>A growing product line and one designer only works if a new product is an assembly job. A new product doesn’t get a new design; it gets one step’s worth of fields.</p>
         </Split>
         <DesignSystemLive />
+
+        <Split title="Built in order of need, by one designer">
+          <p>Cheap and unskippable shipped first. Everything else waited until it could be done properly.</p>
+        </Split>
+        <Ledger rows={MODULES} />
 
         <Split title="Scroll through the product">
           <p>The screens customers live in, moving.</p>
@@ -598,7 +719,7 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <div className="dps-gifs">
           {SHOTS.map((s) => (
             <figure key={s.t}>
-              <div className="dps-screen"><div className="dps-browser"><i /><i /><i /></div><img src={s.src} alt={`Polarin ${s.t}`} loading="lazy" /></div>
+              <div className="dps-screen"><img src={s.src} alt={`Polarin ${s.t}`} loading="lazy" /></div>
               <figcaption><b>{s.t}</b> {s.p}</figcaption>
             </figure>
           ))}
@@ -606,10 +727,8 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
       </Chapter>
 
       {/* ---------- impact ---------- */}
-      <Chapter innerRef={at(6)} n="07" title={CHAPTERS[6].t} lede={CHAPTERS[6].l}>
-        <Split title="What moved" tag="Impact" tone="win">
-          <p>India’s first self-serve NaaS platform. Ordering that took around 90 days now takes 10 minutes.</p>
-        </Split>
+      <Chapter innerRef={at(8)} n="09" title={CHAPTERS[8].t} lede={CHAPTERS[8].l}>
+        <NinetyDays />
         <div className="dps-stats">
           {IMPACT.map((d) => (
             <div key={d.k}><b>{d.b}</b><span>{d.k}</span><small>{d.s}</small></div>
@@ -621,15 +740,9 @@ export default function CustomerPortalCaseStudy({ onPrev, onNext, idx, total }) 
         <Columns items={LEARNED} />
       </Chapter>
 
-      <section className="dps-sec dps-end">
-        <Ending
-          line="Still building."
-          result="New modules ship every quarter, and the system built in month one is what lets one designer keep pace with them."
-          screens={['/journey/jr-portal.jpg', '/dci-form-steps.png', '/services-performance.png', '/dci-form-simple.png', '/services-overview.png', '/services-subscription.png', '/services-invoices.png', '/journey/jr-portal.jpg', '/dci-form-steps.png']}
-        />
-      </section>
+      <ClosingGlobe line="Still building." result="New modules ship every quarter, and the system built in month one is what lets one designer keep pace with them." />
 
       <CaseNav onPrev={onPrev} onNext={onNext} idx={idx} total={total} />
-    </div>
+    </div></div>
   );
 }
