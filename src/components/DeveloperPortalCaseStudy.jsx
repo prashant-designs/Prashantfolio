@@ -11,6 +11,7 @@ import { Echo } from './devportal/Echo';
 import { Channels } from './devportal/Channels';
 import { Draft, EnvSwitch, ReleaseScene, ScreenTour, ScreenWall } from './devportal/Build';
 import { CycleScene } from './devportal/Cycle';
+import Prd from './devportal/Prd';
 import Stitch from './devportal/Stitch';
 import useSteps from './devportal/useSteps';
 
@@ -136,6 +137,8 @@ export default function DeveloperPortalCaseStudy({ onPrev, onNext, idx, total })
         <div className="w"><Echo /></div>
         <Head title="Every step has a channel">I also defined how we talk to the customer: what they hear at each step, and where they hear it.</Head>
         <div className="w"><Channels /></div>
+        <Head title="The PRD, on one page">Behind all of this sat one requirements document. This is the short version.</Head>
+        <div className="w"><Prd /></div>
         <Stitch>The flow, the modules and the messages were defined. Now they needed screens, so I built them.</Stitch>
       </section>
 

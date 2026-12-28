@@ -1,11 +1,14 @@
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
 import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
 import AlertManagementCaseStudy from '../components/AlertManagementCaseStudy';
 import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
-import { CASES, requestAccess } from '../cases';
+import CaseGate from '../components/CaseGate';
+import PageLoader from '../components/PageLoader';
+import { CASES, HOME_TITLE } from '../cases';
+import { isUnlocked } from '../caseLock';
 import IMG_SIZES from '../img-sizes.json';
 
 /* A case study as a full page, with a back button.
@@ -16,10 +19,14 @@ import IMG_SIZES from '../img-sizes.json';
    fixed, full-viewport .ovl-panel under a slim bar. Every interaction inside
    the case studies works exactly as before; only the frame around them changed.
 
-   Prev/next stay within each group: the two portals and the alerts feature
-   cycle together, and the three after them together. */
+   Prev/next cycle through every case study, in the order of the home page.
+   A locked one asks for its password first (see caseLock.js), and its code
+   only loads after that. */
+
+const AIAssistanceCaseStudy = lazy(() => import('../components/AIAssistanceCaseStudy'));
 
 const COMPONENTS = {
+  'ai-assistance': AIAssistanceCaseStudy,
   'customer-portal': CustomerPortalCaseStudy,
   invoice: InvoiceCaseStudy,
   'developer-portal': DeveloperPortalCaseStudy,
@@ -27,14 +34,11 @@ const COMPONENTS = {
   'knowledge-base': KnowledgeBaseCaseStudy,
 };
 
-const FIRST = 3;
-const groupStart = (i) => (i < FIRST ? 0 : FIRST);
-const groupLen = (i) => (i < FIRST ? FIRST : CASES.length - FIRST);
-
 export default function CaseStudyPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const panelRef = useRef(null);
+  const [unlocked, setUnlocked] = useState(isUnlocked);
   const idx = CASES.findIndex((c) => c.slug === slug);
 
   // the window must not scroll underneath, and the page uses the light theme
@@ -48,7 +52,7 @@ export default function CaseStudyPage() {
   useEffect(() => {
     panelRef.current?.scrollTo(0, 0);
     if (idx >= 0) document.title = `${CASES[idx].name} | Prashant Kumar`;
-    return () => { document.title = 'Prashant Kumar'; };
+    return () => { document.title = HOME_TITLE; };
   }, [idx]);
 
   // Images that haven't arrived yet get their real shape (from img-sizes.json)
@@ -101,9 +105,10 @@ export default function CaseStudyPage() {
   if (idx < 0) return <Navigate to="/" replace />;
 
   const go = (i) => navigate(`/case/${CASES[i].slug}`, { replace: true });
-  const prev = () => go(groupStart(idx) + ((idx - groupStart(idx) + groupLen(idx) - 1) % groupLen(idx)));
-  const next = () => go(groupStart(idx) + ((idx - groupStart(idx) + 1) % groupLen(idx)));
+  const prev = () => go((idx + CASES.length - 1) % CASES.length);
+  const next = () => go((idx + 1) % CASES.length);
   const { name } = CASES[idx];
+  const locked = CASES[idx].locked && !unlocked;
   const C = COMPONENTS[slug];
 
   return (
@@ -117,15 +122,10 @@ export default function CaseStudyPage() {
         <a href="#/" className="bw-name" style={{ fontSize: 15 }}>Prashant Kumar</a>
       </div>
       <div className="ovl-panel" ref={panelRef}>
-        {CASES[idx].locked ? (
-          <section className="cs-locked">
-            <svg width="40" height="44" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>
-            <h1>{name}</h1>
-            <p>This case study is shared on request. Send me a note and I&apos;ll share it with you.</p>
-            <a className="cs-back" href={requestAccess(CASES[idx].name)} style={{ background: '#1D1D1F', color: '#FFFFFF', borderColor: '#1D1D1F', boxShadow: '3px 3px 0 #AEAEB2' }}>Request access</a>
-          </section>
+        {locked ? (
+          <CaseGate name={name} onOpen={() => { setUnlocked(true); panelRef.current?.scrollTo(0, 0); }} />
         ) : (
-          <C key={slug} onPrev={prev} onNext={next} idx={idx - groupStart(idx)} total={groupLen(idx)} />
+          <Suspense fallback={<PageLoader />}><C key={slug} onPrev={prev} onNext={next} idx={idx} total={CASES.length} /></Suspense>
         )}
       </div>
     </div>
