@@ -12,9 +12,9 @@ import { AskMumbai, Boundary, Clip, Closing, FiftyRows, OneQuestion, Shapes, Six
    a good answer is, where it comes from, what it looks like, what happens
    when it isn't sure, and where the work stands.
 
-   Opens behind a password (see caseLock.js). The screens in public/gax are
-   the working prototype, on sample data with simulated actions. Test results
-   and trade-offs aren't here yet: add them only from real numbers. */
+   This page is public. The screens in public/gax are the working prototype,
+   on sample data with simulated actions. Test results aren't here yet: add
+   them only from real numbers. */
 
 const ROUTE = ['The problem', 'A good answer', 'The sources', 'The answer', 'When it isn’t sure', 'Where it stands'];
 
@@ -22,6 +22,12 @@ const ASKED = [
   { q: 'Performance', a: '“How is my network doing?”', d: 'What’s healthy, and what needs attention.' },
   { q: 'Support', a: '“What is happening with my ticket?”', d: 'What’s wrong, and what happens next.' },
   { q: 'Visibility', a: '“Can I see everything in one view?”', d: 'Every service, without opening each one.' },
+];
+
+const CALLS = [
+  { q: 'Where does it live?', a: 'A full page, not a chat bubble', d: 'Comparing services needs room, and so do the history and the context behind an answer.' },
+  { q: 'Can it act?', a: 'Only after a yes', d: 'It can prepare a ticket, and the customer decides. An assistant that can change the network is a different kind of risk.' },
+  { q: 'What if data is missing?', a: 'It says so', d: 'It names what it couldn’t find and offers a way forward. It never fills the gap with a guess.' },
 ];
 
 const ANSWER = [
@@ -84,6 +90,12 @@ const BAR = [
   { t: 'Does the handoff keep the story?', p: 'The customer never explains it twice.' },
 ];
 
+const PARTS = [
+  { t: 'What I defined', p: 'The questions, the shape of an answer, the sources, the limits, the handover and the frontend spec.' },
+  { t: 'What the AI team built', p: 'The proof of concept, from that definition.' },
+  { t: 'What we held it to', p: 'Three checks, written down before it ran.' },
+];
+
 export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
   const secs = useRef([]);
   const at = (i) => (el) => { secs.current[i] = el; };
@@ -115,6 +127,10 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
           <p>Each row says what the person needs, what would help, who owns the data and what to do when it isn’t clear. Here’s one of them.</p>
         </Split>
         <FiftyRows />
+        <Split title="Three calls I made early">
+          <p>Each one is about trust, and each one rules something out.</p>
+        </Split>
+        <Ledger rows={CALLS} />
       </Chapter>
 
       <Chapter innerRef={at(2)} n="03" title="The sources" lede="An answer is only as good as the places it’s allowed to look.">
@@ -155,6 +171,10 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
 
       <Chapter innerRef={at(5)} n="06" title="Where it stands" lede="The bar was set before the proof of concept ran.">
         <Columns items={BAR} />
+        <Split title="Who did what">
+          <p>I decided what it should say and what it must never do. A specialist team built it from there.</p>
+        </Split>
+        <Columns items={PARTS} />
         <Stages />
         <Closing />
       </Chapter>

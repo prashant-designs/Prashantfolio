@@ -106,10 +106,10 @@ const go = (href) => (e) => {
    higher than the last, so the climb reads before any of the words do. */
 const PATH = [
   { when: '2017 – 2021', role: 'Bachelor of Design', org: 'FDDI Noida', note: 'Four years of design school.' },
-  { when: '2021 – 2022', role: 'UI/UX Designer', org: 'Peepal Design, Bangalore', note: 'Redesigned three enterprise B2B products for Portico, G+D and PT Vision.', stat: '+28%', statLabel: 'task completion' },
+  { when: '2021 – 2022', role: 'UI/UX Designer', org: 'Peepal Design, Bangalore', note: 'Redesigned three enterprise B2B products for Portico, G+D and TP Vision.', stat: '+28%', statLabel: 'task completion' },
   { when: '2022 – 2024', role: 'Executive UI/UX Designer', org: 'Lightstorm', note: 'First and only designer. Took every Polarin module from 0 to 1 and built its design system.', stat: '40%', statLabel: 'less handoff effort' },
   { when: '2025', role: 'Senior Executive UI/UX Designer', org: 'Lightstorm', note: 'Turned support and customer feedback into requirements; designed the self-serve journeys.', stat: '3×', statLabel: 'self-serve adoption' },
-  { when: '2026 – now', role: 'Associate Product Manager', org: 'Lightstorm', note: 'Own the customer and developer portal roadmap, and ship frontend changes myself.', stat: '~50%', statLabel: 'less vendor dependency' },
+  { when: '2026 – now', role: 'Associate Product Manager', org: 'Lightstorm', note: 'Own the customer and developer portal roadmap, defined the AI assistant, and ship frontend changes myself.', stat: '~50%', statLabel: 'less vendor dependency' },
 ];
 
 export default function Studio() {
@@ -145,7 +145,7 @@ export default function Studio() {
         </div>
         <section className="st-t c8 st-hero">
           <div className="st-eyebrow st-in" style={{ animationDelay: '.1s' }}><span className="st-hide-m">Lightstorm, Gurugram</span><span className="st-only-m">Associate Product Manager, Lightstorm</span></div>
-          <h1 className="st-display st-in" style={{ marginTop: 18, animationDelay: '.2s' }}>I build AI that shows its evidence.</h1>
+          <h1 className="st-display st-in" style={{ marginTop: 18, animationDelay: '.2s' }}>I shape AI that shows its evidence.</h1>
           <RoleCycler as="div" className="st-in rc-sub" style={{ marginTop: 24, animationDelay: '.28s' }} />
           <p className="st-in st-hide-m" style={{ marginTop: 8, fontSize: 'clamp(32px, 3.6vw, 52px)', lineHeight: 1.05, fontWeight: 600, letterSpacing: '-0.035em', color: '#AEAEB2', animationDelay: '.35s' }}>All three, every day, at Lightstorm.</p>
           <p className="st-in st-intro" style={{ marginTop: 36, fontSize: 19, lineHeight: 1.5, color: '#6E6E73', maxWidth: '28em', animationDelay: '.5s' }}>Product manager who designs, prototypes and ships. Four years on Polarin, from its first screen to its roadmap.</p>
@@ -165,18 +165,18 @@ export default function Studio() {
             <p style={{ marginTop: 16, fontSize: 21, color: '#6E6E73' }}>One platform. Four years. First screen to roadmap.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 56 }}>
-            {[['90d→10m', 'Time to provision'], ['3×', 'Self-serve adoption'], ['−40%', 'Dev handoffs']].map(([n, l]) => (
+            {[['90d→10m', 'To order a connection'], ['3×', 'Self-serve adoption'], ['−40%', 'Dev handoffs']].map(([n, l]) => (
               <div key={l}><div className="st-stat">{n}</div><div style={{ marginTop: 8, fontSize: 14, color: '#6E6E73' }}>{l}</div></div>
             ))}
           </div>
         </div>
 
-        {/* AI Assistance: opens on its password page */}
+        {/* AI Assistance */}
         <div className="st-t c12 st-proj st-hov st-mwd" onClick={go(study('Polarin AI Assistance'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>In build</div>
             <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Polarin AI Assistance</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>Answers with evidence, not guesses.</p>
+            <p className="st-sub" style={{ marginTop: 12 }}>Shows its evidence. Asks when it isn’t sure. Hands over to a person.</p>
             <Pills used={['Design', 'Define', 'Prototype']} />
             <a href={study('Polarin AI Assistance')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
           </div>
@@ -200,7 +200,7 @@ export default function Studio() {
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Live with customers</div>
             <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Developer Portal</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>Our API, turned into a product.</p>
+            <p className="st-sub" style={{ marginTop: 12 }}>Our API, turned into a product. Frontend built with Claude Code.</p>
             <Pills used={['Design', 'Define', 'Build']} />
             <a href={study('Developer Portal')} className="st-btn" style={{ marginTop: 32 }}>View case study</a>
           </div>
@@ -236,7 +236,7 @@ export default function Studio() {
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Phase 1 live</div>
             <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Knowledge Base</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>Docs without the engineering queue.</p>
+            <p className="st-sub" style={{ marginTop: 12 }}>Docs people and AI assistants can both read. Built with Claude Code.</p>
             <Pills used={['Design', 'Build']} />
             <div className="cta"><a href={study('Knowledge Base')} className="st-btn">View case study</a></div>
           </div>
