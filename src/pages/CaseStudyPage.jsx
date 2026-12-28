@@ -23,10 +23,10 @@ import IMG_SIZES from '../img-sizes.json';
    A locked one asks for its password first (see caseLock.js), and its code
    only loads after that. */
 
-const GenAICaseStudy = lazy(() => import('../components/GenAICaseStudy'));
+const AIAssistanceCaseStudy = lazy(() => import('../components/AIAssistanceCaseStudy'));
 
 const COMPONENTS = {
-  'ai-assistance': GenAICaseStudy,
+  'ai-assistance': AIAssistanceCaseStudy,
   'customer-portal': CustomerPortalCaseStudy,
   invoice: InvoiceCaseStudy,
   'developer-portal': DeveloperPortalCaseStudy,
