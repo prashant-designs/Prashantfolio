@@ -2,6 +2,7 @@ import Process from './Process';
 import RoleCycler from './RoleCycler';
 import { useEffect, useId } from 'react';
 import './studio.css';
+import AskTile from '../ask/AskTile';
 import { caseHref, requestAccess } from '../cases';
 
 /* The black-and-white home page (redesign, Dec 2026).
@@ -128,6 +129,7 @@ export default function Studio() {
         <a href="#/" className="st-t c3" style={{ padding: '28px 40px', fontSize: 19, fontWeight: 600, letterSpacing: '-0.01em' }}>Prashant Kumar</a>
         <nav aria-label="Main" className="st-t c9 st-nav st-hide-m">
           <Jump to="skills">What I do</Jump>
+          <Jump to="ask">Ask</Jump>
           <Jump to="work">Work</Jump>
           <Jump to="path">Path</Jump>
           <Jump to="contact">Contact</Jump>
@@ -158,6 +160,8 @@ export default function Studio() {
 
         {/* ---------- how I work ---------- */}
         <Process />
+
+        <AskTile />
 
         {/* ---------- Polarin ---------- */}
         <div id="work" className="st-t c12" style={{ padding: '88px clamp(28px, 6vw, 104px)', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '40px 64px' }}>

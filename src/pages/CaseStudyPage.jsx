@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useNavigate, useParams, Navigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, Navigate } from 'react-router-dom';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
 import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
@@ -34,6 +34,7 @@ const groupLen = (i) => (i < FIRST ? FIRST : CASES.length - FIRST);
 export default function CaseStudyPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const fromAsk = new URLSearchParams(useLocation().search).get('from') === 'ask';
   const panelRef = useRef(null);
   const idx = CASES.findIndex((c) => c.slug === slug);
 
@@ -89,8 +90,9 @@ export default function CaseStudyPage() {
     return () => mo.disconnect();
   }, [idx]);
 
-  // back: to the home page, where every case study is linked
-  const goBack = () => navigate('/');
+  // back: to the answer that opened it, or the home page, where every case
+  // study is linked
+  const goBack = () => navigate(fromAsk ? '/ask' : '/');
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') goBack(); };
@@ -111,7 +113,7 @@ export default function CaseStudyPage() {
       <div className="cs-bar">
         <button type="button" className="cs-back" onClick={goBack}>
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M9 2L4 7l5 5" /></svg>
-          Back
+          {fromAsk ? 'Back to your question' : 'Back'}
         </button>
         <span className="cs-title">{name}</span>
         <a href="#/" className="bw-name" style={{ fontSize: 15 }}>Prashant Kumar</a>

@@ -5,9 +5,11 @@
       "src": "package.json",
       "use": "@vercel/static-build",
       "config": { "distDir": "dist" }
-    }
+    },
+    { "src": "api/ask.js", "use": "@vercel/node" }
   ],
   "routes": [
+    { "src": "/api/ask", "dest": "/api/ask.js" },
     { "src": "/(.*)", "dest": "/$1" }
   ]
 }

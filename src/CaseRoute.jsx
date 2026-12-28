@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 /* The section bar that sits at the top of a case study: a ruler of ticks,
    a fill that tracks how far through the reader is, and a label naming the
@@ -93,6 +94,19 @@ export default function CaseRoute({ refs, labels }) {
       if (raf) cancelAnimationFrame(raf);
     };
   }, [refs, labels]);
+
+  // ?s=2 opens the case study at that section (the ask page links this way).
+  // Repeated while the page settles, unless the reader has started moving.
+  const start = new URLSearchParams(useLocation().search).get('s');
+  useEffect(() => {
+    if (!start || !labels[start]) return undefined;
+    const ids = [0, 300, 1000, 2000].map((ms) => setTimeout(() => jump(Number(start)), ms));
+    const stop = () => ids.forEach(clearTimeout);
+    const on = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    on.forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
+    return () => { stop(); on.forEach((e) => window.removeEventListener(e, stop)); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [start]);
 
   // always instant, never 'smooth': a case study's pinned scenes each span
   // several viewport heights, so an eased jump takes real seconds and drags
