@@ -12,7 +12,7 @@ import './roles.css';
    by default; pass `as` to use it under another headline. Screen readers get
    one plain sentence; with reduced motion the roles are simply listed. */
 
-const ROLES = ['designer', 'manager', 'frontend'];
+const ROLES = ['manager', 'designer', 'frontend'];
 const PLAY = 5200;
 
 const reduced = typeof window !== 'undefined'
@@ -78,7 +78,7 @@ export default function RoleCycler({ as: Tag = 'h1', className = '', style }) {
   if (reduced) {
     return (
       <Tag className={`st-display rc-static ${className}`} style={style}>
-        Product designer.<br />Product manager.<br />Frontend developer.
+        Product manager.<br />Product designer.<br />Frontend developer.
       </Tag>
     );
   }
@@ -86,7 +86,7 @@ export default function RoleCycler({ as: Tag = 'h1', className = '', style }) {
   const View = VIEWS[ROLES[i]];
   return (
     <Tag className={`st-display rc ${className}`} style={style}>
-      <span className="rc-sr">Product designer, product manager and frontend developer.</span>
+      <span className="rc-sr">Product manager, product designer and frontend developer.</span>
       <span className="rc-stage" aria-hidden="true">
         <View key={i} />
       </span>

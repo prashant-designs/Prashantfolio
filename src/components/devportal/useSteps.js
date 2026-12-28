@@ -4,7 +4,7 @@ import { useEffect } from 'react';
    through the story one point at a time: each heading, each beat of a pinned
    scene, each graphic. */
 
-const STOPS = '.dpx-hero, .dpx-index, .dpx-head, .dpx-scene, .dpx-req, .dpx-field, .dpx-stream, .dpx-echo, .dpx-chan, .dpx-draft, .dpx-env, .dpx-stitch, .dpx-end';
+const STOPS = '.dpx-hero, .dpx-index, .dpx-head, .dpx-scene, .dpx-req, .dpx-field, .dpx-stream, .dpx-echo, .dpx-chan, .dpx-prd, .dpx-draft, .dpx-env, .dpx-stitch, .dpx-end';
 const KEYS = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 };
 
 function stops(root, panel) {

@@ -54,6 +54,8 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
 .st-nav { display: flex; justify-content: flex-end; align-items: center; gap: 36px; padding: 0 40px; font-size: 15px; font-weight: 500; }
 .st-nav button { background: none; border: 0; padding: 8px 0; font: inherit; color: inherit; cursor: pointer; }
 
+.st-only-m { display: none; }
+
 /* hero */
 /* The hero fills the first screen (below the 84px header). The portrait is sized
    so its head always clears the quote: its width comes from the screen height,
@@ -171,6 +173,11 @@ html.st-on::before, html.st-on body::before, html.st-on body::after, html.st-on 
   .st-step-bar { order: -1; flex: 0 0 96px; height: auto; border-radius: 12px; padding: 14px; }
   .st-step-stat b { font-size: 24px; }
   .st-hide-m { display: none !important; }
+  .st-only-m { display: inline; }
+  /* the words come before the quote and photo */
+  .st-name { order: -2; }
+  .st-hero { order: -1; padding: 40px 24px 56px; }
+  .st .st-intro { margin-top: 20px !important; font-size: 17px !important; }
   .st-hero-photo { overflow: hidden; min-height: 520px; }
   .st-hero-photo img { bottom: 0; }
   .st-proj { padding: 32px 24px; min-height: 560px; }

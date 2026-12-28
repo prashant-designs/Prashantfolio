@@ -2,7 +2,7 @@ import Process from './Process';
 import RoleCycler from './RoleCycler';
 import { useEffect, useId } from 'react';
 import './studio.css';
-import { caseHref, requestAccess } from '../cases';
+import { caseHref } from '../cases';
 
 /* The black-and-white home page (redesign, Dec 2026).
    One page, built as a mosaic of tiles. It renders on its own, without the
@@ -98,8 +98,7 @@ function Scene({ src, alt, shape, wide, paper }) {
 // a project tile is clickable as a whole; its button stays the keyboard path
 const go = (href) => (e) => {
   if (e.target.closest('a')) return;
-  if (href.startsWith('mailto:')) window.location.href = href;
-  else if (href.startsWith('http')) window.open(href, '_blank', 'noopener');
+  if (href.startsWith('http')) window.open(href, '_blank', 'noopener');
   else window.location.hash = href.slice(1);
 };
 
@@ -125,7 +124,7 @@ export default function Studio() {
     <div className="st">
       <div className="st-g">
 
-        <a href="#/" className="st-t c3" style={{ padding: '28px 40px', fontSize: 19, fontWeight: 600, letterSpacing: '-0.01em' }}>Prashant Kumar</a>
+        <a href="#/" className="st-t c3 st-name" style={{ padding: '28px 40px', fontSize: 19, fontWeight: 600, letterSpacing: '-0.01em' }}>Prashant Kumar</a>
         <nav aria-label="Main" className="st-t c9 st-nav st-hide-m">
           <Jump to="skills">What I do</Jump>
           <Jump to="work">Work</Jump>
@@ -145,11 +144,11 @@ export default function Studio() {
           <img src="/portrait-bw.png" alt="Prashant Kumar" />
         </div>
         <section className="st-t c8 st-hero">
-          <div className="st-eyebrow st-in" style={{ animationDelay: '.1s' }}>Lightstorm, Gurugram</div>
-          <h1 className="st-display st-in" style={{ marginTop: 18, animationDelay: '.2s' }}>I build for customers.</h1>
-          <RoleCycler as="div" className="st-in rc-sub" style={{ marginTop: 4, animationDelay: '.28s' }} />
-          <p className="st-in" style={{ marginTop: 8, fontSize: 'clamp(32px, 3.6vw, 52px)', lineHeight: 1.05, fontWeight: 600, letterSpacing: '-0.035em', color: '#AEAEB2', animationDelay: '.35s' }}>All three, every day, at Lightstorm.</p>
-          <p className="st-in" style={{ marginTop: 36, fontSize: 19, lineHeight: 1.5, color: '#6E6E73', maxWidth: '28em', animationDelay: '.5s' }}>Four years on Polarin, from its first screen to its roadmap.</p>
+          <div className="st-eyebrow st-in" style={{ animationDelay: '.1s' }}><span className="st-hide-m">Lightstorm, Gurugram</span><span className="st-only-m">Associate Product Manager, Lightstorm</span></div>
+          <h1 className="st-display st-in" style={{ marginTop: 18, animationDelay: '.2s' }}>I build AI that shows its evidence.</h1>
+          <RoleCycler as="div" className="st-in rc-sub" style={{ marginTop: 24, animationDelay: '.28s' }} />
+          <p className="st-in st-hide-m" style={{ marginTop: 8, fontSize: 'clamp(32px, 3.6vw, 52px)', lineHeight: 1.05, fontWeight: 600, letterSpacing: '-0.035em', color: '#AEAEB2', animationDelay: '.35s' }}>All three, every day, at Lightstorm.</p>
+          <p className="st-in st-intro" style={{ marginTop: 36, fontSize: 19, lineHeight: 1.5, color: '#6E6E73', maxWidth: '28em', animationDelay: '.5s' }}>Product manager who designs, prototypes and ships. Four years on Polarin, from its first screen to its roadmap.</p>
           <div className="st-in" style={{ display: 'flex', flexWrap: 'wrap', gap: 20, marginTop: 40, animationDelay: '.65s' }}>
             <Jump to="work" className="st-btn dark">See the work</Jump>
             <a href="/Prashant_Resume.pdf" target="_blank" rel="noopener noreferrer" className="st-btn">Download résumé</a>
@@ -170,6 +169,18 @@ export default function Studio() {
               <div key={l}><div className="st-stat">{n}</div><div style={{ marginTop: 8, fontSize: 14, color: '#6E6E73' }}>{l}</div></div>
             ))}
           </div>
+        </div>
+
+        {/* AI Assistance: opens on its password page */}
+        <div className="st-t c12 st-proj st-hov st-mwd" onClick={go(study('Polarin AI Assistance'))}>
+          <div className="copy">
+            <div className="st-eyebrow" style={{ fontSize: 14 }}>In build</div>
+            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Polarin AI Assistance</h3>
+            <p className="st-sub" style={{ marginTop: 12 }}>Answers with evidence, not guesses.</p>
+            <Pills used={['Design', 'Define', 'Prototype']} />
+            <a href={study('Polarin AI Assistance')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
+          </div>
+          <Scene wide shape="dots" src="/thumbs/ai.webp" alt="Polarin AI assistant answering an SLA question" />
         </div>
 
         {/* Customer Portal */}
@@ -197,19 +208,19 @@ export default function Studio() {
         </div>
 
         {/* Alert Management */}
-        <div className="st-t f c12 st-proj st-hov st-mwd" onClick={go(study('Alert Management'))}>
+        <div className="st-t c4 st-trio st-hov" onClick={go(study('Alert Management'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>A feature on Polarin</div>
-            <h3 style={{ marginTop: 6, fontSize: 40, fontWeight: 600, letterSpacing: '-0.04em', lineHeight: 1 }}>Alert Management</h3>
+            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Alert Management</h3>
             <p className="st-sub" style={{ marginTop: 12 }}>For the hours nobody’s looking. 20% increase in VISTA add‑on selection.</p>
             <Pills used={['Design', 'Define']} />
-            <a href={study('Alert Management')} className="st-btn" style={{ marginTop: 28 }}>View case study</a>
+            <div className="cta"><a href={study('Alert Management')} className="st-btn">View case study</a></div>
           </div>
-          <Scene wide shape="sun" src="/thumbs/alerts.webp" alt="Polarin alert rules and the create alert panel" />
+          <Scene shape="arcs" src="/thumbs/alerts.webp" alt="Polarin alert rules and the create alert panel" />
         </div>
 
         {/* Invoice */}
-        <div className="st-t c4 st-trio st-hov" onClick={go(study('Invoice Design'))}>
+        <div className="st-t f c4 st-trio st-hov" onClick={go(study('Invoice Design'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Live</div>
             <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Invoice Design</h3>
@@ -221,7 +232,7 @@ export default function Studio() {
         </div>
 
         {/* Knowledge Base */}
-        <div className="st-t f c4 st-trio st-hov" onClick={go(study('Knowledge Base'))}>
+        <div className="st-t c4 st-trio st-hov" onClick={go(study('Knowledge Base'))}>
           <div className="copy">
             <div className="st-eyebrow" style={{ fontSize: 14 }}>Phase 1 live</div>
             <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Knowledge Base</h3>
@@ -230,18 +241,6 @@ export default function Studio() {
             <div className="cta"><a href={study('Knowledge Base')} className="st-btn">View case study</a></div>
           </div>
           <Scene shape="squares" src="/thumbs/kb.webp" alt="Polarin knowledge base" />
-        </div>
-
-        {/* AI Assistance */}
-        <div className="st-t c4 st-trio st-hov" onClick={go(requestAccess('Polarin AI Assistance'))}>
-          <div className="copy">
-            <div className="st-eyebrow" style={{ fontSize: 14 }}>In build</div>
-            <h3 className="st-h3" style={{ marginTop: 6, fontSize: 40, letterSpacing: '-0.04em', lineHeight: 1 }}>Polarin AI Assistance</h3>
-            <p className="st-sub" style={{ marginTop: 12 }}>Answers with evidence, not guesses.</p>
-            <Pills used={['Design', 'Define', 'Prototype']} />
-            <div className="cta"><a href={requestAccess('Polarin AI Assistance')} className="st-btn"><svg width="12" height="13" viewBox="0 0 12 13" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" style={{ marginRight: 8, verticalAlign: -1 }}><rect x="1" y="6" width="10" height="6.5" rx="1.5" /><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" /></svg>Request access</a></div>
-          </div>
-          <Scene shape="dots" src="/thumbs/ai.webp" alt="Polarin AI assistant answering an SLA question" />
         </div>
 
         {/* ---------- Move With Design + Path ---------- */}
