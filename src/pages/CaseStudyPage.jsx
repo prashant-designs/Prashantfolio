@@ -1,14 +1,12 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useNavigate, useParams, Navigate } from 'react-router-dom';
 import CustomerPortalCaseStudy from '../components/CustomerPortalCaseStudy';
 import InvoiceCaseStudy from '../components/InvoiceCaseStudy';
 import DeveloperPortalCaseStudy from '../components/DeveloperPortalCaseStudy';
 import AlertManagementCaseStudy from '../components/AlertManagementCaseStudy';
 import KnowledgeBaseCaseStudy from '../components/KnowledgeBaseCaseStudy';
-import CaseGate from '../components/CaseGate';
 import PageLoader from '../components/PageLoader';
 import { CASES, HOME_TITLE } from '../cases';
-import { isUnlocked } from '../caseLock';
 import IMG_SIZES from '../img-sizes.json';
 
 /* A case study as a full page, with a back button.
@@ -19,9 +17,7 @@ import IMG_SIZES from '../img-sizes.json';
    fixed, full-viewport .ovl-panel under a slim bar. Every interaction inside
    the case studies works exactly as before; only the frame around them changed.
 
-   Prev/next cycle through every case study, in the order of the home page.
-   A locked one asks for its password first (see caseLock.js), and its code
-   only loads after that. */
+   Prev/next cycle through every case study, in the order of the home page. */
 
 const AIAssistanceCaseStudy = lazy(() => import('../components/AIAssistanceCaseStudy'));
 
@@ -38,7 +34,6 @@ export default function CaseStudyPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const panelRef = useRef(null);
-  const [unlocked, setUnlocked] = useState(isUnlocked);
   const idx = CASES.findIndex((c) => c.slug === slug);
 
   // the window must not scroll underneath, and the page uses the light theme
@@ -108,7 +103,6 @@ export default function CaseStudyPage() {
   const prev = () => go((idx + CASES.length - 1) % CASES.length);
   const next = () => go((idx + 1) % CASES.length);
   const { name } = CASES[idx];
-  const locked = CASES[idx].locked && !unlocked;
   const C = COMPONENTS[slug];
 
   return (
@@ -122,11 +116,7 @@ export default function CaseStudyPage() {
         <a href="#/" className="bw-name" style={{ fontSize: 15 }}>Prashant Kumar</a>
       </div>
       <div className="ovl-panel" ref={panelRef}>
-        {locked ? (
-          <CaseGate name={name} onOpen={() => { setUnlocked(true); panelRef.current?.scrollTo(0, 0); }} />
-        ) : (
-          <Suspense fallback={<PageLoader />}><C key={slug} onPrev={prev} onNext={next} idx={idx} total={CASES.length} /></Suspense>
-        )}
+        <Suspense fallback={<PageLoader />}><C key={slug} onPrev={prev} onNext={next} idx={idx} total={CASES.length} /></Suspense>
       </div>
     </div>
   );

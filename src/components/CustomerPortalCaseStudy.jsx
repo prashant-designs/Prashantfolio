@@ -260,7 +260,7 @@ function TheBetScene() {
         {beat === 0 && (
           <>
             <div className="cj-result obeat on">
-              <span><b>~90</b> days to provision</span>
+              <span><b>~90</b> days to order</span>
               <span><b>5+</b> vendors contacted</span>
               <span><b>34%</b> form error rate</span>
               <span><b>0</b> visibility into status</span>
@@ -511,7 +511,7 @@ const RUN_ANSWERS = [
 ];
 
 const IMPACT = [
-  { b: '95%', k: 'Faster onboarding', s: '5–7 days to 15 minutes' },
+  { b: '15 min', k: 'To get onboarded', s: 'Down from 5–7 days' },
   { b: '3×', k: 'Self-serve', s: 'Non-technical users order and manage on their own' },
   { b: '40%', k: 'Less handoff time', s: 'Design to development, cut by the system' },
   { b: '9.1', k: 'CSAT, up from 6.2', s: 'How enterprise customers rate the experience' },
@@ -520,7 +520,7 @@ const IMPACT = [
 const LEARNED = [
   { t: 'Simplicity is a decision', p: 'Complexity doesn’t simplify itself. Someone does that work, and it’s invisible to the person who benefits.' },
   { t: 'Visibility is a feature', p: 'When enterprises can watch their network work in real time, they relax.' },
-  { t: 'Systems are the product', p: 'Screens age; the system built in month one is what made four years of solo delivery possible.' },
+  { t: 'Systems are the product', p: 'Screens age; the system built in month one is what let one designer keep up for four years.' },
 ];
 
 const ROUTE = ['The problem', 'Research', 'Modules', 'Catalogue', 'Order flow', 'Detail page', 'Dashboard', 'The system', 'Impact'];
