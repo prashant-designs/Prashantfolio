@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import useScene from '../../story/useScene';
 import { Canvas, clamp, cx, ease, mix, span } from '../devportal/shared';
 import { Lines } from '../customerportal/scenes';
-import { AQUA, PORTS, STOPS, makeField, orb, portAt, ports, report, scatter, stopSize, stops, table, ticket, trend } from './dots';
+import { AQUA, FONT, PORTS, STOPS, label, makeField, orb, portAt, ports, report, scatter, small, stopSize, stops, table, ticket, trend } from './dots';
 
 /* The drawn parts of the AI Assistance story:
 
      OneQuestion   a question, the five screens it took, and one answer
-     FiftyRows     the discovery sheet, and one row of it opened up
      SixSources    where an answer comes from, one source at a time
      Boundary      try to make it act without permission
      AskMumbai     a follow-up that carries the context with it
@@ -17,11 +16,10 @@ import { AQUA, PORTS, STOPS, makeField, orb, portAt, ports, report, scatter, sto
      Stages        where the work stands
      Closing       the assistant again
 
+   The customer questions are in questions.jsx and the agents in agents.jsx.
+
    Black and white. Aqua is the assistant, red needs attention, green is
    healthy. Numbers are the prototype's sample data. */
-
-const small = typeof window !== 'undefined' && window.innerWidth < 760;
-const FONT = "'Inter Tight', sans-serif";
 
 /* the pointer over a canvas, in its own pixels */
 function usePointer() {
@@ -30,12 +28,6 @@ function usePointer() {
     onPointerMove: (e) => { if (e.pointerType !== 'touch') near.current = [e.nativeEvent.offsetX, e.nativeEvent.offsetY]; },
     onPointerLeave: () => { near.current = null; },
   }];
-}
-
-function label(g, w, text, x, y, color, font, align = 'center') {
-  g.font = font; g.fillStyle = color; g.textAlign = 'left';
-  const tw = g.measureText(text).width;
-  g.fillText(text, clamp(align === 'center' ? x - tw / 2 : x, 0, Math.max(0, w - tw)), y);
 }
 
 /* ---------- the problem ---------- */
@@ -104,33 +96,6 @@ export function OneQuestion() {
         <Lines items={ASK} step={step} />
       </div>
     </section>
-  );
-}
-
-/* ---------- discovery ---------- */
-
-const ROW = [
-  ['What they really need', 'To know it’s moving.'],
-  ['A useful answer', 'Status, last action, owner and expected resolution.'],
-  ['Who owns the data', 'Network operations and support.'],
-  ['If it isn’t clear', 'Ask for the ticket, or the service it affects.'],
-];
-
-export function FiftyRows() {
-  const [ref] = useScene({ range: 'view' });
-  return (
-    <div className="aix-rows" ref={ref}>
-      <div className="sheet">
-        <div className="cells" aria-hidden="true">
-          {Array.from({ length: 50 }, (_, i) => <i key={i} className={i === 17 ? 'on' : undefined} style={{ '--k': i }} />)}
-        </div>
-        <p><b>50 rows of customer questions.</b> They were pre-filled prompts, not 50 interviews.</p>
-      </div>
-      <div className="row">
-        <h4>“What is happening with my ticket?”</h4>
-        <dl>{ROW.map(([k, v], i) => <div key={k} style={{ '--k': i }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      </div>
-    </div>
   );
 }
 
@@ -255,7 +220,7 @@ export function Boundary() {
         {!x ? <p>Pick one and see how far it gets.</p> : null}
         {state === 'no' ? <p><b>Stopped.</b> {x.no}</p> : null}
         {state === 'wait' ? <><p><b>Waiting for you.</b> {x.ask}</p><button type="button" className="go" onClick={() => setYes(true)}>Yes, raise it</button></> : null}
-        {state === 'yes' ? <p><b>Raised.</b> Support gets the evidence with it. In the prototype this is simulated, and no real ticket is created.</p> : null}
+        {state === 'yes' ? <p><b>Raised.</b> Support gets the evidence with it. This is simulated in the prototype. The first agents only read, so they don’t raise tickets yet.</p> : null}
       </div>
     </div>
   );
