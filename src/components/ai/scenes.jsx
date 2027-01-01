@@ -364,20 +364,20 @@ export function Clip({ src, size, caption, sound }) {
 
 /* ---------- where it stands ---------- */
 
-const STAGES = [['Discovery', 'Done'], ['Proof of concept', 'Done'], ['Working prototype', 'Built'], ['Live with customers', 'Next']];
+const STAGES = [['Discovery', 'Done'], ['Working prototype', 'Built'], ['Internal users', 'Live now'], ['External customers', 'Next']];
 
 export function Stages() {
   const [ref] = useScene({ range: 'view' });
   return (
     <ol className="aix-stages" ref={ref}>
-      {STAGES.map(([t, s], i) => <li key={t} className={i < 3 ? 'done' : 'next'}><i aria-hidden="true" /><b>{t}</b><span>{s}</span></li>)}
+      {STAGES.map(([t, s], i) => <li key={t} className={['done', 'done', 'now', 'next'][i]}><i aria-hidden="true" /><b>{t}</b><span>{s}</span></li>)}
     </ol>
   );
 }
 
 const END = [
   { t: 'It started with a customer’s question.' },
-  { t: 'Now it’s real. The working prototype is built.' },
+  { t: 'Now it’s real, and live with our own teams.' },
 ];
 
 export function Closing() {

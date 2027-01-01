@@ -132,7 +132,7 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         intro="An assistant for people who manage business network connections. They ask in plain words, and it answers with evidence. I defined what it should say, where it may look and what it must never do."
         title="The data was there. The answer wasn’t."
         chips={['Product definition', 'Answer design', 'Trust and limits', 'Working prototype']}
-        facts={[['My role', 'Product definition to frontend spec'], ['Built with', 'A specialist AI delivery team'], ['Status', 'Working prototype built']]}
+        facts={[['My role', 'Product definition to frontend spec'], ['Built with', 'A specialist AI delivery team'], ['Status', 'Live with internal users']]}
       />
       <div className="aix-film"><Clip src="/gax/gax-launch.mp4" size={[1920, 1080]} sound caption="The launch film, 45 seconds." /></div>
 
