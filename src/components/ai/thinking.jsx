@@ -9,7 +9,7 @@ import { AQUA, FONT, GREEN, label, rnd, small } from './dots';
      Thinking   one raw number, taken through the six steps
      Previews   the same answer in four forms, and why one was kept
 
-   Sample data throughout, the same six ports as the prototype. */
+   The same six ports as the recorded screens. */
 
 const TARGET = 99.7;
 const LOW = 99;
@@ -227,7 +227,7 @@ export function Previews() {
       </div>
       <div className="pane"><div key={i}><C /></div></div>
       <div className={cx('says', i === 3 && 'kept')} aria-live="polite"><h4>{h}</h4><p>{p}</p></div>
-      <p className="fine">Redrawn for this page, on sample data.</p>
+      <p className="fine">Redrawn for this page.</p>
     </div>
   );
 }

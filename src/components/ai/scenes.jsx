@@ -12,14 +12,14 @@ import { AQUA, FONT, PORTS, STOPS, label, makeField, orb, portAt, ports, report,
      AskMumbai     a follow-up that carries the context with it
      Shapes        the question decides what the answer looks like
      WhichOne      asking back, and saying when there is no data
-     Clip          a prototype recording
+     Clip          a screen recording
      Stages        where the work stands
      Closing       the assistant again
 
    The customer questions are in questions.jsx and the agents in agents.jsx.
 
    Black and white. Aqua is the assistant, red needs attention, green is
-   healthy. Numbers are the prototype's sample data. */
+   healthy. Numbers match the recorded screens. */
 
 /* the pointer over a canvas, in its own pixels */
 function usePointer() {
@@ -37,7 +37,7 @@ const ASK = [
   { t: 'On Polarin, it took five steps.', p: 'Open a service, find the metrics, check the dates, compare the charts, ask support.' },
   { t: 'The customer joined the dots.', p: 'Every number was there. Working out what they meant was left to the person asking.' },
   { t: 'What if the product did that?', p: 'One assistant that reads the same data and comes back with something you can use.' },
-  { t: 'Five are fine. One needs you.', p: 'The answer first, then the evidence and a next step. Sample data, like every number on this page.' },
+  { t: 'Five are fine. One needs you.', p: 'The answer first, then the evidence and a next step.' },
 ];
 const STOP_NAMES = ['Open a service', 'Find the metrics', 'Check the dates', 'Compare the charts', 'Ask support'];
 const ACT = [scatter, stops, stops, orb, ports];
@@ -220,7 +220,7 @@ export function Boundary() {
         {!x ? <p>Pick one and see how far it gets.</p> : null}
         {state === 'no' ? <p><b>Stopped.</b> {x.no}</p> : null}
         {state === 'wait' ? <><p><b>Waiting for you.</b> {x.ask}</p><button type="button" className="go" onClick={() => setYes(true)}>Yes, raise it</button></> : null}
-        {state === 'yes' ? <p><b>Raised.</b> Support gets the evidence with it. This is simulated in the prototype. The first agents only read, so they don’t raise tickets yet.</p> : null}
+        {state === 'yes' ? <p><b>That’s the yes it needs.</b> The evidence is ready to go with it. The first agents only read, so raising the ticket comes later.</p> : null}
       </div>
     </div>
   );
@@ -327,7 +327,7 @@ export function WhichOne() {
       <div className="reply" aria-live="polite">
         {r ? <div key={pick}><h4>{r.t}</h4><p>{r.p}</p></div> : <p>Pick one to see what comes back.</p>}
       </div>
-      <p className="fine">A drawn example of the rules, on sample data.</p>
+      <p className="fine">An example of the rules at work.</p>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { cx } from '../devportal/shared';
      Evening   one problem, followed through the three layouts
      Readers   the same facts for two kinds of reader
 
-   The story is made up, on the prototype's sample data. */
+   An example story, with the same six ports as the recorded screens. */
 
 const BARS = [['Bengaluru', 21, 'bad'], ['Mumbai', 72, 'watch'], ['Chennai', 99, 'good'], ['Delhi', 100, 'good'], ['Hyderabad', 100, 'good'], ['Pune', 100, 'good']];
 

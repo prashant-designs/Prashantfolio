@@ -195,7 +195,7 @@ export function Reader() {
         })}
       </ol>
       <p className="end">{r.end}</p>
-      <p className="fine">A drawn example with sample names. The real form has a few more fields.</p>
+      <p className="fine">An example. The full form has a few more fields.</p>
     </div>
   );
 }

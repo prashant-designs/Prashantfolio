@@ -18,8 +18,8 @@ import { Evening, Readers } from './ai/using';
    on top of the APIs, how the answer is shown, the guardrails, what happens
    when it isn't sure, an evening of using it, and where it stands.
 
-   This page is public. The screens in public/gax are the working prototype,
-   on sample data with simulated actions. The agents chapter describes the
+   This page is public. The screens in public/gax were recorded on
+   the prototype and carry its own notices. The agents chapter describes the
    working build in general terms: no addresses, API names, model names,
    prompts or system names, because those belong to Lightstorm. Test results aren't here yet: add
    them only from real numbers. */
@@ -40,7 +40,7 @@ const CALLS = [
 
 const HOOD = [
   { q: 'Framework', a: 'Microsoft’s open-source agent framework', d: 'Each step sits on a canvas, and every version is kept. Nobody has to read code to see how a question travels.' },
-  { q: 'Reaching our systems', a: 'MCP tools', d: 'The agents can’t go looking around. They get a short list of tools, and those tools only read.' },
+  { q: 'Reaching our systems', a: 'MCP tools', d: 'The agents can’t go looking around. They get a short list of tools, and those tools only read. None can change the network or the bill.' },
   { q: 'The model', a: 'Chosen step by step', d: 'Each agent names its own model, so we can change one without touching the others.' },
   { q: 'The screen', a: 'Separate from the agents', d: 'The two talk over an API. The design can change without rebuilding the agents, and the other way round.' },
   { q: 'The reply', a: 'Streamed', d: 'Each step is sent as it happens. That’s how the waiting screen can show real progress.' },
@@ -49,7 +49,7 @@ const HOOD = [
 
 const GUARDS = [
   { q: 'Where does a limit live?', a: 'In the system, not in the wording', d: 'If it mustn’t do something, it doesn’t get the tool for it. A rule that only exists in a prompt isn’t a guardrail.' },
-  { q: 'What about competitors?', a: 'A label of their own', d: 'They aren’t lumped in with random questions. The first agent marks them, so they can be handled on their own terms.' },
+  { q: 'What about competitors?', a: 'A label of their own', d: 'The first agent marks them, so they get their own kind of reply. It doesn’t run anyone down. It shows what we do well and offers a next step.' },
   { q: 'What about follow-ups?', a: 'They keep the label', d: '“And which one is cheaper?” is still about a competitor, even though it doesn’t say so.' },
   { q: 'What goes straight to a person?', a: 'Legal, security, or anyone who asks', d: 'It doesn’t try to solve these first. It hands them over, with the conversation attached.' },
 ];
@@ -96,16 +96,6 @@ const UNSURE = [
       { box: { left: 25.5, top: 57, width: 32, height: 8.5 }, t: 'Where it came from', p: 'The sources, the period and the time the data was taken.' },
     ],
   },
-  {
-    t: 'It hands over',
-    p: 'When a person should take it, the network operations team gets the whole story.',
-    src: '/gax/gax-handoff.jpg',
-    alt: 'A handoff prepared for the network operations centre, with the conversation, diagnostics and checks included',
-    items: [
-      { box: { left: 25.5, top: 21.5, width: 53.5, height: 33 }, t: 'Nobody starts over', p: 'The conversation, the diagnostics and the checks already done all go with it.' },
-      { box: { left: 25.5, top: 11, width: 53.5, height: 7 }, t: 'Honest about itself', p: 'This is a prototype, so it says that nothing was really sent.' },
-    ],
-  },
 ];
 
 const BAR = [
@@ -141,10 +131,10 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         name="Polarin AI Assistance"
         intro="An assistant for people who manage business network connections. They ask in plain words, and it answers with evidence. I defined what it should say, where it may look and what it must never do."
         title="The data was there. The answer wasn’t."
-        chips={['Product definition', 'Answer design', 'Trust and limits', 'Prototype']}
+        chips={['Product definition', 'Answer design', 'Trust and limits', 'Proof of concept']}
         facts={[['My role', 'Product definition to frontend spec'], ['Built with', 'A specialist AI delivery team'], ['Status', 'Proof of concept done, full build underway']]}
       />
-      <div className="aix-film"><Clip src="/gax/gax-launch.mp4" size={[1920, 1080]} sound caption="The launch film, 45 seconds, on sample data." /></div>
+      <div className="aix-film"><Clip src="/gax/gax-launch.mp4" size={[1920, 1080]} sound caption="The launch film, 45 seconds." /></div>
 
       <Chapter innerRef={at(0)} n="01" title="The problem" lede="One question. Five screens to answer it.">
         <OneQuestion />
@@ -206,7 +196,7 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         </Split>
         <Previews />
         <Split title="Then we built it">
-          <p>The last one became the prototype, from the question to the answer.</p>
+          <p>The last one is the one we built, from the question to the answer.</p>
         </Split>
         <ScreenTour label="From question to answer" steps={ANSWER} />
         <Split title="Every number opens">
@@ -227,11 +217,14 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         <Readers />
       </Chapter>
 
-      <Chapter innerRef={at(6)} n="07" title="The guardrails" lede="A good assistant knows what isn’t its to answer.">
+      <Chapter innerRef={at(6)} n="07" title="The guardrails" lede="Knowing what not to answer, and being good company about it.">
         <Split title="Three checks before an answer">
-          <p>Is it ours? Is it allowed? Can it be proved? Ask it something and see which one stops it.</p>
+          <p>Is it ours? Is it allowed? Can it be proved? If not, it turns the question round. Ask it something awkward.</p>
         </Split>
         <Checks />
+        <Split title="It never stops at no">
+          <p>A flat no ends the conversation. So every no comes with a light line, something we do well, and one tap to carry on. When a circuit is down, the jokes go and it gets straight to the point.</p>
+        </Split>
         <Split title="How we designed them">
           <p>I wrote the limits down before the build started, next to the features and with the same weight.</p>
         </Split>
@@ -247,16 +240,15 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
           <p>A place, a symptom, even the word “again” all count as clues. If they still point to two services, it asks.</p>
         </Split>
         <WhichOne />
-        <ScreenTour label="Three ways to be honest" steps={UNSURE} />
-        <Split title="From a doubt to a ticket">
-          <p>Type “raise a ticket” and the evidence comes along, with an owner named.</p>
+        <ScreenTour label="Two ways to be honest" steps={UNSURE} />
+        <Split title="Then it brings in a person">
+          <p>When someone should take over, operations gets the whole story: the conversation, the diagnostics and the checks already done. The customer never starts again.</p>
         </Split>
-        <Clip src="/gax/gax-ticket.mp4" size={[1920, 1038]} caption="A simulated ticket. No real one is created." />
       </Chapter>
 
       <Chapter innerRef={at(8)} n="09" title="In use" lede="Late evening, one worried person, one question.">
         <Split title="It fits around what they’re doing">
-          <p>A quick check, a closer look and a full review need different amounts of room. They choose, and the conversation follows them. This evening is made up, on sample data, with the ticket simulated.</p>
+          <p>A quick check, a closer look and a full review need different amounts of room. They choose, and the conversation follows them. Here’s one example evening.</p>
         </Split>
         <Evening />
       </Chapter>

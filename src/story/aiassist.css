@@ -123,9 +123,17 @@
 .aix-prev .fine { margin-top: 12px; font-size: 14px; color: var(--mute); }
 
 /* three checks */
-.aix-checks canvas { display: block; width: 100%; height: 400px; margin: 28px 0; border-radius: 20px; background: var(--soft); }
-.aix-checks .says { min-height: 64px; max-width: 60ch; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.4; letter-spacing: -0.015em; color: var(--mute); }
-.aix-checks .says b { color: var(--ink); font-weight: 600; }
+.aix-checks .both { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 28px; border-radius: 20px; background: var(--soft); overflow: hidden; }
+.aix-checks canvas { display: block; width: 100%; height: 480px; }
+.aix-checks .reply { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; margin: 20px; padding: 24px; border-radius: 14px; background: #fff; }
+.aix-checks .reply > div > * { animation: aix-swap .5s both cubic-bezier(.23, 1, .32, 1); }
+.aix-checks .reply .say { animation-delay: .5s; }
+.aix-checks .reply ul { animation-delay: .8s; }
+.aix-checks .ask { width: fit-content; max-width: 92%; margin-left: auto; padding: 10px 15px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 15px; line-height: 1.35; }
+.aix-checks .say { margin-top: 20px; font-size: clamp(19px, 1.7vw, 22px); font-weight: 600; line-height: 1.32; letter-spacing: -0.025em; }
+.aix-checks ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; }
+.aix-checks li { padding: 8px 14px; border-radius: 999px; background: #E2F6FB; color: #0A5A6E; font-size: 14px; font-weight: 600; }
+.aix-checks .why { padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--mute); }
 
 /* two readers */
 .aix-who h4 { margin: 44px 0 18px; max-width: 20ch; font-size: clamp(32px, 4.4vw, 60px); font-weight: 600; line-height: 1.06; letter-spacing: -0.045em; }
@@ -299,9 +307,11 @@
   .aix-prev .words { font-size: 16px; }
   .aix-prev .first li { grid-template-columns: 84px minmax(0, 1fr) 66px; gap: 10px; font-size: 15px; }
   .aix-prev .says { min-height: 170px; }
-  .aix-checks { display: flex; flex-direction: column; }
-  .aix-checks canvas { order: -2; height: 300px; margin: 0 0 20px; }
-  .aix-checks .says { order: -1; margin-bottom: 20px !important; }
+  .aix-checks .tabs { flex-wrap: nowrap; margin: 0 calc(var(--edge) * -1); padding: 4px var(--edge); overflow-x: auto; scrollbar-width: none; }
+  .aix-checks .tabs button { flex: none; }
+  .aix-checks .both { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+  .aix-checks canvas { height: 200px; }
+  .aix-checks .reply { min-height: 330px; margin: 0 12px 12px; padding: 18px; }
   .aix-checks .tabs button { min-height: 44px; padding: 0 14px; font-size: 15px; }
   .aix-who .swap { min-height: 300px; }
   .aix-day .win { height: 400px; --chat: 57%; --site: 100%; }
@@ -311,7 +321,6 @@
   .aix-day .say { font-size: 16px; }
   .aix-day .ask { font-size: 14px; }
   .aix-day .stage { position: sticky; top: 66px; z-index: 2; margin-inline: -8px; }
-  .aix-checks .says { min-height: 108px; }
   .aix-mix { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .aix-mix .bits { height: auto; margin-bottom: 18px; }
   .aix-rewrites, .aix-read dl { grid-template-columns: minmax(0, 1fr); }
@@ -355,7 +364,7 @@
   .aix-run .cpx-lines p { font-size: 15px; }
   .aix-prev mark { background-size: 100% 100%; }
   .aix-day .site, .aix-day .chat, .aix-day .more { transition: none; }
-  .aix-day .talk > *, .aix-who .swap, .aix-prev mark, .aix-prev .pane > div, .aix-prev .first li i b, .aix-rows .swap, .aix-read dl > div, .aix-read .road i, .aix-read .road li::before, .aix-wall .ask, .aix-wall .line, .aix-city .ask b, .aix-which .reply > div, .aix-stages .now i::after { animation: none !important; }
+  .aix-checks .reply > div > *, .aix-day .talk > *, .aix-who .swap, .aix-prev mark, .aix-prev .pane > div, .aix-prev .first li i b, .aix-rows .swap, .aix-read dl > div, .aix-read .road i, .aix-read .road li::before, .aix-wall .ask, .aix-wall .line, .aix-city .ask b, .aix-which .reply > div, .aix-stages .now i::after { animation: none !important; }
   .aix-wall .yes .ask, .aix-wall .gate { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 900px) {
