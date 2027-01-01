@@ -5,18 +5,26 @@ import '../story/customerportal.css';
 import '../story/aiassist.css';
 import { CaseNav, Chapter, Columns, Ledger, Opening, Split } from '../story/StoryKit';
 import ScreenTour from '../story/ScreenTour';
-import { AskMumbai, Boundary, Clip, Closing, FiftyRows, OneQuestion, Shapes, SixSources, Stages, WhichOne } from './ai/scenes';
+import { AgentRun, ApiMap, OneAgent, Reader } from './ai/agents';
+import { Checks, TestMix } from './ai/guardrails';
+import { Rewrites, TeamSheet } from './ai/questions';
+import { AskMumbai, Boundary, Clip, Closing, OneQuestion, Shapes, SixSources, Stages, WhichOne } from './ai/scenes';
+import { Previews, Thinking } from './ai/thinking';
+import { Evening, Readers } from './ai/using';
 
 /* ---- Polarin AI Assistance ----------------------------------------------
-   One question followed all the way through: why it was hard to answer, what
-   a good answer is, where it comes from, what it looks like, what happens
-   when it isn't sure, and where the work stands.
+   One question followed all the way through: why it was hard to answer, who
+   told us what customers ask, the rules, how the agents were made, the thinking
+   on top of the APIs, how the answer is shown, the guardrails, what happens
+   when it isn't sure, an evening of using it, and where it stands.
 
-   This page is public. The screens in public/gax are the working prototype,
-   on sample data with simulated actions. Test results aren't here yet: add
+   This page is public. The screens in public/gax were recorded on
+   the prototype and carry its own notices. The agents chapter describes the
+   working build in general terms: no addresses, API names, model names,
+   prompts or system names, because those belong to Lightstorm. Test results aren't here yet: add
    them only from real numbers. */
 
-const ROUTE = ['The problem', 'A good answer', 'The sources', 'The answer', 'When it isn’t sure', 'Where it stands'];
+const ROUTE = ['The problem', 'The questions', 'The rules', 'The agents', 'The thinking', 'The answer', 'The guardrails', 'When it isn’t sure', 'In use', 'Where it stands'];
 
 const ASKED = [
   { q: 'Performance', a: '“How is my network doing?”', d: 'What’s healthy, and what needs attention.' },
@@ -25,9 +33,25 @@ const ASKED = [
 ];
 
 const CALLS = [
-  { q: 'Where does it live?', a: 'A full page, not a chat bubble', d: 'Comparing services needs room, and so do the history and the context behind an answer.' },
-  { q: 'Can it act?', a: 'Only after a yes', d: 'It can prepare a ticket, and the customer decides. An assistant that can change the network is a different kind of risk.' },
+  { q: 'Where does it live?', a: 'Wherever the customer wants it', d: 'Split view beside their work, a half-screen overlay for a quick question, or a full page when comparing services needs room. They choose.' },
+  { q: 'Can it act?', a: 'Only after a yes', d: 'It can raise a ticket once the customer says yes. More freedom later is only a setting. Undoing a bad action on a live network is an incident.' },
   { q: 'What if data is missing?', a: 'It says so', d: 'It names what it couldn’t find and offers a way forward. It never fills the gap with a guess.' },
+];
+
+const HOOD = [
+  { q: 'Framework', a: 'Microsoft’s open-source agent framework', d: 'Each step sits on a canvas, and every version is kept. Nobody has to read code to see how a question travels.' },
+  { q: 'Reaching our systems', a: 'MCP tools', d: 'The agents can’t go looking around. They get a short list of tools, and none of them can change the network or the bill.' },
+  { q: 'The model', a: 'Chosen step by step', d: 'Each agent names its own model, so we can change one without touching the others.' },
+  { q: 'The screen', a: 'Separate from the agents', d: 'The two talk over an API. The design can change without rebuilding the agents, and the other way round.' },
+  { q: 'The reply', a: 'Streamed', d: 'Each step is sent as it happens. That’s how the waiting screen can show real progress.' },
+  { q: 'The record', a: 'Every question is logged', d: 'We can open any question and see what it called, what came back and what it said.' },
+];
+
+const GUARDS = [
+  { q: 'Where does a limit live?', a: 'In the system, not in the wording', d: 'If it mustn’t do something, it doesn’t get the tool for it. A rule that only exists in a prompt isn’t a guardrail.' },
+  { q: 'What about competitors?', a: 'A label of their own', d: 'The first agent marks them, so they get their own kind of reply. It doesn’t run anyone down. It shows what we do well and offers a next step.' },
+  { q: 'What about follow-ups?', a: 'They keep the label', d: '“And which one is cheaper?” is still about a competitor, even though it doesn’t say so.' },
+  { q: 'What goes straight to a person?', a: 'Legal, security, or anyone who asks', d: 'It doesn’t try to solve these first. It hands them over, with the conversation attached.' },
 ];
 
 const ANSWER = [
@@ -72,16 +96,6 @@ const UNSURE = [
       { box: { left: 25.5, top: 57, width: 32, height: 8.5 }, t: 'Where it came from', p: 'The sources, the period and the time the data was taken.' },
     ],
   },
-  {
-    t: 'It hands over',
-    p: 'When a person should take it, the network operations team gets the whole story.',
-    src: '/gax/gax-handoff.jpg',
-    alt: 'A handoff prepared for the network operations centre, with the conversation, diagnostics and checks included',
-    items: [
-      { box: { left: 25.5, top: 21.5, width: 53.5, height: 33 }, t: 'Nobody starts over', p: 'The conversation, the diagnostics and the checks already done all go with it.' },
-      { box: { left: 25.5, top: 11, width: 53.5, height: 7 }, t: 'Honest about itself', p: 'This is a prototype, so it says that nothing was really sent.' },
-    ],
-  },
 ];
 
 const BAR = [
@@ -90,10 +104,18 @@ const BAR = [
   { t: 'Does the handoff keep the story?', p: 'The customer never explains it twice.' },
 ];
 
+const WORKS = [
+  { q: 'Made-up numbers', a: 'Target: zero', d: 'Every figure has to trace back to a call. One that doesn’t is a failure, however small.' },
+  { q: 'Tickets support can use', a: 'Target: 8 in 10', d: 'Accepted without going back to the customer for the basics.' },
+  { q: 'Length of a chat', a: 'Shorter is better', d: 'In a work tool, a long chat usually means they didn’t get what they came for. We’d read a rise as a warning.' },
+  { q: 'Coming back', a: 'The real signal', d: 'People choosing it over an email to their account manager. Only live use can show that, so we didn’t claim it early.' },
+];
+
 const PARTS = [
-  { t: 'What I defined', p: 'The questions, the shape of an answer, the sources, the limits, the handover and the frontend spec.' },
-  { t: 'What the AI team built', p: 'The proof of concept, from that definition.' },
-  { t: 'What we held it to', p: 'Three checks, written down before it ran.' },
+  { t: 'What I did', p: 'The questions, the shape of an answer, the sources, the limits, the screens and the frontend spec.' },
+  { t: 'Service delivery and customer experience', p: 'What customers ask, what they mean by it, and what to ask back.' },
+  { t: 'The AI team', p: 'The framework, the agents and the working build, from that definition.' },
+  { t: 'Our developers', p: 'They took the working system over, and carry it into the real portal.' },
 ];
 
 export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
@@ -109,10 +131,10 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         name="Polarin AI Assistance"
         intro="An assistant for people who manage business network connections. They ask in plain words, and it answers with evidence. I defined what it should say, where it may look and what it must never do."
         title="The data was there. The answer wasn’t."
-        chips={['Product definition', 'Answer design', 'Trust and limits', 'Prototype']}
-        facts={[['My role', 'Product definition to frontend spec'], ['Built with', 'A specialist AI delivery team'], ['Status', 'Proof of concept done, full build underway']]}
+        chips={['Product definition', 'Answer design', 'Trust and limits', 'Working prototype']}
+        facts={[['My role', 'Product definition to frontend spec'], ['Built with', 'A specialist AI delivery team'], ['Status', 'Live with internal users']]}
       />
-      <div className="aix-film"><Clip src="/gax/gax-launch.mp4" size={[1920, 1080]} sound caption="The launch film, 45 seconds, on sample data." /></div>
+      <div className="aix-film"><Clip src="/gax/gax-launch.mp4" size={[1920, 1080]} sound caption="The launch film, 45 seconds." /></div>
 
       <Chapter innerRef={at(0)} n="01" title="The problem" lede="One question. Five screens to answer it.">
         <OneQuestion />
@@ -122,26 +144,63 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         <Ledger rows={ASKED} />
       </Chapter>
 
-      <Chapter innerRef={at(1)} n="02" title="A good answer" lede="Before defining a feature, I defined what a good answer is.">
-        <Split title="One row for every question">
-          <p>Each row says what the person needs, what would help, who owns the data and what to do when it isn’t clear. Here’s one of them.</p>
+      <Chapter innerRef={at(1)} n="02" title="The questions" lede="I started with the people who face customers every day.">
+        <Split title="Two teams who hear it first">
+          <p>I gathered questions from our service delivery and customer experience teams. They talk to customers daily, so they know what people ask and how they say it. I asked for two things.</p>
         </Split>
-        <FiftyRows />
+        <Rewrites />
+        <Split title="Every question has an owner">
+          <p>Each question says what the person really needs, what a good answer holds and what to ask back. Then we added where the answer lives. Some had no clear source yet, and it was better to learn that early than from a customer.</p>
+        </Split>
+        <TeamSheet />
+        <Split title="They shaped the agents">
+          <p>The questions became the types the first agent chooses from. What a good answer holds became the shape of the reply. What to ask back became what it says when it isn’t sure.</p>
+        </Split>
+      </Chapter>
+
+      <Chapter innerRef={at(2)} n="03" title="The rules" lede="Before defining a feature, I defined what a good answer is.">
         <Split title="Three calls I made early">
-          <p>Each one is about trust, and each one rules something out.</p>
+          <p>Each one leaves the customer in charge.</p>
         </Split>
         <Ledger rows={CALLS} />
-      </Chapter>
-
-      <Chapter innerRef={at(2)} n="03" title="The sources" lede="An answer is only as good as the places it’s allowed to look.">
-        <SixSources />
-        <Split title="It can explain. It can’t act on its own.">
-          <p>These limits are enforced where it connects to our systems. We don’t rely on asking the model to behave. Go on, try it.</p>
+        <Split title="Where it may look">
+          <p>An answer is only as good as the places it comes from.</p>
         </Split>
-        <Boundary />
+        <SixSources />
       </Chapter>
 
-      <Chapter innerRef={at(3)} n="04" title="The answer" lede="The order is the product. Say it, prove it, then help.">
+      <Chapter innerRef={at(3)} n="04" title="The agents" lede="One question goes in. Three agents and four tools work on it.">
+        <AgentRun />
+        <Split title="Three think. Four only fetch.">
+          <p>Only the steps that need judgement use a model. The rest are plain tool calls. That keeps the guessing small, and easy to find.</p>
+        </Split>
+        <OneAgent />
+        <Split title="It fills in a form">
+          <p>The first agent doesn’t write a reply. It fills in the same form every time, and the form decides the route. Pick a question.</p>
+        </Split>
+        <Reader />
+        <ApiMap />
+        <Split title="Under the hood">
+          <p>The parts an engineer would ask about, and why each one matters to the product.</p>
+        </Split>
+        <Ledger rows={HOOD} />
+      </Chapter>
+
+      <Chapter innerRef={at(4)} n="05" title="The thinking" lede="Connecting the APIs was the start. They return data, not answers.">
+        <Thinking />
+        <Split title="It may explain a number. It may never make one.">
+          <p>The model reads, compares and explains. Every figure has to come from a live call. One invented number would put every other number in doubt.</p>
+        </Split>
+      </Chapter>
+
+      <Chapter innerRef={at(5)} n="06" title="The answer" lede="The order is the product. Say it, prove it, then help.">
+        <Split title="We tried it different ways">
+          <p>The facts stay the same in all of these. What changes is how long it takes to see the one that matters.</p>
+        </Split>
+        <Previews />
+        <Split title="Then we built it">
+          <p>The last one is the one we built, from the question to the answer.</p>
+        </Split>
         <ScreenTour label="From question to answer" steps={ANSWER} />
         <Split title="Every number opens">
           <p>If someone doubts a figure, they can look underneath it without leaving the conversation.</p>
@@ -155,24 +214,63 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
           <p>One set of blocks covers every answer, so a new question doesn’t need a new screen.</p>
         </Split>
         <Shapes />
+        <Split title="Same facts, two readers">
+          <p>An engineer wants the detail. Someone who runs the business wants to know if it’s a problem. It goes by the words they use, and how they respond.</p>
+        </Split>
+        <Readers />
       </Chapter>
 
-      <Chapter innerRef={at(4)} n="05" title="When it isn’t sure" lede="No evidence, no invented answer.">
+      <Chapter innerRef={at(6)} n="07" title="The guardrails" lede="Knowing what not to answer, and being good company about it.">
+        <Split title="Three checks before an answer">
+          <p>Is it ours? Is it allowed? Can it be proved? If not, it turns the question round. Ask it something awkward.</p>
+        </Split>
+        <Checks />
+        <Split title="It never stops at no">
+          <p>A flat no ends the conversation. So every no comes with a light line, something we do well, and one tap to carry on. When a circuit is down, the jokes go and it gets straight to the point.</p>
+        </Split>
+        <Split title="How we designed them">
+          <p>I wrote the limits down before the build started, next to the features and with the same weight.</p>
+        </Split>
+        <Ledger rows={GUARDS} />
+        <Split title="It can explain. It can’t act on its own.">
+          <p>It was never given the tools to change your bill or your network, so there’s nothing to talk it into. Go on, try it.</p>
+        </Split>
+        <Boundary />
+      </Chapter>
+
+      <Chapter innerRef={at(7)} n="08" title="When it isn’t sure" lede="No evidence, no invented answer.">
         <Split title="It reads the clues, then checks">
           <p>A place, a symptom, even the word “again” all count as clues. If they still point to two services, it asks.</p>
         </Split>
         <WhichOne />
-        <ScreenTour label="Three ways to be honest" steps={UNSURE} />
-        <Split title="From a doubt to a ticket">
-          <p>Type “raise a ticket” and the evidence comes along, with an owner named.</p>
+        <ScreenTour label="Two ways to be honest" steps={UNSURE} />
+        <Split title="Then it brings in a person">
+          <p>When someone should take over, operations gets the whole story: the conversation, the diagnostics and the checks already done. The customer never starts again.</p>
         </Split>
-        <Clip src="/gax/gax-ticket.mp4" size={[1920, 1038]} caption="A simulated ticket. No real one is created." />
       </Chapter>
 
-      <Chapter innerRef={at(5)} n="06" title="Where it stands" lede="The bar was set before the proof of concept ran.">
+      <Chapter innerRef={at(8)} n="09" title="In use" lede="Late evening, one worried person, one question.">
+        <Split title="It fits around what they’re doing">
+          <p>A quick check, a closer look and a full review need different amounts of room. They choose, and the conversation follows them. Here’s one example evening.</p>
+        </Split>
+        <Evening />
+      </Chapter>
+
+      <Chapter innerRef={at(9)} n="10" title="Where it stands" lede="The bar was set before the proof of concept ran.">
         <Columns items={BAR} />
+        <Split title="The test set was meant to be unfair">
+          <p>It was written to be shared at the start, not at the end. The target for the hostile quarter was every single one. One miss there, and the answer is no. These are the targets we set, not results.</p>
+        </Split>
+        <TestMix />
+        <Split title="What would count as working">
+          <p>I picked these so that a good demo couldn’t pass for a good product.</p>
+        </Split>
+        <Ledger rows={WORKS} />
+        <Split title="What it won’t fix">
+          <p>It doesn’t make the network faster, and it doesn’t replace the account manager or the operations team. It changes how soon a customer understands where they stand, and how clear a problem is when it reaches us.</p>
+        </Split>
         <Split title="Who did what">
-          <p>I decided what it should say and what it must never do. A specialist team built it from there.</p>
+          <p>I decided what it should say and what it must never do. It took three other teams to make that real.</p>
         </Split>
         <Columns items={PARTS} />
         <Stages />

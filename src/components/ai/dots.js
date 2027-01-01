@@ -155,3 +155,14 @@ export function makeField(n) {
     }
   };
 }
+
+/* ---------- canvas helpers ---------- */
+export const small = typeof window !== 'undefined' && window.innerWidth < 760;
+export const FONT = "'Inter Tight', sans-serif";
+
+/* a line of text that never runs off the canvas */
+export function label(g, w, text, x, y, color, font, align = 'center') {
+  g.font = font; g.fillStyle = color; g.textAlign = 'left';
+  const tw = g.measureText(text).width;
+  g.fillText(text, Math.min(Math.max(0, w - tw), Math.max(0, align === 'center' ? x - tw / 2 : x)), y);
+}
