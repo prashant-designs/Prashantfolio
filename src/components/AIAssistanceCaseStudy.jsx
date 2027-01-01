@@ -29,7 +29,7 @@ const ASKED = [
 ];
 
 const CALLS = [
-  { q: 'Where does it live?', a: 'A full page, not a chat bubble', d: 'Comparing services needs room, and so do the history and the context behind an answer.' },
+  { q: 'Where does it live?', a: 'Wherever the customer wants it', d: 'Split view beside their work, a half-screen overlay for a quick question, or a full page when comparing services needs room. They choose.' },
   { q: 'Can it act?', a: 'Only after a yes', d: 'It can prepare a ticket, and the customer decides. An assistant that can change the network is a different kind of risk.' },
   { q: 'What if data is missing?', a: 'It says so', d: 'It names what it couldn’t find and offers a way forward. It never fills the gap with a guess.' },
 ];
@@ -149,7 +149,7 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
 
       <Chapter innerRef={at(2)} n="03" title="The rules" lede="Before defining a feature, I defined what a good answer is.">
         <Split title="Three calls I made early">
-          <p>Each one is about trust, and each one rules something out.</p>
+          <p>Each one leaves the customer in charge.</p>
         </Split>
         <Ledger rows={CALLS} />
         <Split title="Where it may look">
