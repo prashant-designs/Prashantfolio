@@ -34,13 +34,13 @@ const ASKED = [
 
 const CALLS = [
   { q: 'Where does it live?', a: 'Wherever the customer wants it', d: 'Split view beside their work, a half-screen overlay for a quick question, or a full page when comparing services needs room. They choose.' },
-  { q: 'Can it act?', a: 'Only after a yes', d: 'It can prepare a ticket, and the customer decides. More freedom later is only a setting. Undoing a bad action on a live network is an incident.' },
+  { q: 'Can it act?', a: 'Only after a yes', d: 'It can raise a ticket once the customer says yes. More freedom later is only a setting. Undoing a bad action on a live network is an incident.' },
   { q: 'What if data is missing?', a: 'It says so', d: 'It names what it couldn’t find and offers a way forward. It never fills the gap with a guess.' },
 ];
 
 const HOOD = [
   { q: 'Framework', a: 'Microsoft’s open-source agent framework', d: 'Each step sits on a canvas, and every version is kept. Nobody has to read code to see how a question travels.' },
-  { q: 'Reaching our systems', a: 'MCP tools', d: 'The agents can’t go looking around. They get a short list of tools, and those tools only read. None can change the network or the bill.' },
+  { q: 'Reaching our systems', a: 'MCP tools', d: 'The agents can’t go looking around. They get a short list of tools, and none of them can change the network or the bill.' },
   { q: 'The model', a: 'Chosen step by step', d: 'Each agent names its own model, so we can change one without touching the others.' },
   { q: 'The screen', a: 'Separate from the agents', d: 'The two talk over an API. The design can change without rebuilding the agents, and the other way round.' },
   { q: 'The reply', a: 'Streamed', d: 'Each step is sent as it happens. That’s how the waiting screen can show real progress.' },

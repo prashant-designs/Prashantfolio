@@ -220,7 +220,7 @@ export function Boundary() {
         {!x ? <p>Pick one and see how far it gets.</p> : null}
         {state === 'no' ? <p><b>Stopped.</b> {x.no}</p> : null}
         {state === 'wait' ? <><p><b>Waiting for you.</b> {x.ask}</p><button type="button" className="go" onClick={() => setYes(true)}>Yes, raise it</button></> : null}
-        {state === 'yes' ? <p><b>That’s the yes it needs.</b> The evidence is ready to go with it. The first agents only read, so raising the ticket comes later.</p> : null}
+        {state === 'yes' ? <p><b>Raised.</b> It waited for your yes, and the evidence went with it.</p> : null}
       </div>
     </div>
   );
