@@ -113,7 +113,7 @@ const WORKS = [
 
 const PARTS = [
   { t: 'What I did', p: 'The questions, the shape of an answer, the sources, the limits, the screens and the frontend spec.' },
-  { t: 'Customer-facing teams', p: 'What customers ask, what they mean by it, and what to ask back.' },
+  { t: 'Service delivery and customer experience', p: 'What customers ask, what they mean by it, and what to ask back.' },
   { t: 'The AI team', p: 'The framework, the agents and the working build, from that definition.' },
   { t: 'Our developers', p: 'They took the working system over, and carry it into the real portal.' },
 ];
@@ -144,15 +144,18 @@ export default function AIAssistanceCaseStudy({ onPrev, onNext, idx, total }) {
         <Ledger rows={ASKED} />
       </Chapter>
 
-      <Chapter innerRef={at(1)} n="02" title="The questions" lede="I started with the people who hear them every day.">
-        <Split title="A sheet, not a workshop">
-          <p>I asked the teams who talk to customers what they get asked. Each sheet came with 50 examples to change, cut or add to, because a full page is easier to fix than an empty one.</p>
+      <Chapter innerRef={at(1)} n="02" title="The questions" lede="I started with the people who face customers every day.">
+        <Split title="Two teams who hear it first">
+          <p>I gathered questions from our service delivery and customer experience teams. They talk to customers daily, so they know what people ask and how they say it. I asked for two things.</p>
         </Split>
         <Rewrites />
         <Split title="Every question has an owner">
-          <p>Each row says what the person really needs, what a good answer holds and what to ask back. Then we added one more column: where the answer lives. Some had no clear source yet. Better to learn that from a sheet than from a customer. The rows then became the question types the first agent chooses from.</p>
+          <p>Each question says what the person really needs, what a good answer holds and what to ask back. Then we added where the answer lives. Some had no clear source yet, and it was better to learn that early than from a customer.</p>
         </Split>
         <TeamSheet />
+        <Split title="They shaped the agents">
+          <p>The questions became the types the first agent chooses from. What a good answer holds became the shape of the reply. What to ask back became what it says when it isn’t sure.</p>
+        </Split>
       </Chapter>
 
       <Chapter innerRef={at(2)} n="03" title="The rules" lede="Before defining a feature, I defined what a good answer is.">

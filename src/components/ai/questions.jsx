@@ -4,7 +4,7 @@ import { cx } from '../devportal/shared';
 
 /* How the customer questions were collected:
 
-     Rewrites    the two things the sheet asked for
+     Rewrites    the two things asked of each team
      TeamSheet   all fifty rows, by the team that owns the answer
 
    The questions are general ones from the sheet, with service names and
@@ -59,7 +59,7 @@ export function TeamSheet() {
         <div className="teams" role="group" aria-label="Which team owns the answer">
           {TEAMS.map((x, k) => <button key={x.t} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{x.t}<small>{x.n}</small></button>)}
         </div>
-        <p><b>50 rows, ten teams.</b> They began as examples, not as 50 interviews.</p>
+        <p><b>50 questions.</b> Sorted by the ten teams who own the answers.</p>
       </div>
       <div className="row" aria-live="polite">
         <div key={t.t} className={cx(i > 0 && 'swap')}>
